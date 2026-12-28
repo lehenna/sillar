@@ -5,7 +5,7 @@ import test from 'node:test';
 import { choicesOf, html, registry } from '@sillarui/core';
 import { JSDOM } from 'jsdom';
 import classes from '../packages/cli/classes.js';
-import { fullStyles, purge, used } from '../packages/cli/styles.js';
+import { fullStyles, purge, split, used } from '../packages/cli/styles.js';
 
 const full = fullStyles(new URL('../examples/showcase', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'));
 
@@ -13,10 +13,10 @@ const full = fullStyles(new URL('../examples/showcase', import.meta.url).pathnam
 const selectorsOf = (css) =>
   [...css.matchAll(/(?:^|[{}])\s*([^{}@;]+?)\s*\{/gm)]
     .map((found) => found[1])
-    .filter((selector) => selector.includes('.sl-') && !/^(from|to|\d)/.test(selector));
+    .filter((selector) => selector.includes('sl-') && !/^(from|to|\d)/.test(selector));
 
 test('every rule that reaches a component survives', () => {
-  const all = selectorsOf(full).flatMap((list) => list.split(/,(?![^()]*\))/)).map((s) => s.trim());
+  const all = selectorsOf(full).flatMap(split).map((s) => s.trim());
   // Las clases fuera de paréntesis son obligatorias: sin ellas en el marcado no hace falta preguntar al DOM.
   const rules = all.map((selector) => {
     let bare = selector;
@@ -29,7 +29,7 @@ test('every rule that reaches a component survives', () => {
   });
   const lost = [];
   for (const component of registry) {
-    const kept = new Set(selectorsOf(purge(full, [component.name])).flatMap((list) => list.split(/,(?![^()]*\))/)).map((s) => s.trim()));
+    const kept = new Set(selectorsOf(purge(full, [component.name])).flatMap(split).map((s) => s.trim()));
     const { props = {}, slots, children } = component.example;
     const variants = [{}, { loading: true }, { error: 'x' }, ...Object.entries(choicesOf(component)).flatMap(([prop, values]) => values.map((v) => ({ [prop]: v })))];
     const markup = variants.map((change) => html(component, { ...props, ...Object.fromEntries(Object.entries(change).filter(([k]) => k in component.defaults)) }, { ...slots, ...(children && { default: children }) }, 'x')).join('');

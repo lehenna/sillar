@@ -1,5 +1,6 @@
 /* El panel del componente elegido: sus opciones y las variables que usa. */
-import { Button, choicesOf, ColorInput, html, Input, kebab, registry, Segmented, Switch, type Component, type ThemeFile } from '@sillarui/core';
+import { Button, choicesOf, ColorInput, html, Input, kebab, registry, Segmented, stateEffects, Switch, type Component, type StateName, type ThemeFile } from '@sillarui/core';
+import { withEffect } from './effects';
 import { shownColor } from './shown';
 import { variablesOf } from './variables';
 
@@ -49,6 +50,17 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
       .join('');
   }
 
+  function states(component: Component): string {
+    const chosen = entryOf(component.name).effects ?? {};
+    return Object.entries(stateEffects)
+      .map(([state, list]) => {
+        const options = ['', ...Object.keys(list)].map((name) => ({ value: name, label: name || 'default' }));
+        const control = html(Segmented, { legend: `On ${state}`, name: `e-${state}`, value: chosen[state as StateName] ?? '', options });
+        return `<div data-state="${state}"><h4 aria-hidden="true">on ${state}</h4>${control}</div>`;
+      })
+      .join('');
+  }
+
   function variables(root: HTMLElement, component: Component): string {
     const chosen = entryOf(component.name).vars ?? {};
     const { own, tokens } = variablesOf(root);
@@ -69,7 +81,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     const root = selected && rootOf(selected);
     if (!component || !root) return;
     const reset = html(Button, { variant: 'ghost', size: 'sm', icon: 'refresh', 'data-reset-component': true }, { default: 'Reset' });
-    panel.innerHTML = `<header class="selected-head"><b>${component.name}</b>${reset}</header>${options(component)}${variables(root, component)}`;
+    panel.innerHTML = `<header class="selected-head"><b>${component.name}</b>${reset}</header>${options(component)}${states(component)}${variables(root, component)}`;
   }
 
   function save(name: string, entry: Entry, settled: boolean) {
@@ -103,6 +115,12 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     // Lo que coincide con el original no se guarda: el tema solo dice lo que cambia.
     if ((component.defaults as Record<string, unknown>)[prop] === value) delete defaults[prop];
     save(component.name, { ...entry, defaults }, true);
+  }
+
+  function setEffect(component: Component, state: StateName, name: string) {
+    const { effects, ...entry } = entryOf(component.name);
+    const next = withEffect(effects, state, name);
+    save(component.name, next ? { ...entry, effects: next } : entry, true);
   }
 
   function select(article: HTMLElement) {
@@ -141,6 +159,8 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
       const variable = input.closest<HTMLElement>('[data-var]')?.dataset.var;
       // Los colores de la paleta son radios aparte: su valor llega por el campo de texto.
       if (variable) return input.type === 'radio' ? undefined : setVariable(component, variable, input.value.trim(), settled);
+      const interaction = input.closest<HTMLElement>('[data-state]')?.dataset.state as StateName | undefined;
+      if (interaction) return settled ? setEffect(component, interaction, input.value) : undefined;
       const prop = input.closest<HTMLElement>('[data-prop]')?.dataset.prop;
       if (prop && settled) setOption(component, prop, input);
     },

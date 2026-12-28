@@ -185,3 +185,72 @@
     .sl-app-shell > :is(.sl-app-nav, .sl-app-panel) { opacity: 1; transform: none; transition: none; }
   }
 }
+
+/*
+ * Los estados propios de las piezas, sobre variables: el tema (o la aplicación)
+ * los cambia sin reescribir reglas. Sin variable, "revert-layer" deja lo que
+ * cada pieza ya hacía. Todo va con especificidad cero: data-hover, data-press y
+ * data-loop siguen mandando en su elemento.
+ */
+@layer sillarui.motion {
+  /* Cada pieza parte del valor global: lo puesto en una no se hereda a las de dentro. */
+  :where([class*='sl-']) {
+    --sl-hover-translate: var(--sl-all-hover-translate);
+    --sl-hover-scale: var(--sl-all-hover-scale);
+    --sl-hover-rotate: var(--sl-all-hover-rotate);
+    --sl-hover-transform: var(--sl-all-hover-transform);
+    --sl-hover-filter: var(--sl-all-hover-filter);
+    --sl-hover-shadow: var(--sl-all-hover-shadow);
+    --sl-hover-border: var(--sl-all-hover-border);
+    --sl-hover-background: var(--sl-all-hover-background);
+    --sl-hover-animation: var(--sl-all-hover-animation);
+    --sl-press-translate: var(--sl-all-press-translate);
+    --sl-press-scale: var(--sl-all-press-scale);
+    --sl-press-transform: var(--sl-all-press-transform);
+    --sl-press-filter: var(--sl-all-press-filter);
+    --sl-focus-width: var(--sl-all-focus-width);
+    --sl-focus-style: var(--sl-all-focus-style);
+    --sl-focus-color: var(--sl-all-focus-color);
+    --sl-focus-offset: var(--sl-all-focus-offset);
+    --sl-focus-shadow: var(--sl-all-focus-shadow);
+    --sl-focus-animation: var(--sl-all-focus-animation);
+    --sl-state-transition: var(--sl-all-state-transition);
+  }
+
+  :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])),
+  :where(:is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])[class*='sl-']),
+  :where(.sl-feature-card),
+  :where(.sl-project-card),
+  :where(.sl-lift) {
+    transition: var(--sl-state-transition, revert-layer);
+  }
+  :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive]):hover:not(:disabled, [aria-disabled='true'])),
+  :where(:is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])[class*='sl-']:hover:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-feature-card:hover:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-project-card:hover:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-lift:hover:not(:disabled, [aria-disabled='true'])) {
+    translate: var(--sl-hover-translate, revert-layer);
+    scale: var(--sl-hover-scale, revert-layer);
+    rotate: var(--sl-hover-rotate, revert-layer);
+    transform: var(--sl-hover-transform, revert-layer);
+    filter: var(--sl-hover-filter, revert-layer);
+    box-shadow: var(--sl-hover-shadow, revert-layer);
+    border-color: var(--sl-hover-border, revert-layer);
+    background-color: var(--sl-hover-background, revert-layer);
+    animation: var(--sl-hover-animation, revert-layer);
+  }
+  :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive]):active:not(:disabled, [aria-disabled='true'])),
+  :where(:is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])[class*='sl-']:active:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-feature-card:active:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-project-card:active:not(:disabled, [aria-disabled='true'])),
+  :where(.sl-lift:active:not(:disabled, [aria-disabled='true'])) {
+    translate: var(--sl-press-translate, var(--sl-hover-translate, revert-layer));
+    scale: var(--sl-press-scale, var(--sl-hover-scale, revert-layer));
+    transform: var(--sl-press-transform, revert-layer);
+    filter: var(--sl-press-filter, var(--sl-hover-filter, revert-layer));
+  }
+  :where([class*='sl-']:focus-visible, [class*='sl-'] :focus-visible) {
+    box-shadow: var(--sl-focus-shadow, revert-layer);
+    animation: var(--sl-focus-animation, revert-layer);
+  }
+}

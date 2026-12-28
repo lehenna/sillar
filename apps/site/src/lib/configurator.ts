@@ -1,9 +1,10 @@
 // Estado del tema en el navegador: se aplica al momento, se guarda y viaja en la dirección.
 import {
-  applyTheme, compileTheme, themeModule, configureFeedback, contrast, copy, currentTheme, decodeTheme, encodeTheme, themeSetup, toast, useSoundPack, watchTheme, type ThemeFile,
+  applyTheme, compileTheme, themeModule, configureFeedback, contrast, copy, currentTheme, decodeTheme, encodeTheme, themeSetup, toast, useSoundPack, watchTheme, type StateName, type ThemeFile,
 } from '@sillarui/core';
 import { componentPanel } from './component-panel';
 import { shownColor } from './shown';
+import { withEffect } from './effects';
 
 type Mode = 'light' | 'dark';
 type Section = 'light' | 'dark' | 'shape';
@@ -78,6 +79,7 @@ function fill() {
     input.nextElementSibling!.textContent = shown(input.dataset.shape!);
   }
   for (const key of ['sounds', 'ripple'] as const) one<HTMLInputElement>(`input[name=${key}]`).checked = theme.options?.[key] ?? true;
+  for (const input of all('input[name^=state-]')) input.checked = input.value === (theme.effects?.[input.name.slice(6) as StateName] ?? '');
   for (const input of all('input[name=soundPack]')) input.checked = input.value === (theme.options?.soundPack ?? 'default');
   one('[data-export-bar]').hidden = isEmpty();
   one<HTMLButtonElement>('[data-undo]').disabled = history.length === 0;
@@ -103,6 +105,12 @@ const component = componentPanel(one('[data-component-panel]'), () => theme, cha
 const token = (section: Section, name: string, value: string, settled = true) =>
   change({ ...theme, tokens: { ...theme.tokens, [section]: { ...theme.tokens?.[section], [name]: value } } }, settled);
 const option = (name: string, value: boolean | string) => change({ ...theme, options: { ...theme.options, [name]: value } });
+
+function effect(state: StateName, name: string) {
+  const { effects: _, ...rest } = theme;
+  const effects = withEffect(theme.effects, state, name);
+  change(effects ? { ...rest, effects } : rest);
+}
 
 function accent(mode: Mode, value: string) {
   const text = (contrast(value, '#ffffff') ?? 0) >= 4.5 ? '#ffffff' : '#0a1917';
@@ -130,6 +138,7 @@ panel.addEventListener('change', (event) => {
   if (['radius-control', 'font', 'font-display'].includes(input.name)) return token('shape', input.name, input.value);
   if (input.name === 'sounds' || input.name === 'ripple') return option(input.name, input.checked);
   if (input.name === 'soundPack') return option(input.name, input.value);
+  if (input.name.startsWith('state-')) return effect(input.name.slice(6) as StateName, input.value);
   record();
   fill();
 });
