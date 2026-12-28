@@ -4,7 +4,7 @@ import '@sillarui/styles/styles.css';
 import '../site.css';
 import Configurator from '../components/Configurator.astro';
 import { paths } from '@sillarui/core';
-import { sections } from '../lib/sections';
+import { root, sections } from '../lib/sections';
 
 interface Props {
   title: string;
@@ -35,7 +35,7 @@ const search = sections.flatMap((s) => s.components.map((c) => ({ label: `${c.na
   <body>
     <AppShell id="site" panelLabel="Theme">
       <div slot="header" class="brand">
-        <a href="/">Sillar UI</a>
+        <a href={root}>Sillar UI</a>
         <DialogTrigger variant="outline" size="sm" target="search">Search · Ctrl K</DialogTrigger>
         <ThemeToggle />
       </div>

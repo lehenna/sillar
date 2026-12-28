@@ -141,7 +141,7 @@ With Tailwind, pass utilities in `class` (`className` in React). Declare the lay
 
 ## Theme builder
 
-`apps/site` shows every component by section and edits the theme while you look. Click a component to change its options and the variables it uses. It exports `theme.css`, `sillarui.theme.json` or the command that writes them:
+Live at <https://lehenna.github.io/sillarui/>. `apps/site` shows every component by section and edits the theme while you look. Click a component to change its options and the variables it uses. It exports `theme.css`, `sillarui.theme.json` or the command that writes them:
 
 ```sh
 npx @sillarui/cli theme sillarui.theme.json --out src/theme
