@@ -1,6 +1,6 @@
 {
   "name": "@sillarui/i18n",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "license": "MIT",
   "type": "module",
   "description": "Typed translations, plurals and locale detection",
