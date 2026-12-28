@@ -18,8 +18,8 @@
   }
   [class*='sl-'] :focus-visible,
   [class*='sl-']:focus-visible {
-    outline: 2px solid var(--sl-color-accent);
-    outline-offset: 2px;
+    outline: var(--sl-focus-width, 2px) var(--sl-focus-style, solid) var(--sl-focus-color, var(--sl-color-accent));
+    outline-offset: var(--sl-focus-offset, 2px);
   }
   [class*='sl-'][hidden],
   [class*='sl-'] [hidden] {

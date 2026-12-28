@@ -4,6 +4,7 @@
  */
 import { extend, kebab, type Component } from './component.js';
 import { registry } from './registry.js';
+import { checkEffects, effectVars, type Effects } from './state-effects.js';
 
 export const colorTokens = ['bg', 'surface', 'surface-2', 'text', 'muted', 'border', 'accent', 'on-accent', 'primary', 'primary-hover', 'on-primary', 'success', 'warning', 'danger', 'on-danger', 'code-bg', 'code-text'].map((name) => `color-${name}`);
 export const shapeTokens = ['font', 'font-display', 'font-mono', 'font-signature', 'radius', 'radius-sm', 'radius-control', 'space', 'ease', 'fast', 'slow', 'shadow'];
@@ -12,7 +13,9 @@ export type Tokens = Record<string, string>;
 
 export interface ThemeFile {
   tokens?: { light?: Tokens; dark?: Tokens; shape?: Tokens };
-  components?: Record<string, { vars?: Tokens; defaults?: Record<string, string | number | boolean> }>;
+  /** Hover, pulsación y foco de todas las piezas. */
+  effects?: Effects;
+  components?: Record<string, { vars?: Tokens; effects?: Effects; defaults?: Record<string, string | number | boolean> }>;
   options?: { sounds?: boolean; ripple?: boolean; soundPack?: string };
 }
 
@@ -48,17 +51,18 @@ function checkDefaults(name: string, values: unknown): string[] {
 /** Lo que está mal en un tema; vacío si se puede compilar. */
 export function checkTheme(theme: unknown): string[] {
   if (!isRecord(theme)) return ['the theme must be an object'];
-  const { tokens = {}, components = {}, options = {}, ...unknown } = theme as ThemeFile & Record<string, unknown>;
+  const { tokens = {}, components = {}, options = {}, effects, ...unknown } = theme as ThemeFile & Record<string, unknown>;
   if (!isRecord(tokens) || !isRecord(components) || !isRecord(options)) return ['tokens, components and options must be objects'];
   return [
     ...Object.keys(unknown).map((key) => `${key}: unknown section`),
+    ...checkEffects('effects', effects),
     ...Object.keys(tokens).filter((key) => !['light', 'dark', 'shape'].includes(key)).map((key) => `tokens.${key}: unknown section`),
     ...checkValues('tokens.light', tokens.light, colorTokens),
     ...checkValues('tokens.dark', tokens.dark, colorTokens),
     ...checkValues('tokens.shape', tokens.shape, shapeTokens),
     ...Object.entries(components).flatMap(([name, entry]) => {
       if (!NAME.test(name) || !isRecord(entry)) return [`components.${name}: invalid component`];
-      return [...checkValues(`components.${name}.vars`, entry.vars), ...checkDefaults(name, entry.defaults)];
+      return [...checkValues(`components.${name}.vars`, entry.vars), ...checkEffects(`components.${name}.effects`, entry.effects), ...checkDefaults(name, entry.defaults)];
     }),
     ...Object.entries(options).flatMap(([name, value]) => {
       if (name === 'soundPack') return typeof value === 'string' && NAME.test(value) ? [] : ['options.soundPack: invalid value'];
@@ -81,13 +85,16 @@ const rule = (selector: string, values: Tokens | undefined, prefix: string) => {
 /** CSS sin capa: gana a la librería. Se importa después de sus estilos. */
 export function compileTheme(theme: ThemeFile): string {
   assertValid(theme);
-  const { tokens = {}, components = {} } = theme;
+  const { tokens = {}, components = {}, effects } = theme;
   return [
     rule(':root', tokens.shape, '--sl-'),
     // Lo claro no debe pisar lo oscuro que no se haya cambiado.
     rule(":root:not([data-theme='dark'])", tokens.light, '--sl-'),
     rule(":root[data-theme='dark']", tokens.dark, '--sl-'),
-    ...Object.entries(components).map(([name, entry]) => rule(`.sl-${name}`, entry.vars, '--sl-')),
+    // Lo global va a cada pieza, para que los colores sigan a su "data-accent".
+    rule("[class*='sl-']", effectVars(effects), '--sl-all-'),
+    // Las variables escritas a mano mandan sobre las del efecto elegido.
+    ...Object.entries(components).map(([name, entry]) => rule(`.sl-${name}`, { ...effectVars(entry.effects), ...entry.vars }, '--sl-')),
   ].join('');
 }
 
