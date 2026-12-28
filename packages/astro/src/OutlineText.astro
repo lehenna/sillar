@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { OutlineText } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof OutlineText>;
+
+const html = await render(OutlineText, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

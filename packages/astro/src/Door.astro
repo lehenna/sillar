@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Door } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Door>;
+
+const html = await render(Door, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

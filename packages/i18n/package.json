@@ -1,0 +1,35 @@
+{
+  "name": "@lehenna/i18n",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Typed translations, plurals and locale detection",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/i18n#readme",
+  "bugs": "https://github.com/lehenna/sillar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillar.git",
+    "directory": "packages/i18n"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false
+}

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Spacer } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Spacer>;
+
+const html = await render(Spacer, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Price } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Price>;
+
+const html = await render(Price, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,28 @@
+{
+  "name": "@lehenna/config",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Shared TypeScript configuration",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/config#readme",
+  "bugs": "https://github.com/lehenna/sillar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillar.git",
+    "directory": "packages/config"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./tsconfig.json": "./tsconfig.json"
+  },
+  "files": [
+    "tsconfig.json"
+  ]
+}

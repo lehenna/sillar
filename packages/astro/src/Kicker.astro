@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Kicker } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Kicker>;
+
+const html = await render(Kicker, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

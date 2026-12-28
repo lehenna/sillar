@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { RadioGroup } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof RadioGroup>;
+
+const html = await render(RadioGroup, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

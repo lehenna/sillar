@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { GradientText } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof GradientText>;
+
+const html = await render(GradientText, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

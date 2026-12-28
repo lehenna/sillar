@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Cluster } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Cluster>;
+
+const html = await render(Cluster, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

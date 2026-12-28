@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Breadcrumbs } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Breadcrumbs>;
+
+const html = await render(Breadcrumbs, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

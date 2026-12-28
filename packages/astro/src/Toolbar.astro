@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Toolbar } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Toolbar>;
+
+const html = await render(Toolbar, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

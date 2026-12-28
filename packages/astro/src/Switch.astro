@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Switch } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Switch>;
+
+const html = await render(Switch, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

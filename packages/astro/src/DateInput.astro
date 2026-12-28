@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DateInput } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof DateInput>;
+
+const html = await render(DateInput, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

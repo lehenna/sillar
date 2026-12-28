@@ -1,0 +1,11 @@
+---
+import { themeScript } from '@lehenna/core';
+
+interface Props {
+  cookie?: string;
+}
+
+const { cookie } = Astro.props;
+---
+
+<script is:inline set:html={themeScript(cookie)} />

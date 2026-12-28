@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Tree } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Tree>;
+
+const html = await render(Tree, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

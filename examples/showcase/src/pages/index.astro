@@ -1,0 +1,90 @@
+---
+import * as sillar from '@lehenna/astro';
+import { registry, soundNames } from '@lehenna/core';
+import '@lehenna/styles/styles.css';
+import '@lehenna/styles/themes/blobgate.css';
+import '@lehenna/styles/themes/portfolio.css';
+import '@lehenna/styles/themes/bbxlang.css';
+import '@lehenna/styles/themes/osutourney.css';
+
+const { ThemeScript, Select, ThemeToggle, DialogTrigger, Feedback, PreferencesPanel } = sillar;
+const modals = ['Dialog', 'Drawer', 'Sheet', 'ConfirmDialog', 'CommandPalette'];
+const components = sillar as unknown as Record<string, any>;
+const demoProps = ({ name, example, usesId }: (typeof registry)[number]) => (usesId ? { ...example.props, id: `demo-${name}` } : example.props ?? {});
+const entrances = ['fade', 'rise', 'drop', 'left', 'right', 'zoom', 'pop', 'flip', 'blur', 'spin', 'curtain'];
+const hovers = ['lift', 'grow', 'shrink', 'tilt', 'glow', 'bright', 'border', 'underline', 'fill', 'shine', 'wiggle', 'jelly', 'bounce'];
+const moves = ['shake', 'bounce', 'pulse', 'wiggle', 'tada', 'heartbeat', 'flash', 'jelly', 'swing', 'rubber'];
+const presses = ['squish', 'sink', 'shrink', 'grow'];
+const themes = ['sillar', 'blobgate', 'portfolio', 'bbxlang', 'osutourney'].map((t) => ({ value: t, label: t }));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Sillar</title>
+    <ThemeScript />
+    <style is:global>
+      body { margin: 0; }
+      .page { max-width: 72rem; margin: auto; padding: 2rem 1rem 6rem; }
+      .bar { display: flex; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 2rem; }
+      .fx { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .tile { padding: 0.6rem 1rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius-sm); background: var(--sl-color-surface); color: inherit; font: 600 0.8125rem var(--sl-font-mono); cursor: pointer; }
+      .demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+      .demo { border: 1px dashed var(--sl-color-border); border-radius: var(--sl-radius); padding: 1rem; min-width: 0; contain: layout paint; }
+      .demo .sl-arches { --sl-arches-size: 14rem; --sl-arches-position: relative; height: 14rem; }
+      .demo .sl-arches path { fill-opacity: 0.06; }
+      .demo .sl-back-to-top { --sl-back-position: relative; right: auto; bottom: auto; --sl-back-opacity: 1; pointer-events: auto; transform: none; }
+      .demo > small { display: block; margin-bottom: 0.75rem; font: 600 0.75rem var(--sl-font-mono); color: var(--sl-color-muted); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="bar">
+        <h1>Sillar · {registry.length} components</h1>
+        <div id="style"><Select id="theme" label="Style" value="sillar" options={themes} /></div>
+        <ThemeToggle />
+      </div>
+      <PreferencesPanel />
+      <Feedback />
+      <section id="effects">
+        <h2>Entrances</h2>
+        <div class="fx" data-stagger>{entrances.map((n) => <span class="tile" data-animate={n}>{n}</span>)}</div>
+        <h2>Hover</h2>
+        <div class="fx">{hovers.map((n) => <span class="tile" data-hover={n}>{n}</span>)}</div>
+        <h2>Press</h2>
+        <div class="fx">{presses.map((n) => <button class="tile" data-press={n} data-ripple>{n}</button>)}</div>
+        <h2>Click to move</h2>
+        <div class="fx">{moves.map((n) => <button class="tile" data-sl-click={n}>{n}</button>)}<button class="tile" data-sl-burst="">burst</button><button class="tile" data-sl-burst="★">stars</button></div>
+        <h2>Sounds</h2>
+        <div class="fx">{soundNames().map((n) => <button class="tile" data-sl-sound={n}>{n}</button>)}</div>
+      </section>
+      <div class="demos">
+        {
+          registry.map(({ name, example, usesId }) => {
+            const Component = components[name];
+            const slots = Object.entries(example.slots ?? {});
+            return (
+              <div class="demo">
+                <small>{name}</small>
+                {modals.includes(name) && <DialogTrigger variant="outline" size="sm" target={`demo-${name}`}>Open</DialogTrigger>}
+                <Fragment set:html={`<!--demo:${name}-->`} />
+                <Component {...demoProps({ name, example, usesId })}>
+                  {example.children}
+                  {slots.map(([slot, text]) => <Fragment slot={slot}>{text}</Fragment>)}
+                </Component>
+                <Fragment set:html="<!--/demo-->" />
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+    <script>
+      document.getElementById('style')!.addEventListener('sl-change', (e) => {
+        document.documentElement.dataset.style = (e as CustomEvent<string>).detail;
+      });
+    </script>
+  </body>
+</html>

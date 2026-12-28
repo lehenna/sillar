@@ -1,0 +1,89 @@
+/*
+ * El estilo por omisión de Sillar: petróleo y azafrán de Blobgate, con las
+ * curvas y el ritmo del portafolio y bbxlang. Cada aplicación reemplaza lo que
+ * quiera fuera de la capa.
+ */
+@layer sillar.tokens {
+  :root {
+    color-scheme: light;
+    --sl-color-bg: #ecf3f0;
+    --sl-color-surface: #ffffff;
+    --sl-color-surface-2: #e6efec;
+    --sl-color-text: #122623;
+    --sl-color-muted: #455c57;
+    --sl-color-border: #c3d3ce;
+    --sl-color-accent: #0c7c6a;
+    --sl-color-on-accent: #ffffff;
+    --sl-color-primary: #f6b73c;
+    --sl-color-primary-hover: #e9a21b;
+    --sl-color-on-primary: #0a1917;
+    --sl-color-success: #2f7d32;
+    --sl-color-warning: #a15c07;
+    --sl-color-danger: #b42318;
+    --sl-color-on-danger: #ffffff;
+    --sl-color-code-bg: #0a1917;
+    --sl-color-code-text: #e6efec;
+    --sl-font: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+    --sl-font-display: 'Gabarito Variable', var(--sl-font);
+    --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --sl-font-signature: 'Caveat', cursive;
+    --sl-radius: 1rem;
+    --sl-radius-sm: 0.625rem;
+    --sl-radius-control: 999px;
+    --sl-space: 0.25rem;
+    --sl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sl-fast: 0.2s;
+    --sl-slow: 0.65s;
+    --sl-shadow: 0 1px 2px rgb(10 25 23 / 0.05), 0 12px 32px -14px rgb(10 25 23 / 0.2);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --sl-color-bg: #0a1715;
+    --sl-color-surface: #122623;
+    --sl-color-surface-2: #1e3531;
+    --sl-color-text: #e6efec;
+    --sl-color-muted: #859c97;
+    --sl-color-border: #2a423e;
+    --sl-color-accent: #62d5bd;
+    --sl-color-on-accent: #0a1917;
+    --sl-color-success: #7ccf80;
+    --sl-color-warning: #f6b73c;
+    --sl-color-danger: #f87171;
+    --sl-color-on-danger: #2b0b0b;
+    --sl-color-code-bg: #06100f;
+    --sl-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  }
+
+  /* Alto contraste: se suma al tema claro u oscuro. */
+  :root[data-contrast='more'] {
+    --sl-color-bg: light-dark(#ffffff, #000000) !important;
+    --sl-color-surface: light-dark(#ffffff, #000000) !important;
+    --sl-color-surface-2: light-dark(#eeeeee, #1a1a1a) !important;
+    --sl-color-text: light-dark(#000000, #ffffff) !important;
+    --sl-color-muted: light-dark(#262626, #e5e5e5) !important;
+    --sl-color-border: light-dark(#000000, #ffffff) !important;
+    --sl-color-accent: light-dark(#004d40, #8ff5df) !important;
+    --sl-color-on-accent: light-dark(#ffffff, #000000) !important;
+    --sl-color-primary: light-dark(#000000, #ffd54a) !important;
+    --sl-color-on-primary: light-dark(#ffffff, #000000) !important;
+    --sl-color-danger: light-dark(#8a0f08, #ffb4ab) !important;
+    --sl-color-on-danger: light-dark(#ffffff, #000000) !important;
+  }
+
+  /*
+   * Acentos: data-accent en cualquier contenedor recolorea lo que hay dentro,
+   * para que una vista no sea de un solo color.
+   */
+  [data-accent] {
+    --sl-color-accent: light-dark(var(--sl-hue-light), var(--sl-hue-dark));
+    --sl-color-on-accent: light-dark(#ffffff, #0a0f14);
+  }
+  [data-accent='teal'] { --sl-hue-light: #0b6f5f; --sl-hue-dark: #62d5bd; }
+  [data-accent='blue'] { --sl-hue-light: #2d5fc4; --sl-hue-dark: #7aa7ff; }
+  [data-accent='violet'] { --sl-hue-light: #6a45c4; --sl-hue-dark: #b9a2ff; }
+  [data-accent='rose'] { --sl-hue-light: #b52a54; --sl-hue-dark: #ff8fae; }
+  [data-accent='amber'] { --sl-hue-light: #8a5300; --sl-hue-dark: #f6b73c; }
+  [data-accent='lime'] { --sl-hue-light: #44700c; --sl-hue-dark: #c6ff3d; }
+  [data-accent='sky'] { --sl-hue-light: #0a6c8c; --sl-hue-dark: #6fd3f5; }
+}

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { BrowserFrame } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof BrowserFrame>;
+
+const html = await render(BrowserFrame, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

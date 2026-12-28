@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { LoadingBar } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof LoadingBar>;
+
+const html = await render(LoadingBar, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

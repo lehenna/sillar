@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Typewriter } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof Typewriter>;
+
+const html = await render(Typewriter, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

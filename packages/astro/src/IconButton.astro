@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { IconButton } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof IconButton>;
+
+const html = await render(IconButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

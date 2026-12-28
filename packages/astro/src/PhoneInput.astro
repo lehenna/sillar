@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PhoneInput } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PhoneInput>;
+
+const html = await render(PhoneInput, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

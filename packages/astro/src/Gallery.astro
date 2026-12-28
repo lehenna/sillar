@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Gallery } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof Gallery>;
+
+const html = await render(Gallery, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

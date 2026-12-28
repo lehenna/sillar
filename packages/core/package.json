@@ -1,0 +1,48 @@
+{
+  "name": "@lehenna/core",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Framework-free helpers and the markup contract of the primitives",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/core#readme",
+  "bugs": "https://github.com/lehenna/sillar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillar.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "default": "./dist/auto.js"
+    },
+    "./feedback": {
+      "types": "./dist/feedback.d.ts",
+      "default": "./dist/feedback.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/auto.js"
+  ],
+  "dependencies": {
+    "@lehenna/preferences": "workspace:^"
+  }
+}

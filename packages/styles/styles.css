@@ -1,0 +1,15 @@
+/*
+ * Todo va en capas "sillar": cualquier estilo de la aplicación gana sin
+ * !important. Cada pieza se ajusta con sus variables --sl-<pieza>-*.
+ */
+@import '@lehenna/tokens/tokens.css';
+@import './parts/base.css';
+@import './parts/layout.css';
+@import './parts/typography.css';
+@import './parts/actions.css';
+@import './parts/forms.css';
+@import './parts/data.css';
+@import './parts/feedback.css';
+@import './parts/navigation.css';
+@import './parts/effects.css';
+@import './parts/motion.css';

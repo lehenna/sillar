@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { SuccessMark } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof SuccessMark>;
+
+const html = await render(SuccessMark, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

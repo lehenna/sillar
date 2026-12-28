@@ -1,0 +1,14 @@
+[data-style='portfolio'] {
+  --sl-font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --sl-font-display: var(--sl-font);
+  --sl-color-bg: #f6f8fb; --sl-color-surface: #ffffff; --sl-color-surface-2: #e8eef5;
+  --sl-color-text: #0f172a; --sl-color-muted: #56687f; --sl-color-border: #cdd6e3;
+  --sl-color-accent: #3263c4; --sl-color-on-accent: #ffffff;
+  --sl-color-primary: #0f172a; --sl-color-on-primary: #ffffff;
+}
+[data-theme='dark'][data-style='portfolio'] {
+  --sl-color-bg: #0b1120; --sl-color-surface: #111a2e; --sl-color-surface-2: #1a2540;
+  --sl-color-text: #f1f5f9; --sl-color-muted: #94a3b8; --sl-color-border: #27344f;
+  --sl-color-accent: #7aa7ff; --sl-color-on-accent: #0b1120;
+  --sl-color-primary: #f1f5f9; --sl-color-on-primary: #0b1120;
+}

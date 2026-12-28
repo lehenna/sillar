@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Marquee } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Marquee>;
+
+const html = await render(Marquee, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

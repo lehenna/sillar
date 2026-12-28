@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Footer } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Footer>;
+
+const html = await render(Footer, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

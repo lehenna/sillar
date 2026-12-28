@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Comparison } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof Comparison>;
+
+const html = await render(Comparison, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

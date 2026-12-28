@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Button } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Button>;
+
+const html = await render(Button, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

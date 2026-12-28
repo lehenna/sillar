@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Divider } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Divider>;
+
+const html = await render(Divider, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

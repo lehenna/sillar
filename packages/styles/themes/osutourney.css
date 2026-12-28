@@ -1,0 +1,18 @@
+/* Tokens de OsuTourney, publicados aquí bajo MIT por su autor. */
+[data-style='osutourney'] {
+  --sl-font: 'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --sl-font-display: var(--sl-font);
+  --sl-radius: 1rem; --sl-radius-sm: 0.8rem;
+  --sl-color-bg: oklch(0.97 0.01 218); --sl-color-surface: oklch(0.985 0.008 218); --sl-color-surface-2: oklch(0.94 0.025 218);
+  --sl-color-text: oklch(0.2 0.025 218); --sl-color-muted: oklch(0.44 0.035 218); --sl-color-border: oklch(0.88 0.018 218);
+  --sl-color-accent: oklch(0.48 0.13 218); --sl-color-on-accent: oklch(0.98 0.015 218);
+  --sl-color-primary: oklch(0.48 0.13 218); --sl-color-on-primary: oklch(0.98 0.015 218);
+  --sl-color-success: oklch(0.5 0.13 152); --sl-color-warning: oklch(0.52 0.12 65); --sl-color-danger: oklch(0.577 0.245 27.325);
+}
+[data-theme='dark'][data-style='osutourney'] {
+  --sl-color-bg: oklch(0.145 0.022 222); --sl-color-surface: oklch(0.2 0.028 222); --sl-color-surface-2: oklch(0.26 0.032 218);
+  --sl-color-text: oklch(0.97 0.012 218); --sl-color-muted: oklch(0.76 0.032 218); --sl-color-border: oklch(1 0 0 / 13%);
+  --sl-color-accent: oklch(0.8 0.14 218); --sl-color-on-accent: oklch(0.14 0.03 218);
+  --sl-color-primary: oklch(0.8 0.14 218); --sl-color-on-primary: oklch(0.14 0.03 218);
+  --sl-color-success: oklch(0.8 0.15 152); --sl-color-warning: oklch(0.83 0.14 80); --sl-color-danger: oklch(0.704 0.191 22.216);
+}

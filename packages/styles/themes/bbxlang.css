@@ -1,0 +1,16 @@
+[data-style='bbxlang'] {
+  --sl-font: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --sl-font-display: var(--sl-font);
+  --sl-radius: 1.125rem; --sl-radius-sm: 0.875rem;
+  --sl-color-bg: #f6f7f2; --sl-color-surface: #ffffff; --sl-color-surface-2: #eceee6;
+  --sl-color-text: #0c0f0b; --sl-color-muted: #5d6658; --sl-color-border: #d5dccd;
+  --sl-color-accent: #4d7c0f; --sl-color-on-accent: #ffffff;
+  --sl-color-primary: #0c0f0b; --sl-color-on-primary: #f6f7f2;
+  --sl-color-code-bg: #0b0d0a; --sl-color-code-text: #e7ece3;
+}
+[data-theme='dark'][data-style='bbxlang'] {
+  --sl-color-bg: #090a08; --sl-color-surface: #121510; --sl-color-surface-2: #1d211b;
+  --sl-color-text: #eef2ea; --sl-color-muted: #8a9385; --sl-color-border: #2c3229;
+  --sl-color-accent: #c6ff3d; --sl-color-on-accent: #090a08;
+  --sl-color-primary: #c6ff3d; --sl-color-on-primary: #090a08;
+}

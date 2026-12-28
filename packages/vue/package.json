@@ -1,0 +1,44 @@
+{
+  "name": "@lehenna/vue",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Vue components",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/vue#readme",
+  "bugs": "https://github.com/lehenna/sillar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillar.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lehenna/core": "workspace:^",
+    "@lehenna/styles": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5"
+  },
+  "devDependencies": {
+    "vue": "^3.5.0"
+  }
+}

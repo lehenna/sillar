@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DotsBackground } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof DotsBackground>;
+
+const html = await render(DotsBackground, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

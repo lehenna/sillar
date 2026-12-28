@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ErrorMessage } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ErrorMessage>;
+
+const html = await render(ErrorMessage, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

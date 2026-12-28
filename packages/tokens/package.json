@@ -1,0 +1,28 @@
+{
+  "name": "@lehenna/tokens",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Design tokens as CSS variables",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/tokens#readme",
+  "bugs": "https://github.com/lehenna/sillar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillar.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./tokens.css": "./tokens.css"
+  },
+  "files": [
+    "tokens.css"
+  ]
+}

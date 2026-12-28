@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Tooltip } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Tooltip>;
+
+const html = await render(Tooltip, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { BorderBeam } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof BorderBeam>;
+
+const html = await render(BorderBeam, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

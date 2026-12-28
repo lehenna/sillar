@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Ripple } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof Ripple>;
+
+const html = await render(Ripple, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

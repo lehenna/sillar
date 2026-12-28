@@ -1,0 +1,53 @@
+name: Release
+
+# Publica en npm al crear la etiqueta vX.Y.Z (o la release de GitHub con ella).
+# A mano, desde Actions, solo ensaya salvo que se desmarque "dry-run".
+# Ver docs/releasing.md.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Pack and check without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # publicación sin token (OIDC) y procedencia firmada
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: npm con publicación de confianza
+        run: npm install --global npm@^11.15.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      # Solo hace falta el token mientras los paquetes no tengan "trusted publisher".
+      - name: Token de npm, si lo hay
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$HOME/.npmrc"
+          fi
+      - name: Publicar
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node scripts/release.mjs ${{ inputs.dry-run && '--dry-run' || '' }}

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { EmailInput } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof EmailInput>;
+
+const html = await render(EmailInput, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

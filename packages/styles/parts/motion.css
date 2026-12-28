@@ -1,0 +1,172 @@
+/*
+ * Efectos para cualquier elemento, propio o de la aplicación:
+ *   data-animate="rise"   entrada        data-hover="lift glow"  al pasar
+ *   data-press="squish"   al pulsar      data-loop="float"       continuo
+ *   data-stagger          hijos en cascada
+ * Todo se ajusta con variables: --sl-duration, --sl-delay, --sl-distance,
+ * --sl-scale, --sl-lift, --sl-glow, --sl-tilt, --sl-step.
+ */
+@layer sillar.motion {
+  @keyframes sl-in-fade { from { opacity: 0; } }
+  [data-animate='fade'] { animation: sl-in-fade var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-rise { from { opacity: 0; transform: translateY(var(--sl-distance, 16px)); } }
+  [data-animate='rise'] { animation: sl-in-rise var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-drop { from { opacity: 0; transform: translateY(calc(var(--sl-distance, 16px) * -1)); } }
+  [data-animate='drop'] { animation: sl-in-drop var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-left { from { opacity: 0; transform: translateX(calc(var(--sl-distance, 24px) * -1)); } }
+  [data-animate='left'] { animation: sl-in-left var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-right { from { opacity: 0; transform: translateX(var(--sl-distance, 24px)); } }
+  [data-animate='right'] { animation: sl-in-right var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-zoom { from { opacity: 0; transform: scale(var(--sl-scale, 0.85)); } }
+  [data-animate='zoom'] { animation: sl-in-zoom var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-pop { from { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.05); } }
+  [data-animate='pop'] { animation: sl-in-pop var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-flip { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
+  [data-animate='flip'] { animation: sl-in-flip var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-blur { from { opacity: 0; filter: blur(12px); } }
+  [data-animate='blur'] { animation: sl-in-blur var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-spin { from { opacity: 0; transform: rotate(-180deg) scale(0.5); } }
+  [data-animate='spin'] { animation: sl-in-spin var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+  @keyframes sl-in-curtain { from { clip-path: inset(0 100% 0 0); } }
+  [data-animate='curtain'] { animation: sl-in-curtain var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
+
+  @keyframes sl-do-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  [data-animating='shake'], [data-loop='shake'] { animation: sl-do-shake var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='shake'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-bounce { 30% { transform: translateY(-14px); } 55% { transform: translateY(0); } 70% { transform: translateY(-6px); } }
+  [data-animating='bounce'], [data-loop='bounce'] { animation: sl-do-bounce var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='bounce'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-pulse { 50% { transform: scale(1.08); } }
+  [data-animating='pulse'], [data-loop='pulse'] { animation: sl-do-pulse var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='pulse'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-wiggle { 20% { transform: rotate(-6deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+  [data-animating='wiggle'], [data-loop='wiggle'] { animation: sl-do-wiggle var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='wiggle'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-tada { 15% { transform: scale(0.9) rotate(-3deg); } 40%, 70% { transform: scale(1.1) rotate(3deg); } 55%, 85% { transform: scale(1.1) rotate(-3deg); } }
+  [data-animating='tada'], [data-loop='tada'] { animation: sl-do-tada var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='tada'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-heartbeat { 14%, 42% { transform: scale(1.14); } 28%, 70% { transform: scale(1); } }
+  [data-animating='heartbeat'], [data-loop='heartbeat'] { animation: sl-do-heartbeat var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='heartbeat'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-flash { 25%, 75% { opacity: 0.2; } }
+  [data-animating='flash'], [data-loop='flash'] { animation: sl-do-flash var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='flash'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-jelly { 30% { transform: scale(1.2, 0.8); } 50% { transform: scale(0.85, 1.15); } 70% { transform: scale(1.06, 0.94); } }
+  [data-animating='jelly'], [data-loop='jelly'] { animation: sl-do-jelly var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='jelly'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-swing { 20% { transform: rotate(12deg); } 40% { transform: rotate(-9deg); } 60% { transform: rotate(5deg); } 80% { transform: rotate(-3deg); } }
+  [data-animating='swing'], [data-loop='swing'] { animation: sl-do-swing var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='swing'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  @keyframes sl-do-rubber { 30% { transform: scaleX(1.25) scaleY(0.75); } 45% { transform: scaleX(0.85) scaleY(1.15); } 65% { transform: scaleX(1.08) scaleY(0.92); } }
+  [data-animating='rubber'], [data-loop='rubber'] { animation: sl-do-rubber var(--sl-duration, 0.7s) ease-in-out; }
+  [data-loop='rubber'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-loop='float'] { animation: sl-float var(--sl-duration, 4s) ease-in-out infinite; }
+  [data-loop='spin'] { animation: sl-spin var(--sl-duration, 6s) linear infinite; }
+
+  [data-stagger] > * { animation: sl-in-rise var(--sl-duration, 0.5s) var(--sl-ease) both; }
+  [data-stagger='zoom'] > * { animation-name: sl-in-zoom; }
+  [data-stagger='left'] > * { animation-name: sl-in-left; }
+  [data-stagger='fade'] > * { animation-name: sl-in-fade; }
+  [data-stagger] > :nth-child(1) { animation-delay: calc(0 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(2) { animation-delay: calc(1 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(3) { animation-delay: calc(2 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(4) { animation-delay: calc(3 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(5) { animation-delay: calc(4 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(6) { animation-delay: calc(5 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(7) { animation-delay: calc(6 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(8) { animation-delay: calc(7 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(9) { animation-delay: calc(8 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(10) { animation-delay: calc(9 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(11) { animation-delay: calc(10 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(12) { animation-delay: calc(11 * var(--sl-step, 70ms)); }
+  [data-stagger] > :nth-child(n + 13) { animation-delay: calc(12 * var(--sl-step, 70ms)); }
+
+  [data-hover] { transition: translate 0.3s var(--sl-ease), scale 0.3s var(--sl-ease), rotate 0.3s var(--sl-ease), box-shadow 0.3s, filter 0.3s, background-size 0.35s var(--sl-ease), border-color 0.2s; }
+  [data-hover~='lift']:hover { translate: 0 calc(var(--sl-lift, 4px) * -1); box-shadow: var(--sl-shadow); }
+  [data-hover~='grow']:hover { scale: var(--sl-scale, 1.05); }
+  [data-hover~='shrink']:hover { scale: var(--sl-scale, 0.96); }
+  [data-hover~='tilt']:hover { rotate: var(--sl-tilt, -2deg); }
+  [data-hover~='glow']:hover { box-shadow: 0 0 var(--sl-glow, 2rem) -0.25rem color-mix(in srgb, var(--sl-color-accent) 70%, transparent); }
+  [data-hover~='bright']:hover { filter: brightness(1.12); }
+  [data-hover~='border']:hover { border-color: var(--sl-color-accent); }
+  [data-hover~='underline'] { background: linear-gradient(var(--sl-color-accent), var(--sl-color-accent)) left bottom / 0 2px no-repeat; }
+  [data-hover~='underline']:hover { background-size: 100% 2px; }
+  [data-hover~='fill'] { background: linear-gradient(color-mix(in srgb, var(--sl-color-accent) 18%, transparent), color-mix(in srgb, var(--sl-color-accent) 18%, transparent)) left / 0 100% no-repeat; }
+  [data-hover~='fill']:hover { background-size: 100% 100%; }
+  [data-hover~='shine'] { position: relative; overflow: hidden; }
+  [data-hover~='shine']::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.35) 50%, transparent 60%); transform: translateX(-120%); pointer-events: none; }
+  [data-hover~='shine']:hover::before { transform: translateX(120%); transition: transform 0.7s var(--sl-ease); }
+  [data-hover~='wiggle']:hover { animation: sl-do-wiggle 0.6s ease-in-out; }
+  [data-hover~='jelly']:hover { animation: sl-do-jelly 0.7s ease-in-out; }
+  [data-hover~='bounce']:hover { animation: sl-do-bounce 0.7s ease-in-out; }
+
+  [data-press] { transition: scale 0.15s var(--sl-ease), translate 0.15s var(--sl-ease); }
+  [data-press='squish']:active { scale: 1.06 0.9; }
+  [data-press='sink']:active { translate: 0 3px; }
+  [data-press='shrink']:active { scale: 0.92; }
+  [data-press='grow']:active { scale: 1.08; }
+
+  [data-focus='halo']:focus-visible, [data-focus='halo']:has(:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-color-accent) 35%, transparent); }
+  [class*='sl-']:focus-visible { animation: sl-focus 0.35s var(--sl-ease); }
+  @keyframes sl-focus { from { outline-offset: 8px; outline-color: transparent; } }
+
+  .sl-particle { position: fixed; z-index: 200; width: 0.45rem; height: 0.3rem; margin: -0.15rem; font-style: normal; pointer-events: none; background: var(--sl-particle-color, hsl(var(--sl-hue, 200) 85% 55%)); animation: sl-burst var(--sl-duration, 0.8s) var(--sl-ease) forwards; }
+  .sl-particle:not(:empty) { width: auto; height: auto; background: none; }
+
+  /* Diálogos y paneles: entran y también salen. */
+  @supports (transition-behavior: allow-discrete) {
+    dialog[class*='sl-'], [popover][class*='sl-'] { opacity: 0; transform: var(--sl-enter, translateY(var(--sl-distance, 10px)) scale(0.97)); transition: opacity 0.2s, transform 0.3s var(--sl-ease), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+    dialog[class*='sl-'][open], [popover][class*='sl-']:popover-open { opacity: 1; transform: none; animation: none; }
+    @starting-style {
+      dialog[class*='sl-'][open], [popover][class*='sl-']:popover-open { opacity: 0; transform: var(--sl-enter, translateY(var(--sl-distance, 10px)) scale(0.97)); }
+    }
+    /* El fondo se funde en vez de aparecer de golpe. */
+    dialog[class*='sl-']::backdrop { opacity: 0; transition: opacity 0.25s, overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+    dialog[class*='sl-'][open]::backdrop { opacity: 1; }
+    @starting-style { dialog[class*='sl-'][open]::backdrop { opacity: 0; } }
+
+    dialog.sl-drawer { transform: translateX(100%); }
+    dialog.sl-drawer[open] { transform: none; }
+    dialog.sl-sheet { transform: translateY(100%); }
+    dialog.sl-sheet[open] { transform: none; }
+    @starting-style {
+      dialog.sl-drawer[open] { transform: translateX(100%); }
+      dialog.sl-sheet[open] { transform: translateY(100%); }
+    }
+  }
+
+  /* Cada diálogo puede entrar a su manera: effect="zoom|drop|flip|rise|swing". */
+  dialog[data-effect='zoom'] { --sl-enter: scale(0.6); }
+  dialog[data-effect='drop'] { --sl-enter: translateY(-40vh); }
+  dialog[data-effect='rise'] { --sl-enter: translateY(40vh); }
+  dialog[data-effect='flip'] { --sl-enter: perspective(800px) rotateX(-70deg); }
+  dialog[data-effect='swing'] { --sl-enter: rotate(-6deg) scale(0.9); }
+  dialog.sl-command-palette { --sl-enter: translateY(-24px) scale(0.96); }
+  dialog.sl-confirm-dialog { --sl-enter: scale(0.85); }
+
+  /* Identidad: un filo de color dice qué clase de ventana es. */
+  :is(.sl-dialog, .sl-confirm-dialog, .sl-command-palette) { border-top: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
+  .sl-confirm-dialog { --sl-dialog-accent: var(--sl-color-danger); }
+  .sl-drawer[data-side='right'] { border-left: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
+  .sl-sheet[data-side='bottom'] { border-top: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
+
+  /* El contenido entra un instante después que la ventana. */
+  dialog[class*='sl-'][open] .sl-dialog-box > * { animation: sl-in-rise 0.35s var(--sl-ease) 0.04s both; }
+  dialog[class*='sl-'][open] .sl-dialog-box > :nth-child(2) { animation-delay: 0.08s; }
+  dialog[class*='sl-'][open] .sl-dialog-box > :nth-child(n + 3) { animation-delay: 0.12s; }
+
+  dialog[data-dragging] { transition: none !important; will-change: translate; }
+  :root[data-motion='minimal'] dialog[class*='sl-'] { --sl-enter: none; --sl-backdrop-blur: 0; }
+
+  .sl-toast { position: relative; overflow: hidden; }
+  .sl-toast::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--sl-tone, var(--sl-color-accent)); transform-origin: left; animation: sl-life var(--sl-toast-life, 4s) linear forwards; }
+  @keyframes sl-life { to { transform: scaleX(0); } }
+}
+
+@layer sillar.components {
+  .sl-success-mark { display: inline-block; width: var(--sl-mark-size, 4rem); color: var(--sl-color-success); }
+  .sl-success-mark svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: sl-do-pulse 0.4s 0.7s ease-out; }
+  .sl-success-mark :is(circle, path) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sl-draw 0.5s var(--sl-ease) forwards; }
+  .sl-success-mark path { animation-delay: 0.4s; }
+  @keyframes sl-draw { to { stroke-dashoffset: 0; } }
+}

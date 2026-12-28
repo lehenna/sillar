@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Glow } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Glow>;
+
+const html = await render(Glow, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

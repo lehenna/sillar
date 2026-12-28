@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { InputGroup } from '@lehenna/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof InputGroup>;
+
+const html = await render(InputGroup, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
