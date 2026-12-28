@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ShowcaseSection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof ShowcaseSection>;
+
+const html = await render(ShowcaseSection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

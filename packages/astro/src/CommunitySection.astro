@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { CommunitySection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof CommunitySection>;
+
+const html = await render(CommunitySection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

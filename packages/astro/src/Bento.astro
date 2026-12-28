@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Bento } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Bento>;
+
+const html = await render(Bento, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

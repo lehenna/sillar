@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TrackRow } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TrackRow>;
+
+const html = await render(TrackRow, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

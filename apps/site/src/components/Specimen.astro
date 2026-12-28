@@ -1,0 +1,34 @@
+---
+// Un componente pintado con su ejemplo, igual en el catálogo y en la demo.
+import * as sillar from '@sillarui/astro';
+import { html, type Component } from '@sillarui/core';
+import { sample } from '../lib/samples';
+
+interface Props {
+  component: Component;
+  section: string;
+}
+
+const { component, section } = Astro.props;
+const { name, example, usesId } = component;
+const views = sillar as unknown as Record<string, any>;
+const View = views[name];
+const { Button, DialogTrigger } = sillar;
+const modals = ['Dialog', 'Drawer', 'Sheet', 'ConfirmDialog', 'CommandPalette'];
+// Muestras con el mismo nombre de campo se desmarcarían entre sí: cada una lleva el suyo.
+const given = { ...component.defaults, ...example.props } as { name?: unknown };
+// Solo si es de un campo: el nombre de una persona se queda como está.
+const field = typeof given.name === 'string' && given.name !== '' && html(component, example.props).includes(`name="${given.name}"`);
+const own = field ? { name: `demo-${name}` } : {};
+const props = sample({ ...example.props, ...own, ...(usesId && { id: `demo-${name}` }) }) as object;
+// Los ejemplos de disposición traen solo "A · B · C": aquí se reparten en piezas para que se vea qué hacen.
+const pressed = ['ButtonGroup', 'Toolbar'].includes(name);
+const parts = (pressed || section === 'layout') && example.children?.includes(' · ') ? example.children.split(' · ') : [];
+---
+
+{modals.includes(name) && <DialogTrigger variant="outline" size="sm" target={`demo-${name}`}>Open</DialogTrigger>}
+<View {...props}>
+  {parts.length === 0 && example.children}
+  {parts.map((part) => (pressed ? <Button variant="outline" size="sm">{part}</Button> : <span class="tile">{part}</span>))}
+  {Object.entries(example.slots ?? {}).map(([slot, text]) => <Fragment slot={slot}>{text as string}</Fragment>)}
+</View>

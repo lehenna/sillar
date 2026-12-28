@@ -1,6 +1,9 @@
 @layer sillarui.components {
   .sl-hero, .sl-call-to-action, .sl-feature-grid, .sl-feature-split, .sl-pricing-section, .sl-testimonial-wall, .sl-faq-section, .sl-logo-cloud,
-  .sl-stats-band, .sl-team-section, .sl-steps-section, .sl-gallery-section, .sl-timeline-section, .sl-blog-section, .sl-contact-section, .sl-newsletter-section {
+  .sl-stats-band, .sl-team-section, .sl-steps-section, .sl-gallery-section, .sl-timeline-section, .sl-blog-section, .sl-contact-section, .sl-newsletter-section,
+  .sl-changelog-section, .sl-comparison-section, .sl-schedule-section, .sl-dashboard-section, .sl-download-section, .sl-ranking-section,
+  .sl-product-section, .sl-reviews-section, .sl-video-section, .sl-album-section, .sl-episode-section, .sl-glossary-section,
+  .sl-events-section, .sl-achievement-section, .sl-showcase-section, .sl-community-section, .sl-people-section, .sl-jobs-section, .sl-api-section, .sl-status-section, .sl-install-section, .sl-roadmap-section {
     display: grid;
     gap: 1.5rem;
     padding-block: var(--sl-section-space, 3rem);
@@ -27,5 +30,6 @@
   .sl-steps-section h3::before { content: counter(sl-step) '. '; color: var(--sl-color-accent); }
   .sl-steps-section :is(h3, p) { margin: 0; }
   .sl-steps-section p { color: var(--sl-color-muted); }
+  .sl-roadmap-section { grid-template-columns: minmax(0, 1fr); }
   .sl-contact-section > .sl-contact-form { max-width: 36rem; }
 }

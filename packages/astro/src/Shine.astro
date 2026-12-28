@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Shine } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Shine>;
+
+const html = await render(Shine, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

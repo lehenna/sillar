@@ -1,4 +1,4 @@
-import { define } from '../component.js';
+import { define, use, type Component } from '../component.js';
 import { calendar } from './calendar.js';
 import { icon } from '../icons.js';
 import { h, slot, type Child, type Element } from '../node.js';
@@ -182,3 +182,62 @@ export const PreferencesPanel = define('PreferencesPanel', { themeLabel: 'Theme'
     flag(p.soundLabel, 'sound', 'on', 'off', 'volume', true),
     h('fieldset', { class: 'sl-segmented' }, h('legend', {}, p.volumeLabel), level('low', p.low), level('medium', p.medium), level('high', p.high)));
 }, { props: { id: 'prefs' } });
+
+/** Un campo con un texto fijo delante o detrás. */
+const affixed = (name: string, mark: { prefix?: string; suffix?: string }, extra: Record<string, unknown>) =>
+  define(name, { ...labelled, ...{ prefix: '', suffix: '' }, ...mark }, (p, id) =>
+    field(p, id, (attrs) => h('div', { class: 'sl-group' }, p.prefix && h('span', { 'aria-hidden': 'true' }, p.prefix), h('input', { type: 'text', ...extra, ...attrs }), p.suffix && h('span', { 'aria-hidden': 'true' }, p.suffix))), example);
+
+export const CurrencyInput = affixed('CurrencyInput', { prefix: '$' }, { inputmode: 'decimal' });
+export const PercentInput = affixed('PercentInput', { suffix: '%' }, { inputmode: 'decimal' });
+export const UsernameInput = affixed('UsernameInput', { prefix: '@' }, { autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' });
+export const DomainInput = affixed('DomainInput', { prefix: 'https://', suffix: '.com' }, { inputmode: 'url', autocapitalize: 'none', spellcheck: 'false' });
+
+export const SwitchGroup = define('SwitchGroup', { legend: '', items: [] as { name: string; label: string; checked?: boolean }[] }, (p) =>
+  h('fieldset', { $rest: true }, p.legend && h('legend', {}, p.legend), p.items.map((i) => h('label', {}, h('span', {}, i.label), h('input', { type: 'checkbox', role: 'switch', name: i.name, checked: i.checked || undefined })))),
+  { props: { legend: 'Notify me', items: [{ name: 'email', label: 'By email', checked: true }, { name: 'push', label: 'On this device' }] } });
+
+export const SwatchPicker = define('SwatchPicker', { legend: 'Color', name: 'color', value: '', colors: swatches }, (p) =>
+  h('fieldset', { $rest: true }, h('legend', {}, p.legend), p.colors.map((c) => h('input', { type: 'radio', name: p.name, value: c, 'aria-label': c, checked: c === p.value || undefined, style: { '--sl-swatch': c } }))),
+  { props: { value: '#3b6fd8' } });
+
+const symbols = ['star', 'heart', 'bolt', 'folder', 'user', 'globe', 'bell', 'chart'];
+export const IconPicker = define('IconPicker', { legend: 'Icon', name: 'icon', value: '', icons: symbols }, (p) =>
+  h('fieldset', { $rest: true }, h('legend', {}, p.legend), p.icons.map((i) => h('label', {}, h('input', { type: 'radio', name: p.name, value: i, 'aria-label': i, checked: i === p.value || undefined }), icon(i, 18)))),
+  { props: { value: 'star' } });
+
+/** Casillas o radios cortos, uno al lado de otro. */
+const picks = (name: string, type: 'checkbox' | 'radio', legend: string, list: string[], value: string[]) =>
+  define(name, { legend, name: name.toLowerCase(), values: [] as string[], items: list }, (p) =>
+    h('fieldset', { $rest: true }, h('legend', {}, p.legend), p.items.map((item) => h('label', {}, h('input', { type, name: p.name, value: item, checked: p.values.includes(item) || undefined }), h('span', {}, item)))),
+    { props: { values: value } });
+
+export const WeekdayPicker = picks('WeekdayPicker', 'checkbox', 'Days', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Mon', 'Wed']);
+export const MonthPicker = picks('MonthPicker', 'radio', 'Month', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ['Mar']);
+export const ScaleInput = picks('ScaleInput', 'radio', 'How likely are you to recommend us?', Array.from({ length: 11 }, (_, n) => String(n)), ['8']);
+
+export const MinMaxInput = define('MinMaxInput', { legend: 'Range', name: 'range', min: '', max: '', minLabel: 'Minimum', maxLabel: 'Maximum' }, (p) =>
+  h('fieldset', { $rest: true }, h('legend', {}, p.legend), h('input', { class: 'sl-control', inputmode: 'decimal', name: `${p.name}-min`, value: p.min, placeholder: p.minLabel, 'aria-label': p.minLabel }), h('span', { 'aria-hidden': 'true' }, '–'), h('input', { class: 'sl-control', inputmode: 'decimal', name: `${p.name}-max`, value: p.max, placeholder: p.maxLabel, 'aria-label': p.maxLabel })),
+  { props: { min: '10', max: '90' } });
+
+/** Dos campos de fecha u hora que forman un intervalo. */
+const interval = <P extends object>(name: string, piece: Component<P>, legend: string, from: string, to: string) =>
+  define(name, { legend, name: name.toLowerCase(), from: '', to: '', fromLabel: 'From', toLabel: 'To' }, (p, id) =>
+    h('fieldset', { $rest: true }, h('legend', {}, p.legend), use(piece, { id: `${id}-from`, label: p.fromLabel, name: `${p.name}-from`, value: p.from } as unknown as Partial<P>), use(piece, { id: `${id}-to`, label: p.toLabel, name: `${p.name}-to`, value: p.to } as unknown as Partial<P>)),
+    { props: { id: name.toLowerCase(), from, to } });
+
+export const DateRange = interval('DateRange', DateInput, 'Dates', '2027-01-10', '2027-01-20');
+export const TimeRange = interval('TimeRange', TimeInput, 'Hours', '09:00', '18:00');
+
+export const PasswordStrength = define('PasswordStrength', { score: 0, label: 'Password strength', levels: ['Too short', 'Weak', 'Fair', 'Good', 'Strong'] }, (p) => {
+  const score = Math.min(4, Math.max(0, Math.round(p.score)));
+  return h('div', { 'data-score': score }, h('div', { role: 'meter', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': 4, 'aria-valuenow': score, 'aria-valuetext': p.levels[score] }, [1, 2, 3, 4].map((n) => h('i', { 'data-on': n <= score ? 'true' : undefined }))), h('small', {}, p.levels[score]));
+}, { props: { score: 3 } });
+export const NameFields = define('NameFields', { legend: 'Name', firstLabel: 'First name', lastLabel: 'Last name', first: '', last: '' }, (p, id) =>
+  h('fieldset', { $rest: true }, h('legend', {}, p.legend), use(Input, { id: `${id}-first`, label: p.firstLabel, name: 'first-name', autocomplete: 'given-name', value: p.first }), use(Input, { id: `${id}-last`, label: p.lastLabel, name: 'last-name', autocomplete: 'family-name', value: p.last })),
+  { props: { id: 'name' } });
+export const AddressFields = define('AddressFields', { legend: 'Address', streetLabel: 'Street', cityLabel: 'City', postalLabel: 'Postal code', countryLabel: 'Country' }, (p, id) =>
+  h('fieldset', { $rest: true }, h('legend', {}, p.legend), [['street', p.streetLabel, 'street-address'], ['city', p.cityLabel, 'address-level2'], ['postal', p.postalLabel, 'postal-code'], ['country', p.countryLabel, 'country-name']].map(([name, label, fill]) => use(Input, { id: `${id}-${name}`, label: label!, name: name!, autocomplete: fill! }))),
+  { props: { id: 'address' } });
+export const TermsCheck = define('TermsCheck', { name: 'terms', href: '#', before: 'I accept the', link: 'terms', required: true }, (p) =>
+  h('label', {}, h('input', { type: 'checkbox', name: p.name, required: p.required || undefined, $rest: true }), h('span', {}, p.before, ' ', h('a', { href: p.href }, p.link))));

@@ -1,0 +1,15 @@
+---
+import { AgendaCard, Calendar, FileManager, KanbanBoard, Split, Stack } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="workspace" text="The week of a small team.">
+  <KanbanBoard columns={[{ title: 'To do', cards: [{ title: 'Write docs' }, { title: 'Add charts', text: 'Bars and lines.' }] }, { title: 'Doing', tone: 'warning', cards: [{ title: 'Review' }] }, { title: 'Done', tone: 'success', cards: [{ title: 'Publish' }] }]} />
+  <Split ratio="minmax(0, 2fr) minmax(0, 1fr)">
+    <FileManager files={[{ name: 'report.pdf', size: '240 KB', href: '#report' }]} />
+    <Stack slot="aside">
+      <Calendar month="2027-01" />
+      <AgendaCard events={[{ time: '09:00', title: 'Standup' }, { time: '14:00', title: 'Release', place: 'Room 2' }]} />
+    </Stack>
+  </Split>
+</Demo>

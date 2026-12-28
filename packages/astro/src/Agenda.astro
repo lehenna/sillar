@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Agenda } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Agenda>;
+
+const html = await render(Agenda, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

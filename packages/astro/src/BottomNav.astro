@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { BottomNav } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof BottomNav>;
+
+const html = await render(BottomNav, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

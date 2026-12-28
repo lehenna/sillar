@@ -43,3 +43,19 @@ export const Terminal = define('Terminal', { title: 'bash', lines: [] as string[
 });
 export const BrowserFrame = define('BrowserFrame', { url: '' }, (p) => h('figure', {}, h('header', {}, h('i', {}), h('i', {}), h('i', {}), h('span', {}, p.url)), h('div', {}, slot())), { props: { url: 'lehenna.com' }, children: 'Preview' });
 export const PhoneFrame = define('PhoneFrame', {}, () => h('div', {}, region('status', 'header'), h('div', {}, slot())), { children: 'Screen' });
+
+const wrap = (name: string, text: string) => define(name, {}, () => h('div', {}, slot()), { children: text });
+const scene = (name: string, parts: number) => define(name, {}, () => h('div', { 'aria-hidden': 'true' }, Array.from({ length: parts }, (_, n) => h('i', { style: { '--sl-i': n } }))));
+
+export const Shine = wrap('Shine', 'Shines on hover');
+export const Halo = wrap('Halo', 'Halo');
+export const Pulse = wrap('Pulse', 'Pulse');
+export const Breathe = wrap('Breathe', 'Breathes');
+export const Wiggle = wrap('Wiggle', 'Wiggles on hover');
+export const Lift = wrap('Lift', 'Lifts on hover');
+export const Scanlines = wrap('Scanlines', 'Retro');
+export const Waves = scene('Waves', 3);
+export const Blobs = scene('Blobs', 3);
+export const Starfield = scene('Starfield', 40);
+export const Orbit = define('Orbit', { seconds: 12 }, (p) => h('div', { style: { '--sl-orbit': `${p.seconds}s` } }, region('center', 'div', { class: 'sl-orbit-center' }), h('div', { class: 'sl-orbit-ring' }, slot())), { children: '●', slots: { center: 'Core' } });
+export const Ribbon = define('Ribbon', { label: 'New' }, (p) => h('div', {}, slot(), h('span', {}, p.label)), { children: 'Card' });

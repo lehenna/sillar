@@ -1,8 +1,9 @@
 ---
-import { AppShell, CommandPalette, DialogTrigger, Feedback, ThemeScript, ThemeToggle, Toaster } from '@sillarui/astro';
+import { AppShell, CommandPalette, DialogTrigger, Feedback, ThemeToggle, Toaster } from '@sillarui/astro';
 import '@sillarui/styles/styles.css';
 import '../site.css';
 import Configurator from '../components/Configurator.astro';
+import SavedTheme from '../components/SavedTheme.astro';
 import { paths } from '@sillarui/core';
 import { root, sections } from '../lib/sections';
 
@@ -21,21 +22,13 @@ const search = sections.flatMap((s) => s.components.map((c) => ({ label: `${c.na
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <ThemeScript />
-    {/* El tema guardado se pone antes del primer pintado; como texto, nunca como HTML. */}
-    <script is:inline>
-      try {
-        const style = document.createElement('style');
-        style.id = 'sl-theme';
-        style.textContent = localStorage.getItem('sl-site-css') || '';
-        document.head.appendChild(style);
-      } catch {}
-    </script>
+    <SavedTheme />
   </head>
   <body>
     <AppShell id="site" panelLabel="Theme">
       <div slot="header" class="brand">
         <a href={root}>Sillar UI</a>
+        <a class="brand-link" href={`${root}demo/`}>Demo</a>
         <DialogTrigger variant="outline" size="sm" target="search">Search · Ctrl K</DialogTrigger>
         <ThemeToggle />
       </div>

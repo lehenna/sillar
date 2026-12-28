@@ -7,9 +7,11 @@ import { parseArgs } from 'node:util';
 import { add, blocks } from './add.js';
 import { audit, files, frameworks, themeFiles } from './index.js';
 import { init } from './init.js';
+import { stylesFor } from './styles.js';
 
 const usage = `sillarui init [--theme <file or code>] [--framework <name>] [--out <folder>] [--no-install] [--force]
 sillarui add <block...> --out <folder> [--force]
+sillarui styles <folder or file...> --out <file>
 sillarui theme <file or code> --out <folder> [--react] [--vue] [--astro]
 sillarui generate <module> --out <folder> [--react] [--vue] [--astro] [--from <specifier>]
 sillarui audit <module> [--css <file>]`;
@@ -24,7 +26,7 @@ const { values, positionals } = parseArgs({
   options: { out: { type: 'string' }, from: { type: 'string' }, css: { type: 'string', multiple: true }, theme: { type: 'string' }, framework: { type: 'string' }, force: { type: 'boolean' }, 'no-install': { type: 'boolean' }, react: { type: 'boolean' }, vue: { type: 'boolean' }, astro: { type: 'boolean' } },
 });
 const [command, entry] = positionals;
-if (!['init', 'add', 'generate', 'audit', 'theme'].includes(command)) fail(usage);
+if (!['init', 'add', 'styles', 'generate', 'audit', 'theme'].includes(command)) fail(usage);
 if (command !== 'init' && !entry) fail(command === 'add' ? `${usage}\n\nBlocks: ${blocks.join(', ')}` : usage);
 
 function write(folder, output) {
@@ -60,6 +62,19 @@ if (command === 'add') {
     const written = add(positionals.slice(1), values.out, { force: values.force });
     console.log(`${written.join(', ')} written to ${values.out}`);
     console.log(`For your framework: npx sillarui generate ${join(values.out, written[0])} --out ${values.out}/ui --react`);
+  } catch (error) {
+    fail(error.message);
+  }
+  process.exit(0);
+}
+
+if (command === 'styles') {
+  if (!values.out) fail(usage);
+  try {
+    const { css, names } = stylesFor(positionals.slice(1));
+    mkdirSync(dirname(values.out), { recursive: true });
+    writeFileSync(values.out, css);
+    console.log(`Styles of ${names.length} components written to ${values.out} (${Math.round(css.length / 1024)} KB)`);
   } catch (error) {
     fail(error.message);
   }

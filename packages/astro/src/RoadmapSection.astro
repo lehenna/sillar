@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { RoadmapSection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof RoadmapSection>;
+
+const html = await render(RoadmapSection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

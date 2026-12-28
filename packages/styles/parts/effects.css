@@ -81,3 +81,42 @@
   .sl-phone-frame { width: 16rem; aspect-ratio: 9 / 18; display: flex; flex-direction: column; overflow: hidden; border: 0.625rem solid var(--sl-color-text); border-radius: 2.25rem; background: var(--sl-color-surface); }
   .sl-phone-frame > div { flex: 1; overflow: auto; padding: 1rem; }
 }
+
+@layer sillarui.components {
+  .sl-shine { position: relative; overflow: hidden; }
+  .sl-shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--sl-color-accent) 30%, transparent) 50%, transparent 65%); transform: translateX(-100%); pointer-events: none; }
+  .sl-halo { position: relative; display: inline-block; isolation: isolate; }
+  .sl-halo::before { content: ''; position: absolute; inset: -20%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--sl-halo-color, var(--sl-color-accent)) 35%, transparent), transparent); pointer-events: none; }
+  .sl-pulse { display: inline-block; border-radius: var(--sl-radius); }
+  .sl-breathe { display: inline-block; }
+  .sl-wiggle, .sl-lift { display: inline-block; }
+  .sl-lift { transition: transform var(--sl-fast) var(--sl-ease); }
+  .sl-lift:hover { transform: translateY(-4px); }
+  .sl-scanlines { position: relative; }
+  .sl-scanlines::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, var(--sl-color-text) 8%, transparent) 2px 3px); pointer-events: none; }
+  :is(.sl-waves, .sl-blobs, .sl-starfield) { position: relative; overflow: hidden; min-height: var(--sl-scene-height, 8rem); border-radius: var(--sl-radius); }
+  .sl-waves i { position: absolute; bottom: -12rem; left: -50%; width: 200%; height: 16rem; border-radius: 43%; background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); }
+  .sl-blobs i { position: absolute; top: calc(var(--sl-i) * 22%); left: calc(var(--sl-i) * 30%); width: 8rem; height: 8rem; border-radius: 50%; background: color-mix(in srgb, var(--sl-color-accent) 30%, transparent); filter: blur(24px); }
+  .sl-starfield i { position: absolute; top: calc(mod(var(--sl-i) * 37, 100) * 1%); left: calc(mod(var(--sl-i) * 61, 100) * 1%); width: 2px; height: 2px; border-radius: 50%; background: var(--sl-color-text); opacity: 0.5; }
+  .sl-orbit { position: relative; display: grid; place-items: center; width: var(--sl-orbit-size, 8rem); aspect-ratio: 1; }
+  .sl-orbit-ring { position: absolute; inset: 0; display: flex; justify-content: center; border: 1px dashed var(--sl-color-border); border-radius: 50%; }
+  .sl-orbit-ring > * { transform: translateY(-50%); }
+  .sl-ribbon { position: relative; overflow: hidden; min-height: 4rem; }
+  .sl-ribbon > span { position: absolute; top: 0.75rem; right: -2rem; width: 7rem; transform: rotate(45deg); background: var(--sl-color-accent); color: var(--sl-color-on-accent); font: 700 0.6875rem / 1.6 var(--sl-font-mono); text-align: center; }
+}
+
+@layer sillarui.motion {
+  .sl-shine:hover::after { transition: transform 0.7s var(--sl-ease); transform: translateX(100%); }
+  .sl-pulse { animation: sl-halo-pulse 2s infinite; }
+  .sl-breathe { animation: sl-breathe 4s ease-in-out infinite; }
+  .sl-wiggle:hover { animation: sl-wiggle 0.5s ease-in-out; }
+  .sl-waves i { animation: sl-spin calc((var(--sl-i) * 3 + 9) * 1s) linear infinite; }
+  .sl-blobs i { animation: sl-drift calc((var(--sl-i) * 2 + 6) * 1s) ease-in-out infinite alternate; }
+  .sl-starfield i { animation: sl-twinkle calc((mod(var(--sl-i), 5) + 2) * 1s) ease-in-out infinite alternate; }
+  .sl-orbit-ring { animation: sl-spin var(--sl-orbit, 12s) linear infinite; }
+  @keyframes sl-halo-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sl-color-accent) 60%, transparent); } to { box-shadow: 0 0 0 0.75rem transparent; } }
+  @keyframes sl-breathe { 50% { transform: scale(1.05); } }
+  @keyframes sl-wiggle { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+  @keyframes sl-drift { to { transform: translate(2rem, -1rem) scale(1.2); } }
+  @keyframes sl-twinkle { to { opacity: 0.05; } }
+}

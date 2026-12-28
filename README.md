@@ -1,6 +1,6 @@
 # Sillar UI
 
-A component library for React, Vue and Astro: 215 components defined once, with the same markup, styles and behavior everywhere, and customized per application.
+A component library for React, Vue and Astro: 415 components defined once, with the same markup, styles and behavior everywhere, and customized per application.
 
 | Package | What it has | Depends on |
 |---|---|---|
@@ -74,9 +74,13 @@ import '@sillarui/styles/styles.css';
 
 ## Server first
 
-Components are HTML from the server. In React server components, one that has behavior only asks for its client half when that use needs it. For pages without JavaScript, import from `@sillarui/react/static`. Only those with behavior (78 of 215) ship client code; in React they are the `'use client'` half of the package. Put `<Feedback />` once in the layout for ripple and sounds.
+Components are HTML from the server. In React server components, one that has behavior only asks for its client half when that use needs it. For pages without JavaScript, import from `@sillarui/react/static`. Only those with behavior (102 of 415) ship client code; in React they are the `'use client'` half of the package. Put `<Feedback />` once in the layout for ripple and sounds.
 
 There are no unstyleable native controls: selects, dates, times, colors, meters, tooltips and validation messages are Sillar UI's own. Forms still submit natively.
+
+## Only what you use
+
+Behaviors load when a page has something that needs them, and in React each component is its own client file. The full stylesheet is 26 KB compressed; [`sillarui styles`](packages/cli/README.md) writes one with only the rules of the components you import.
 
 ## Accessibility, motion and sound
 

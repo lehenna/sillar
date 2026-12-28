@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
+// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+await (await import('@sillarui/core')).loadBehaviors();
+
 const core = await import('@sillarui/core');
 const { behavior, Button, Card, define, extend, h, html, mountAll, slot, use } = core;
 

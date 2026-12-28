@@ -29,6 +29,12 @@ const NAMES: Record<string, string> = {
   'stroke-width': 'strokeWidth',
   'stroke-linecap': 'strokeLinecap',
   'stroke-linejoin': 'strokeLinejoin',
+  'stroke-dasharray': 'strokeDasharray',
+  'stroke-dashoffset': 'strokeDashoffset',
+  'vector-effect': 'vectorEffect',
+  autocapitalize: 'autoCapitalize',
+  colspan: 'colSpan',
+  spellcheck: 'spellCheck',
 };
 
 const camel = (name: string) => (name.startsWith('--') ? name : name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()));

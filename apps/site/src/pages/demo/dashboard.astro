@@ -1,0 +1,20 @@
+---
+import { ActivityFeed, Card, ChartCard, DonutChart, Grid, KpiCard, LineChart, Split, StatGrid, Table } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+
+const week = [{ label: 'Mon', value: 30 }, { label: 'Tue', value: 52 }, { label: 'Wed', value: 41 }];
+---
+
+<Demo current="dashboard" text="This month at a glance.">
+  <StatGrid stats={[{ label: 'Users', value: '1,204', change: '+8%' }, { label: 'Revenue', value: '$4,310', change: '+3%' }, { label: 'Errors', value: '12', change: '+2', tone: 'danger' }]} />
+  <Grid>
+    <ChartCard title="Visits" data={week} />
+    <KpiCard label="Revenue" value="$4,310" change="+3%" trend={[3, 5, 4, 8, 7, 11]} />
+    <Card><span slot="header">Traffic</span><DonutChart data={week} total="123" /></Card>
+  </Grid>
+  <Split ratio="minmax(0, 2fr) minmax(0, 1fr)">
+    <Card><span slot="header">Signups</span><LineChart data={week} /></Card>
+    <Card slot="aside"><span slot="header">Activity</span><ActivityFeed items={[{ name: 'Ada', action: 'published a release', time: '2 h' }, { name: 'Grace', action: 'opened an issue', time: '5 h' }]} /></Card>
+  </Split>
+  <Table sortable columns={['File', 'Size', 'Downloads']} rows={[['report.pdf', '240 KB', '81'], ['photo.png', '1.2 MB', '34'], ['notes.txt', '1 KB', '12']]} />
+</Demo>

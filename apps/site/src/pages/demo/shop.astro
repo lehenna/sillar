@@ -1,0 +1,24 @@
+---
+import { CartPanel, Grid, OrderTracker, PaymentMethods, ProductCard, RatingBreakdown, ReviewCard, ShippingOptions, Split, Stack } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="shop" text="A small stationery store, from the shelf to the parcel.">
+  <Split ratio="minmax(0, 2fr) minmax(0, 1fr)">
+    <Stack>
+      <Grid min="13rem">
+        <ProductCard title="Notebook" price="$9" original="$12" rating={4} />
+        <ProductCard title="Fountain pen" price="$24" rating={5} />
+        <ProductCard title="Ink bottle" price="$7" rating={3} />
+      </Grid>
+      <RatingBreakdown counts={[1, 0, 3, 8, 20]} />
+      <ReviewCard author="Grace" date="2027-01-10" rating={4} title="Does the job">Sturdy and simple.</ReviewCard>
+    </Stack>
+    <Stack slot="aside">
+      <CartPanel lines={[{ title: 'Notebook', price: '$9', quantity: 2 }, { title: 'Ink bottle', price: '$7', quantity: 1 }]} subtotals={[{ label: 'Shipping', value: '$4' }]} total="$29" />
+      <ShippingOptions name="order-shipping" value="standard" options={[{ value: 'standard', label: 'Standard', text: '3 to 5 days', icon: 'globe' }, { value: 'express', label: 'Express', text: 'Tomorrow', icon: 'bolt' }]} />
+      <PaymentMethods name="order-payment" value="card" options={[{ value: 'card', label: 'Card', icon: 'lock' }, { value: 'transfer', label: 'Bank transfer', icon: 'home' }]} />
+      <OrderTracker current={1} stages={[{ label: 'Paid', time: '09:10' }, { label: 'Packed', time: '11:00' }, { label: 'Sent' }, { label: 'Delivered' }]} />
+    </Stack>
+  </Split>
+</Demo>

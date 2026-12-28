@@ -1,0 +1,63 @@
+@layer sillarui.components {
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) {
+    --sl-series-1: var(--sl-color-accent);
+    --sl-series-2: light-dark(#2d5fc4, #7aa7ff);
+    --sl-series-3: light-dark(#6a45c4, #b9a2ff);
+    --sl-series-4: light-dark(#b52a54, #ff8fae);
+    --sl-series-5: light-dark(#8a5300, #f6b73c);
+    --sl-series-6: light-dark(#44700c, #c6ff3d);
+  }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='1'] { --sl-series: var(--sl-series-1); }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='2'] { --sl-series: var(--sl-series-2); }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='3'] { --sl-series: var(--sl-series-3); }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='4'] { --sl-series: var(--sl-series-4); }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='5'] { --sl-series: var(--sl-series-5); }
+  :is(.sl-chart-legend, .sl-bar-chart, .sl-grouped-columns, .sl-stacked-bar, .sl-donut-chart, .sl-pie-chart, .sl-radial-bars) [data-series='6'] { --sl-series: var(--sl-series-6); }
+
+  .sl-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; margin: 0.75rem 0 0; padding: 0; list-style: none; font-size: 0.8125rem; }
+  .sl-legend li { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .sl-legend i { width: 0.625rem; height: 0.625rem; border-radius: 0.2rem; background: var(--sl-series); }
+  .sl-legend b { font-family: var(--sl-font-mono); }
+
+  .sl-bar-chart { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; }
+  .sl-bar-chart li { display: grid; grid-template-columns: var(--sl-bar-chart-labels, 5rem) 1fr auto; align-items: center; gap: 0.625rem; }
+  .sl-bar-chart i { justify-self: start; width: calc(var(--sl-value) * 1%); height: var(--sl-bar-chart-thickness, 0.625rem); border-radius: 999px; background: var(--sl-series); transform-origin: left; animation: sl-grow-x var(--sl-slow) var(--sl-ease); }
+  .sl-bar-chart b { font-family: var(--sl-font-mono); }
+
+  .sl-column-chart, .sl-grouped-columns .sl-groups { display: flex; align-items: stretch; gap: var(--sl-column-chart-gap, 0.75rem); height: var(--sl-column-chart-height, 10rem); margin: 0; padding: 0; list-style: none; font-size: 0.75rem; text-align: center; }
+  .sl-column-chart li, .sl-grouped-columns .sl-groups li { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.25rem; min-width: 0; }
+  .sl-column-chart i { width: 100%; max-width: 3rem; height: calc(var(--sl-value) * 0.75%); border-radius: var(--sl-radius-sm) var(--sl-radius-sm) 0 0; background: var(--sl-column-chart-color, var(--sl-color-accent)); transform-origin: bottom; animation: sl-grow-y var(--sl-slow) var(--sl-ease); }
+  .sl-grouped-columns .sl-groups div { display: flex; flex: 1; align-items: flex-end; justify-content: center; gap: 0.2rem; width: 100%; }
+  .sl-grouped-columns .sl-groups div i { width: 100%; max-width: 1.25rem; height: calc(var(--sl-value) * 1%); border-radius: var(--sl-radius-sm) var(--sl-radius-sm) 0 0; background: var(--sl-series); transform-origin: bottom; animation: sl-grow-y var(--sl-slow) var(--sl-ease); }
+
+  .sl-stack-track { display: flex; gap: 2px; height: var(--sl-stacked-bar-thickness, 0.875rem); overflow: hidden; border-radius: 999px; background: var(--sl-color-surface-2); }
+  .sl-stack-track i { width: calc(var(--sl-value) * 1%); background: var(--sl-series); }
+
+  :is(.sl-line-chart, .sl-area-chart) svg { display: block; width: 100%; height: var(--sl-line-chart-height, 9rem); overflow: visible; }
+  :is(.sl-line-chart, .sl-area-chart, .sl-sparkline) polyline { stroke: var(--sl-line-chart-color, var(--sl-color-accent)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .sl-area-chart polygon { fill: color-mix(in srgb, var(--sl-line-chart-color, var(--sl-color-accent)) 18%, transparent); }
+  .sl-axis { display: flex; justify-content: space-between; margin-top: 0.375rem; color: var(--sl-color-muted); font: 0.6875rem var(--sl-font-mono); }
+  .sl-sparkline { display: inline-block; width: var(--sl-sparkline-width, 6rem); vertical-align: middle; }
+  .sl-sparkline svg { display: block; width: 100%; height: var(--sl-sparkline-height, 1.5rem); overflow: visible; }
+
+  .sl-donut { position: relative; display: grid; place-items: center; width: var(--sl-donut-chart-size, 9rem); margin-inline: auto; }
+  .sl-donut svg { width: 100%; }
+  .sl-donut circle { stroke: var(--sl-series); }
+  .sl-donut b { position: absolute; font: 800 1.5rem var(--sl-font-display); }
+  .sl-pie { width: var(--sl-pie-chart-size, 9rem); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; }
+  :is(.sl-donut-chart, .sl-pie-chart) .sl-legend { justify-content: center; }
+
+  .sl-radial-bars { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.75rem; text-align: center; }
+  .sl-radial-bars li { display: grid; justify-items: center; gap: 0.375rem; }
+  .sl-radial-bars div { display: grid; place-items: center; width: var(--sl-radial-bars-size, 4.5rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--sl-color-surface) 74%, transparent 75%), conic-gradient(var(--sl-series) calc(var(--sl-value) * 1%), var(--sl-color-surface-2) 0); }
+
+  .sl-heatmap { overflow-x: auto; }
+  .sl-heatmap table { border-collapse: separate; border-spacing: 0.25rem; font: 0.75rem var(--sl-font-mono); }
+  .sl-heatmap th { padding: 0.25rem 0.5rem; color: var(--sl-color-muted); font-weight: 600; text-align: left; }
+  .sl-heatmap td:not(:empty) { min-width: 2.5rem; padding: 0.5rem; border-radius: var(--sl-radius-sm); background: color-mix(in srgb, var(--sl-color-accent) calc(var(--sl-value) * 0.3%), var(--sl-color-surface)); text-align: center; }
+}
+
+@layer sillarui.motion {
+  @keyframes sl-grow-x { from { transform: scaleX(0); } }
+  @keyframes sl-grow-y { from { transform: scaleY(0); } }
+}

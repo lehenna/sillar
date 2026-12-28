@@ -59,3 +59,33 @@ export const HoverCard = define('HoverCard', {}, () => h('span', {}, h('span', {
 export const CommandPalette = define('CommandPalette', { items, placeholder: 'Type a command', shortcut: 'k' }, (p, id) =>
   h('dialog', { id, 'data-sl': 'dialog command', 'data-shortcut': p.shortcut, 'aria-label': p.placeholder, $rest: true }, h('div', { class: 'sl-dialog-box' }, h('input', { class: 'sl-control', type: 'search', placeholder: p.placeholder, 'aria-label': p.placeholder }), h('ul', { role: 'listbox' }, p.items.map((i) => h('li', {}, h(i.href ? 'a' : 'button', { href: i.href, type: i.href ? undefined : 'button', 'data-item': i.label }, i.label)))))),
   { props: { id: 'demo-command', items: sample } });
+
+export const Callout = define('Callout', { tone: 'accent', title: '', icon: 'info' }, (p) =>
+  h('aside', { 'data-tone': p.tone }, icon(p.icon, 18), h('div', {}, p.title && h('b', {}, p.title), h('div', {}, slot()))),
+  { props: { title: 'Good to know' }, children: 'Themes travel as one file.' });
+export const Result = define('Result', { tone: 'success', title: '', text: '', icon: 'check' }, (p) =>
+  h('div', { 'data-tone': p.tone }, h('i', {}, icon(p.icon, 28)), h('h2', {}, p.title), p.text && h('p', {}, p.text), region('actions', 'div', { class: 'sl-actions' })),
+  { props: { title: 'All done', text: 'Your changes are live.' }, slots: { actions: 'Continue' } });
+export const UploadProgress = define('UploadProgress', { name: '', value: 0, label: 'Uploading' }, (p) =>
+  h('div', {}, icon('upload', 18), h('div', {}, h('span', {}, p.name), h('div', { class: 'sl-bar', role: 'progressbar', 'aria-label': `${p.label} ${p.name}`, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p.value, style: { '--sl-value': p.value } }, h('i', {}))), h('b', {}, `${p.value}%`)),
+  { props: { name: 'photo.png', value: 64 } });
+export const TypingIndicator = define('TypingIndicator', { label: 'Typing' }, (p) => h('span', { role: 'status', 'aria-label': p.label }, h('i', {}), h('i', {}), h('i', {})));
+export const ConsentNotice = define('ConsentNotice', { title: 'Your privacy', acceptLabel: 'Accept', declineLabel: 'Only necessary' }, (p) =>
+  h('section', { 'aria-label': p.title, 'data-sl': 'dismiss' }, h('div', {}, h('b', {}, p.title), h('p', {}, slot())), h('div', { class: 'sl-actions' }, h('button', { type: 'button', class: 'sl-button', 'data-variant': 'outline', 'data-size': 'sm', 'data-dismiss': '', value: 'necessary' }, p.declineLabel), h('button', { type: 'button', class: 'sl-button', 'data-variant': 'accent', 'data-size': 'sm', 'data-dismiss': '', value: 'all' }, p.acceptLabel))),
+  { children: 'We use cookies to keep you signed in.' });
+export const NotificationList = define('NotificationList', { items: [] as { title: string; text?: string; time?: string; unread?: boolean }[], label: 'Notifications', unreadLabel: 'Unread' }, (p) =>
+  h('ul', { 'aria-label': p.label }, p.items.map((i) => h('li', { 'data-unread': i.unread ? 'true' : undefined }, i.unread ? h('i', { role: 'img', 'aria-label': p.unreadLabel }) : h('i', { 'aria-hidden': 'true' }), h('div', {}, h('b', {}, i.title), i.text && h('span', {}, i.text)), i.time && h('time', {}, i.time)))),
+  { props: { items: [{ title: 'Build passed', text: 'main is green.', time: '2 m', unread: true }, { title: 'New comment', time: '1 h' }] } });
+
+export const ErrorPage = define('ErrorPage', { code: '404', title: 'Page not found', text: '' }, (p) =>
+  h('div', {}, h('b', { 'aria-hidden': 'true' }, p.code), h('h1', {}, p.title), p.text && h('p', {}, p.text), region('actions', 'div', { class: 'sl-actions' })),
+  { props: { text: 'It may have moved.' } });
+export const SaveStatus = define('SaveStatus', { state: 'saved' as 'saving' | 'saved' | 'failed', savingLabel: 'Saving', savedLabel: 'Saved', failedLabel: 'Not saved' }, (p) =>
+  h('span', { role: 'status', 'data-state': p.state }, icon({ saving: 'refresh', saved: 'check', failed: 'alert' }[p.state], 14), { saving: p.savingLabel, saved: p.savedLabel, failed: p.failedLabel }[p.state]),
+  { choices: { state: ['saving', 'saved', 'failed'] } });
+export const UndoBar = define('UndoBar', { text: '', undoLabel: 'Undo', closeLabel: 'Close' }, (p) =>
+  h('div', { role: 'status', 'data-sl': 'dismiss' }, h('span', {}, p.text), h('button', { type: 'button', value: 'undo', 'data-dismiss': '' }, p.undoLabel), h('button', { type: 'button', value: 'close', 'data-dismiss': '', 'aria-label': p.closeLabel }, icon('x', 14))),
+  { props: { text: 'File moved to trash' } });
+export const PermissionPrompt = define('PermissionPrompt', { title: '', text: '', icon: 'bell', allowLabel: 'Allow', denyLabel: 'Not now' }, (p) =>
+  h('section', { 'aria-label': p.title, 'data-sl': 'dismiss' }, h('i', {}, icon(p.icon, 22)), h('div', {}, h('b', {}, p.title), p.text && h('p', {}, p.text), h('div', { class: 'sl-actions' }, h('button', { type: 'button', class: 'sl-button', 'data-variant': 'accent', 'data-size': 'sm', value: 'allow', 'data-dismiss': '' }, p.allowLabel), h('button', { type: 'button', class: 'sl-button', 'data-variant': 'ghost', 'data-size': 'sm', value: 'deny', 'data-dismiss': '' }, p.denyLabel)))),
+  { props: { title: 'Turn on notifications', text: 'Know when a build ends.' } });

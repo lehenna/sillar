@@ -4,6 +4,9 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { CommandPalette, html, mountAll } from '@sillarui/core';
 
+// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+await (await import('@sillarui/core')).loadBehaviors();
+
 test('enter opens the first match and arrows walk the list', () => {
   const markup = html(CommandPalette, { items: [{ label: 'Alpha', value: 'a' }, { label: 'Beta', value: 'b' }] });
   const { window } = new JSDOM(`<!doctype html><body>${markup}</body>`);

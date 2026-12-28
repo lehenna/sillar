@@ -1,0 +1,15 @@
+---
+// El modo elegido y el tema guardado, antes del primer pintado.
+import { ThemeScript } from '@sillarui/astro';
+---
+
+<ThemeScript />
+{/* El tema va como texto, nunca como HTML. */}
+<script is:inline>
+  try {
+    const style = document.createElement('style');
+    style.id = 'sl-theme';
+    style.textContent = localStorage.getItem('sl-site-css') || '';
+    document.head.appendChild(style);
+  } catch {}
+</script>

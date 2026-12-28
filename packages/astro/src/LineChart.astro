@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { LineChart } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof LineChart>;
+
+const html = await render(LineChart, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

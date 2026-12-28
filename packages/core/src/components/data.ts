@@ -69,3 +69,63 @@ export const Tree = define('Tree', { nodes: [] as { label: string; children?: st
 export const Gallery = define('Gallery', { images: [] as { src: string; alt: string }[] }, (p) => h('div', { 'data-sl': 'lightbox' }, p.images.map((i) => h('button', { type: 'button' }, h('img', { src: i.src, alt: i.alt, loading: 'lazy' }))), h('dialog', {}, h('img', { alt: '' }))), {
   props: { images: [{ src: 'a.png', alt: 'A' }] },
 });
+
+export interface Person {
+  name: string;
+  text?: string;
+  value?: string;
+}
+const people = [] as Person[];
+const team: Person[] = [{ name: 'Ada', text: 'Engineer', value: '1,240' }, { name: 'Grace', text: 'Admiral', value: '1,105' }, { name: 'Alan', text: 'Researcher', value: '980' }];
+const face = (name: string) => use(Avatar, { name, size: 'sm' });
+
+export const Leaderboard = define('Leaderboard', { items: people, label: 'Leaderboard' }, (p) =>
+  h('ol', { 'aria-label': p.label }, p.items.map((i, n) => h('li', {}, h('b', { 'data-rank': n + 1 }, n + 1), face(i.name), h('span', {}, i.name), h('strong', {}, i.value ?? '')))),
+  { props: { items: team } });
+export const UserList = define('UserList', { items: people }, (p) =>
+  h('ul', {}, p.items.map((i) => h('li', {}, face(i.name), h('div', {}, h('b', {}, i.name), i.text && h('span', {}, i.text)), i.value && h('em', {}, i.value)))),
+  { props: { items: team } });
+export const FileList = define('FileList', { files: [] as { name: string; size?: string; href?: string }[], downloadLabel: 'Download' }, (p) =>
+  h('ul', {}, p.files.map((f) => h('li', {}, icon('file', 18), h('span', {}, f.name), f.size && h('small', {}, f.size), f.href && h('a', { href: f.href, download: '', 'aria-label': `${p.downloadLabel} ${f.name}` }, icon('download', 16))))),
+  { props: { files: [{ name: 'report.pdf', size: '240 KB', href: '#' }, { name: 'photo.png', size: '1.2 MB' }] } });
+export const KanbanBoard = define('KanbanBoard', { columns: [] as { title: string; tone?: Tone; cards: { title: string; text?: string }[] }[], label: 'Board' }, (p) =>
+  h('div', { role: 'group', 'aria-label': p.label, tabindex: '0' }, p.columns.map((c) => h('section', { 'data-tone': c.tone ?? 'neutral' }, h('h3', {}, c.title, h('span', {}, c.cards.length)), h('ul', {}, c.cards.map((card) => h('li', {}, h('b', {}, card.title), card.text && h('p', {}, card.text))))))),
+  { props: { columns: [{ title: 'To do', cards: [{ title: 'Write docs' }, { title: 'Add charts', text: 'Bars and lines.' }] }, { title: 'Doing', tone: 'warning', cards: [{ title: 'Review' }] }, { title: 'Done', tone: 'success', cards: [{ title: 'Publish' }] }] } });
+export const ComparisonTable = define('ComparisonTable', { plans: [] as string[], features: [] as { name: string; values: (string | boolean)[] }[], featureLabel: 'Feature', yesLabel: 'Yes', noLabel: 'No' }, (p) =>
+  h('div', {}, h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, p.featureLabel), p.plans.map((plan) => h('th', { scope: 'col' }, plan)))),
+    h('tbody', {}, p.features.map((f) => h('tr', {}, h('th', { scope: 'row' }, f.name), f.values.map((v) => h('td', { 'data-yes': typeof v === 'boolean' ? String(v) : undefined }, typeof v === 'boolean' ? h('span', { role: 'img', 'aria-label': v ? p.yesLabel : p.noLabel }, icon(v ? 'check' : 'x', 16)) : v))))))),
+  { props: { plans: ['Free', 'Pro'], features: [{ name: 'Projects', values: ['3', 'Unlimited'] }, { name: 'Support', values: [false, true] }] } });
+export const Changelog = define('Changelog', { releases: [] as { version: string; date: string; changes: string[] }[] }, (p) =>
+  h('div', {}, p.releases.map((r) => h('article', {}, h('header', {}, h('h3', {}, r.version), h('time', {}, r.date)), h('ul', {}, r.changes.map((c) => h('li', {}, c)))))),
+  { props: { releases: [{ version: '1.2.0', date: '2027-01-12', changes: ['Charts', 'New forms'] }, { version: '1.1.0', date: '2027-01-02', changes: ['Themes'] }] } });
+export const Agenda = define('Agenda', { events: [] as { time: string; title: string; place?: string; tone?: Tone }[], label: 'Schedule' }, (p) =>
+  h('ul', { 'aria-label': p.label }, p.events.map((e) => h('li', { 'data-tone': e.tone ?? 'accent' }, h('time', {}, e.time), h('div', {}, h('b', {}, e.title), e.place && h('span', {}, e.place))))),
+  { props: { events: [{ time: '09:00', title: 'Standup', place: 'Room 2' }, { time: '14:00', title: 'Release', tone: 'success' }] } });
+export const ChatBubble = define('ChatBubble', { author: '', time: '', own: false }, (p) =>
+  h('div', { 'data-own': p.own ? 'true' : undefined }, !p.own && face(p.author), h('div', {}, h('small', {}, p.author, p.time && ` · ${p.time}`), h('p', {}, slot()))),
+  { props: { author: 'Ada', time: '10:24' }, children: 'The build is green.' });
+export const ChatThread = define('ChatThread', { messages: [] as { author: string; text: string; time?: string; own?: boolean }[], label: 'Conversation' }, (p) =>
+  h('div', { role: 'log', 'aria-label': p.label, tabindex: '0' }, p.messages.map((m) => use(ChatBubble, { author: m.author, time: m.time ?? '', own: m.own ?? false }, m.text)), slot()),
+  { props: { messages: [{ author: 'Ada', text: 'Ready?', time: '10:20' }, { author: 'Me', text: 'Shipping now.', time: '10:21', own: true }] } });
+export const Stars = define('Stars', { value: 0, max: 5, label: 'Rating' }, (p) =>
+  h('span', { role: 'img', 'aria-label': `${p.label}: ${p.value} / ${p.max}` }, Array.from({ length: p.max }, (_, n) => h('i', { 'data-on': n < Math.round(p.value) ? 'true' : undefined }, icon('star', 16)))),
+  { props: { value: 4 } });
+export const CartLine = define('CartLine', { title: '', text: '', price: '', quantity: 1, image: '', quantityLabel: 'Quantity' }, (p) =>
+  h('div', {}, p.image ? h('img', { src: p.image, alt: '' }) : icon('image', 24), h('div', {}, h('b', {}, p.title), p.text && h('span', {}, p.text), h('small', {}, `${p.quantityLabel}: ${p.quantity}`)), h('strong', {}, p.price), region('actions', 'div', { class: 'sl-actions' })),
+  { props: { title: 'Notebook', text: 'A5, dotted', price: '$9', quantity: 2 } });
+export const OrderSummary = define('OrderSummary', { lines: entries, totalLabel: 'Total', total: '' }, (p) =>
+  h('div', {}, h('dl', {}, p.lines.map((l) => h('div', {}, h('dt', {}, l.label), h('dd', {}, l.value ?? ''))), h('div', { class: 'sl-total' }, h('dt', {}, p.totalLabel), h('dd', {}, p.total))), slot()),
+  { props: { lines: [{ label: 'Subtotal', value: '$18' }, { label: 'Shipping', value: '$4' }], total: '$22' } });
+
+export const UsageBar = define('UsageBar', { label: '', used: 0, limit: 100, unit: '' }, (p) =>
+  h('div', { 'data-full': p.used >= p.limit ? 'true' : undefined }, h('p', {}, h('b', {}, p.label), h('span', {}, `${p.used} / ${p.limit}${p.unit && ` ${p.unit}`}`)), h('div', { role: 'progressbar', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': p.limit, 'aria-valuenow': p.used, style: { '--sl-value': Math.min(100, Math.round((p.used / (p.limit || 1)) * 100)) } }, h('i', {}))),
+  { props: { label: 'Storage', used: 6, limit: 10, unit: 'GB' } });
+export const DeviceRow = define('DeviceRow', { name: '', text: '', current: false, currentLabel: 'This device', revokeLabel: 'Sign out' }, (p) =>
+  h('div', {}, icon('monitor', 22), h('div', {}, h('b', {}, p.name), p.text && h('span', {}, p.text)), p.current ? h('em', {}, p.currentLabel) : h('button', { type: 'button', class: 'sl-button', 'data-variant': 'outline', 'data-size': 'sm', value: p.name }, p.revokeLabel)),
+  { props: { name: 'Windows · Chrome', text: 'Arequipa, 2 h ago' } });
+export const SecretValue = define('SecretValue', { label: '', preview: '', value: '', copyLabel: 'Copy' }, (p) =>
+  h('div', {}, h('span', {}, p.label), h('code', {}, p.preview), p.value && h('button', { type: 'button', 'data-sl': 'copy', 'data-text': p.value, 'aria-label': `${p.copyLabel} ${p.label}` }, icon('copy', 14))),
+  { props: { label: 'API key', preview: 'sk_••••4f2a', value: 'sk_test_example_4f2a' } });
+export const SearchResult = define('SearchResult', { title: '', href: '#', path: '', kind: '' }, (p) =>
+  h('a', { href: p.href }, p.kind && h('small', {}, p.kind), h('b', {}, p.title), p.path && h('span', {}, p.path), h('p', {}, slot())),
+  { props: { title: 'Theming', path: '/docs/theming', kind: 'Guide' }, children: 'Change the look with tokens.' });

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PaymentMethods } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PaymentMethods>;
+
+const html = await render(PaymentMethods, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

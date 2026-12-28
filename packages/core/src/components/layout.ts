@@ -29,3 +29,13 @@ export const Toolbar = define('Toolbar', { label: 'Toolbar' }, (p) => h('div', {
 export const Header = define('Header', { title: '', text: '' }, (p) => h('header', {}, h('div', {}, h('h1', {}, p.title), p.text && h('p', {}, p.text)), region('actions', 'div', { class: 'sl-actions' })), {
   props: { title: 'Settings', text: 'Options that apply at once.' },
 });
+
+export const Bento = define('Bento', { gap, row: '8rem' }, (p) => h('div', { 'data-gap': p.gap, style: { '--sl-bento-row': p.row } }, slot()), { children: items });
+export const Columns = define('Columns', { gap, width: '18rem', count: 3 }, (p) => h('div', { 'data-gap': p.gap, style: { '--sl-column-width': p.width, '--sl-column-count': p.count } }, slot()), { children: items });
+export const Cover = define('Cover', { height: '70vh' }, (p) => h('div', { style: { '--sl-cover-height': p.height } }, region('header', 'header'), h('div', { class: 'sl-main' }, slot()), region('footer', 'footer')), { children: 'Centered in the height', slots: { header: 'Top', footer: 'Bottom' } });
+export const Reel = define('Reel', { gap, item: '16rem', label: 'Scroll' }, (p) => h('div', { 'data-gap': p.gap, role: 'group', 'aria-label': p.label, tabindex: '0', style: { '--sl-reel-item': p.item } }, slot()), { children: items });
+export const Switcher = define('Switcher', { gap, limit: '30rem' }, (p) => h('div', { 'data-gap': p.gap, style: { '--sl-switcher': p.limit } }, slot()), { children: items });
+export const Overlay = define('Overlay', { align: 'end' as 'start' | 'center' | 'end' }, (p) => h('div', { 'data-align': p.align }, slot(), region('over', 'div', { class: 'sl-over' })), { children: 'Picture', slots: { over: 'Caption' }, choices: { align: ['start', 'center', 'end'] } });
+export const PageLayout = define('PageLayout', {}, () => h('div', {}, region('header', 'header'), h('main', {}, slot()), region('footer', 'footer')), { children: 'Page', slots: { header: 'Header', footer: 'Footer' } });
+export const Panel = define('Panel', { title: '' }, (p) => h('section', {}, p.title && h('header', {}, h('h2', {}, p.title), region('actions', 'div', { class: 'sl-actions' })), h('div', {}, slot())), { props: { title: 'Details' }, children: 'Panel body' });
+export const Inset = define('Inset', { size: 'md' as 'sm' | 'md' | 'lg' }, (p) => h('div', { 'data-size': p.size }, slot()), { children: 'Inset content', choices: { size: ['sm', 'md', 'lg'] } });

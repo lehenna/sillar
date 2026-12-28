@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ApiSection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ApiSection>;
+
+const html = await render(ApiSection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

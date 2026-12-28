@@ -67,3 +67,21 @@
   .sl-save-bar { position: sticky; bottom: var(--sl-save-bar-offset, 1rem); z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); background: var(--sl-color-surface); box-shadow: var(--sl-shadow); }
   .sl-save-bar p { margin: 0; font-weight: 600; font-size: 0.875rem; }
 }
+
+
+@layer sillarui.components {
+  .sl-social-buttons { display: grid; gap: 0.5rem; }
+  .sl-vote-buttons { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--sl-color-border); border-radius: 999px; padding: 0.125rem; }
+  .sl-vote-buttons b { min-width: 2.5ch; font-family: var(--sl-font-mono); text-align: center; }
+  .sl-vote-buttons button { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: none; color: var(--sl-color-muted); cursor: pointer; }
+  .sl-vote-buttons .sl-down svg { transform: rotate(180deg); }
+  .sl-vote-buttons button[aria-pressed='true'] { background: var(--sl-color-accent); color: var(--sl-color-on-accent); }
+  .sl-reaction-bar { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .sl-reaction-bar button { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; border: 1px solid var(--sl-color-border); border-radius: 999px; padding: 0 0.625rem; background: var(--sl-color-surface); color: inherit; font: 700 0.8125rem var(--sl-font-mono); cursor: pointer; }
+  .sl-reaction-bar button[aria-pressed='true'] { border-color: var(--sl-color-accent); background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); }
+  .sl-quick-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.5rem; }
+  .sl-quick-actions > * { display: grid; justify-items: center; gap: 0.5rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); padding: 0.875rem 0.5rem; background: var(--sl-color-surface); color: inherit; font: 600 0.8125rem var(--sl-font); text-decoration: none; cursor: pointer; }
+  .sl-quick-actions > *:hover { border-color: var(--sl-color-accent); }
+  .sl-load-more-button { display: grid; justify-items: center; gap: 0.5rem; }
+  .sl-load-more-button small { color: var(--sl-color-muted); font-family: var(--sl-font-mono); }
+}

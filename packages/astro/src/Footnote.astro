@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Footnote } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Footnote>;
+
+const html = await render(Footnote, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

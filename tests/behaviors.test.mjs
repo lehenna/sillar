@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
+// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+await (await import('@sillarui/core')).loadBehaviors();
+
 const core = await import('@sillarui/core');
 const vue = await import('@sillarui/vue');
 const { createApp, h, ref, nextTick } = await import('vue');
