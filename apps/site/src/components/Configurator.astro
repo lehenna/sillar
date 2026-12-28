@@ -57,7 +57,7 @@ const states = Object.entries(stateEffects).map(([state, list]) => ({ state, opt
     <div slot="feel" class="config-group">
       <Switch label="Sounds" name="sounds" checked />
       <Switch label="Ripple" name="ripple" checked />
-      {states.map(({ state, options }) => <div><h4 aria-hidden="true">on {state}</h4><Segmented legend={`On ${state}`} name={`state-${state}`} value="" options={options} /></div>)}
+      {states.map(({ state, options }) => <div><h4 aria-hidden="true">{state === 'always' ? state : `on ${state}`}</h4><Segmented legend={state === 'always' ? 'Always' : `On ${state}`} name={`state-${state}`} value="" options={options} /></div>)}
       <Segmented legend="Sound pack" name="soundPack" value="default" options={['default', 'soft', 'glass', 'wood', 'retro'].map((v) => option(v, v))} />
       <Button variant="outline" size="sm" icon="play" data-sl-sound="success">Listen</Button>
     </div>

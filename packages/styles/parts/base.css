@@ -68,6 +68,7 @@
   }
 }
 
+@property --sl-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @property --sl-ripple { syntax: '<percentage>'; initial-value: 0%; inherits: false; }
 @property --sl-ripple-alpha { syntax: '<percentage>'; initial-value: 0%; inherits: false; }
 

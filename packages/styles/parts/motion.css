@@ -31,37 +31,44 @@
   [data-animate='curtain'] { animation: sl-in-curtain var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
 
   @keyframes sl-do-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-  [data-animating='shake'], [data-loop='shake'] { animation: sl-do-shake var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='shake'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='shake'] { animation: sl-do-shake var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-bounce { 30% { transform: translateY(-14px); } 55% { transform: translateY(0); } 70% { transform: translateY(-6px); } }
-  [data-animating='bounce'], [data-loop='bounce'] { animation: sl-do-bounce var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='bounce'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='bounce'] { animation: sl-do-bounce var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-pulse { 50% { transform: scale(1.08); } }
-  [data-animating='pulse'], [data-loop='pulse'] { animation: sl-do-pulse var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='pulse'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='pulse'] { animation: sl-do-pulse var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-wiggle { 20% { transform: rotate(-6deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
-  [data-animating='wiggle'], [data-loop='wiggle'] { animation: sl-do-wiggle var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='wiggle'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='wiggle'] { animation: sl-do-wiggle var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-tada { 15% { transform: scale(0.9) rotate(-3deg); } 40%, 70% { transform: scale(1.1) rotate(3deg); } 55%, 85% { transform: scale(1.1) rotate(-3deg); } }
-  [data-animating='tada'], [data-loop='tada'] { animation: sl-do-tada var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='tada'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='tada'] { animation: sl-do-tada var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-heartbeat { 14%, 42% { transform: scale(1.14); } 28%, 70% { transform: scale(1); } }
-  [data-animating='heartbeat'], [data-loop='heartbeat'] { animation: sl-do-heartbeat var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='heartbeat'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='heartbeat'] { animation: sl-do-heartbeat var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-flash { 25%, 75% { opacity: 0.2; } }
-  [data-animating='flash'], [data-loop='flash'] { animation: sl-do-flash var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='flash'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='flash'] { animation: sl-do-flash var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-jelly { 30% { transform: scale(1.2, 0.8); } 50% { transform: scale(0.85, 1.15); } 70% { transform: scale(1.06, 0.94); } }
-  [data-animating='jelly'], [data-loop='jelly'] { animation: sl-do-jelly var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='jelly'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='jelly'] { animation: sl-do-jelly var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-swing { 20% { transform: rotate(12deg); } 40% { transform: rotate(-9deg); } 60% { transform: rotate(5deg); } 80% { transform: rotate(-3deg); } }
-  [data-animating='swing'], [data-loop='swing'] { animation: sl-do-swing var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='swing'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
+  [data-animating='swing'] { animation: sl-do-swing var(--sl-duration, 0.7s) ease-in-out; }
   @keyframes sl-do-rubber { 30% { transform: scaleX(1.25) scaleY(0.75); } 45% { transform: scaleX(0.85) scaleY(1.15); } 65% { transform: scaleX(1.08) scaleY(0.92); } }
-  [data-animating='rubber'], [data-loop='rubber'] { animation: sl-do-rubber var(--sl-duration, 0.7s) ease-in-out; }
-  [data-loop='rubber'] { animation-duration: var(--sl-duration, 1.6s); animation-iteration-count: infinite; }
-  [data-loop='float'] { animation: sl-float var(--sl-duration, 4s) ease-in-out infinite; }
-  [data-loop='spin'] { animation: sl-spin var(--sl-duration, 6s) linear infinite; }
+  [data-animating='rubber'] { animation: sl-do-rubber var(--sl-duration, 0.7s) ease-in-out; }
+
+  /* Se pueden juntar: data-loop="float pulse". Los movimientos se suman; la opacidad se reemplaza. */
+  :where([data-loop]) { --sl-loop-shake: initial; --sl-loop-bounce: initial; --sl-loop-pulse: initial; --sl-loop-wiggle: initial; --sl-loop-tada: initial; --sl-loop-heartbeat: initial; --sl-loop-flash: initial; --sl-loop-jelly: initial; --sl-loop-swing: initial; --sl-loop-rubber: initial; --sl-loop-float: initial; --sl-loop-spin: initial; }
+  [data-loop~='shake'] { --sl-loop-shake: sl-do-shake var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='bounce'] { --sl-loop-bounce: sl-do-bounce var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='pulse'] { --sl-loop-pulse: sl-do-pulse var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='wiggle'] { --sl-loop-wiggle: sl-do-wiggle var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='tada'] { --sl-loop-tada: sl-do-tada var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='heartbeat'] { --sl-loop-heartbeat: sl-do-heartbeat var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='flash'] { --sl-loop-flash: sl-do-flash var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='jelly'] { --sl-loop-jelly: sl-do-jelly var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='swing'] { --sl-loop-swing: sl-do-swing var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='rubber'] { --sl-loop-rubber: sl-do-rubber var(--sl-duration, 1.6s) ease-in-out infinite; }
+  [data-loop~='float'] { --sl-loop-float: sl-float var(--sl-duration, 4s) ease-in-out infinite; }
+  [data-loop~='spin'] { --sl-loop-spin: sl-spin var(--sl-duration, 6s) linear infinite; }
+  [data-loop] {
+    animation: var(--sl-loop-shake, none), var(--sl-loop-bounce, none), var(--sl-loop-pulse, none), var(--sl-loop-wiggle, none), var(--sl-loop-tada, none), var(--sl-loop-heartbeat, none), var(--sl-loop-flash, none), var(--sl-loop-jelly, none), var(--sl-loop-swing, none), var(--sl-loop-rubber, none), var(--sl-loop-float, none), var(--sl-loop-spin, none);
+    animation-composition: add, add, add, add, add, add, replace, add, add, add, add, add;
+  }
 
   [data-stagger] > * { animation: sl-in-rise var(--sl-duration, 0.5s) var(--sl-ease) both; }
   [data-stagger='zoom'] > * { animation-name: sl-in-zoom; }
@@ -165,7 +172,7 @@
   :root[data-motion='minimal'] dialog[class*='sl-'] { --sl-enter: none; --sl-backdrop-blur: 0; }
 
   .sl-toast { position: relative; overflow: hidden; }
-  .sl-toast::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--sl-tone, var(--sl-color-accent)); transform-origin: left; animation: sl-life var(--sl-toast-life, 4s) linear forwards; }
+  .sl-toast::after { content: ''; border-radius: 0; position: absolute; inset: auto 0 0; height: 2px; background: var(--sl-tone, var(--sl-color-accent)); transform-origin: left; animation: sl-life var(--sl-toast-life, 4s) linear forwards; }
   @keyframes sl-life { to { transform: scaleX(0); } }
 }
 
@@ -183,6 +190,54 @@
   .sl-app-shell > .sl-app-panel { --sl-enter: translateX(100%); }
   @media (min-width: 64rem) {
     .sl-app-shell > :is(.sl-app-nav, .sl-app-panel) { opacity: 1; transform: none; transition: none; }
+  }
+}
+
+/*
+ * Borde de neón que gira, en cualquier elemento: data-fx="neon" (con halo) o
+ * "beam" (solo el filo). El tema lo enciende con --sl-ring; vacía es "sí" y sin
+ * definir es "no", y entonces cada propiedad vuelve a lo que la pieza tenía.
+ */
+@layer sillarui.base {
+  :where([class*='sl-'], [data-fx]) { --_ring-host: var(--sl-ring) relative; }
+  :where([class*='sl-'], [data-fx]) { position: var(--_ring-host, revert-layer); }
+  /* "inherit" no cabe en una variable. En la base, para que un radio propio de la pieza siga mandando. */
+  :where(:is([class*='sl-'], [data-fx]):not(:is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter)))::after,
+  :where(:is([class*='sl-'], [data-fx]):is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter))::before { border-radius: inherit; }
+}
+
+@layer sillarui.motion {
+  [data-fx~='neon'], [data-fx~='beam'] { --sl-ring: ; }
+  [data-fx~='beam'] { --sl-ring-glow: 0px; }
+  :where([class*='sl-'], [data-fx]) {
+    --_ring-content: var(--sl-ring) '';
+    --_ring-position: var(--sl-ring) absolute;
+    --_ring-inset: var(--sl-ring) calc(var(--sl-neon-offset, 0px) * -1);
+    --_ring-padding: var(--sl-ring) var(--sl-neon-width, 2px);
+    --_ring-background: var(--sl-ring) conic-gradient(from var(--sl-angle), transparent 55%, var(--sl-neon-color, var(--sl-color-accent)), var(--sl-neon-color-2, var(--sl-color-primary)), transparent);
+    --_ring-mask: var(--sl-ring) linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    --_ring-animation: var(--sl-ring) sl-turn var(--sl-neon-speed, 3s) linear infinite;
+    --_ring-pointer-events: var(--sl-ring) none;
+    --_ring-shadow: var(--sl-ring) 0 0 var(--sl-ring-glow, var(--sl-neon-glow, 0.75rem)) color-mix(in srgb, var(--sl-neon-color, var(--sl-color-accent)) 55%, transparent);
+    box-shadow: var(--_ring-shadow, revert-layer);
+  }
+  /* Quien ya dibuja en "::after" (el globo de data-tip, un brillo, el cursor) presta "::before". */
+  :where(:is([class*='sl-'], [data-fx]):not(:is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter)))::after,
+  :where(:is([class*='sl-'], [data-fx]):is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter))::before {
+    content: var(--_ring-content, revert-layer);
+    position: var(--_ring-position, revert-layer);
+    inset: var(--_ring-inset, revert-layer);
+    padding: var(--_ring-padding, revert-layer);
+    background: var(--_ring-background, revert-layer);
+    mask: var(--_ring-mask, revert-layer);
+    animation: var(--_ring-animation, revert-layer);
+    pointer-events: var(--_ring-pointer-events, revert-layer);
+  }
+  :root[data-motion='minimal'] [data-fx]::before,
+  :root[data-motion='minimal'] [data-fx]::after { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-theme]) [data-fx]::before,
+    :root:not([data-theme]) [data-fx]::after { animation: none; }
   }
 }
 
@@ -215,6 +270,17 @@
     --sl-focus-shadow: var(--sl-all-focus-shadow);
     --sl-focus-animation: var(--sl-all-focus-animation);
     --sl-state-transition: var(--sl-all-state-transition);
+    --sl-ring: initial;
+    --sl-ring-glow: var(--sl-all-ring-glow);
+  }
+
+  /* El borde global solo va a lo que se pulsa: en cada caja de maquetación sería ruido. */
+  :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])),
+  :where(:is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])[class*='sl-']),
+  :where(.sl-feature-card),
+  :where(.sl-project-card),
+  :where(.sl-lift) {
+    --sl-ring: var(--sl-all-ring);
   }
 
   :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])),
@@ -234,7 +300,7 @@
     rotate: var(--sl-hover-rotate, revert-layer);
     transform: var(--sl-hover-transform, revert-layer);
     filter: var(--sl-hover-filter, revert-layer);
-    box-shadow: var(--sl-hover-shadow, revert-layer);
+    box-shadow: var(--sl-hover-shadow, var(--_ring-shadow, revert-layer));
     border-color: var(--sl-hover-border, revert-layer);
     background-color: var(--sl-hover-background, revert-layer);
     animation: var(--sl-hover-animation, revert-layer);
@@ -250,7 +316,7 @@
     filter: var(--sl-press-filter, var(--sl-hover-filter, revert-layer));
   }
   :where([class*='sl-']:focus-visible, [class*='sl-'] :focus-visible) {
-    box-shadow: var(--sl-focus-shadow, revert-layer);
+    box-shadow: var(--sl-focus-shadow, var(--_ring-shadow, revert-layer));
     animation: var(--sl-focus-animation, revert-layer);
   }
 }

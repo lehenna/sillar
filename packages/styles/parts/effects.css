@@ -45,7 +45,7 @@
   .sl-pop { animation: sl-pop 0.35s var(--sl-ease) both; }
   .sl-rise { animation: sl-rise 0.7s var(--sl-ease) var(--sl-delay) both; }
   .sl-float { animation: sl-float 4s ease-in-out infinite; }
-  .sl-typewriter::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.1em; background: var(--sl-color-accent); animation: sl-blink 1s step-end infinite; }
+  .sl-typewriter::after { content: ''; border-radius: 0; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.1em; background: var(--sl-color-accent); animation: sl-blink 1s step-end infinite; }
   .sl-count-up { font: 800 2.5rem var(--sl-font-display); font-variant-numeric: tabular-nums; }
   .sl-tilt { padding: 1.5rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); background: var(--sl-color-surface); transition: transform 0.2s var(--sl-ease); }
   .sl-spotlight { position: relative; overflow: hidden; padding: 1.5rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); background: radial-gradient(14rem circle at var(--sl-mx, 50%) var(--sl-my, 50%), color-mix(in srgb, var(--sl-color-accent) 22%, transparent), transparent 70%), var(--sl-color-surface); }
@@ -55,7 +55,6 @@
   .sl-parallax { will-change: translate; }
   .sl-confetti { position: relative; display: inline-block; cursor: pointer; }
   .sl-confetti-bit { position: absolute; left: 50%; top: 50%; width: 0.5rem; height: 0.3rem; background: hsl(var(--sl-hue) 85% 55%); animation: sl-burst 0.8s var(--sl-ease) forwards; pointer-events: none; }
-  @property --sl-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   .sl-border-beam { padding: 1.5rem; border: 2px solid transparent; border-radius: var(--sl-radius); background: linear-gradient(var(--sl-color-surface), var(--sl-color-surface)) padding-box, conic-gradient(from var(--sl-angle), var(--sl-color-border) 70%, var(--sl-color-accent), var(--sl-color-primary), var(--sl-color-border)) border-box; animation: sl-turn 4s linear infinite; }
 
   .sl-carousel { position: relative; }

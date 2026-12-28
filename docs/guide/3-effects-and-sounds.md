@@ -7,11 +7,14 @@
 | `data-animate` | fade, rise, drop, left, right, zoom, pop, flip, blur, spin, curtain |
 | `data-hover` (combine them) | lift, grow, shrink, tilt, glow, bright, border, underline, fill, shine, wiggle, jelly, bounce |
 | `data-press` | squish, sink, shrink, grow |
-| `data-loop` | float, spin, shake, bounce, pulse, wiggle, tada, heartbeat, flash, jelly, swing, rubber |
+| `data-fx` | neon (turning border with glow), beam (the border alone) |
+| `data-loop` (combine them) | float, spin, shake, bounce, pulse, wiggle, tada, heartbeat, flash, jelly, swing, rubber |
 | `data-stagger` | rise (default), zoom, left, fade: the children enter one after another |
 | `data-focus` | halo |
 | `data-sl-click` | any loop name, played once on click |
 | `data-sl-burst` | empty for confetti, or a character such as `★` |
+
+They add up: `<Button data-fx="neon" data-hover="grow glow" data-press="sink" data-loop="float">`. The neon border is a pseudo-element, so it does not go on inputs or images (wrap them), and on a `Divider` it takes the place of its lines. Tune it with `--sl-neon-color`, `--sl-neon-color-2`, `--sl-neon-width`, `--sl-neon-glow` and `--sl-neon-speed`.
 
 Tune them with `--sl-duration`, `--sl-delay`, `--sl-distance`, `--sl-scale`, `--sl-lift`, `--sl-glow`, `--sl-tilt`, `--sl-step` and `--sl-ease`.
 
