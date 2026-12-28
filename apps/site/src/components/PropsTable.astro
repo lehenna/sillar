@@ -1,0 +1,41 @@
+---
+// Las props de un componente o de una pieza: para qué sirven, qué admiten y cómo vienen.
+import { TableBody, TableCell, TableHead, TableHeader, TableRoot, TableRow } from '@sillarui/astro';
+import { choicesOf, type Component } from '@sillarui/core';
+import { describe } from '../lib/props.mjs';
+import { literal } from '../lib/usage.mjs';
+
+interface Props {
+  component: Component;
+}
+
+const { component } = Astro.props;
+const choices = choicesOf(component);
+
+/** Sin valor por omisión casi siempre es un texto opcional, como "href". */
+const typeOf = (value: unknown) => {
+  if (value === undefined) return 'string';
+  if (Array.isArray(value)) return 'list';
+  return typeof value;
+};
+const rows = Object.entries(component.defaults as Record<string, unknown>).map(([prop, value]) => ({
+  prop,
+  text: describe(component.name, prop),
+  type: choices[prop]?.map((choice) => literal(choice)).join(' | ') ?? typeOf(value),
+  fallback: value === undefined ? '' : literal(value).replace(/\s+/g, ' '),
+}));
+---
+
+<TableRoot>
+  <TableHeader><TableRow><TableHead>Prop</TableHead><TableHead>What it does</TableHead><TableHead>Type</TableHead><TableHead>Default</TableHead></TableRow></TableHeader>
+  <TableBody>
+    {rows.map((row) => (
+      <TableRow>
+        <TableCell header><code>{row.prop}</code></TableCell>
+        <TableCell>{row.text}</TableCell>
+        <TableCell><code>{row.type}</code></TableCell>
+        <TableCell><code>{row.fallback}</code></TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</TableRoot>

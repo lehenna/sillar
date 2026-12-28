@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PopoverContent } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PopoverContent>;
+
+const html = await render(PopoverContent, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

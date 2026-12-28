@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { SocialButtonsRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof SocialButtonsRoot>;
+
+const html = await render(SocialButtonsRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

@@ -11,7 +11,7 @@ export interface Preferences {
   volume: 'low' | 'medium' | 'high';
 }
 
-export const defaults: Preferences = { theme: 'system', contrast: 'system', motion: 'system', sound: 'on', volume: 'low' };
+export const defaults: Preferences = { theme: 'system', contrast: 'system', motion: 'system', sound: 'on', volume: 'medium' };
 
 const allowed: { [K in keyof Preferences]: readonly Preferences[K][] } = {
   theme: ['system', 'light', 'dark'],

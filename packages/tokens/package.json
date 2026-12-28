@@ -1,6 +1,6 @@
 {
   "name": "@sillarui/tokens",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "MIT",
   "type": "module",
   "description": "Design tokens as CSS variables",

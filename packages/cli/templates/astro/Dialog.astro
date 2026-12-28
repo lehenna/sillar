@@ -1,0 +1,21 @@
+---
+// Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el foco, el cierre y el sonido.
+import { DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTool } from '@sillarui/astro';
+
+const { title, description, icon, ...props } = Astro.props;
+const { movable, maximizable } = props;
+---
+
+<DialogContent {...props}>
+  <DialogHeader draggable={movable}>
+    <DialogTitle icon={icon}>{title}</DialogTitle>
+    <span class="sl-tools">
+      {movable && <DialogTool kind="move" />}
+      {maximizable && <DialogTool kind="maximize" />}
+      <DialogClose />
+    </span>
+  </DialogHeader>
+  {description && <DialogDescription>{description}</DialogDescription>}
+  <DialogBody><slot /></DialogBody>
+  {Astro.slots.has('footer') && <DialogFooter><slot name="footer" /></DialogFooter>}
+</DialogContent>

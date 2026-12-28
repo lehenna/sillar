@@ -129,7 +129,11 @@
     dialog.sl-drawer[open] { transform: none; }
     dialog.sl-sheet { transform: translateY(100%); }
     dialog.sl-sheet[open] { transform: none; }
+    dialog.sl-drawer[data-side='left']:not([open]) { transform: translateX(-100%); }
+    dialog.sl-sheet[data-side='top']:not([open]) { transform: translateY(-100%); }
     @starting-style {
+      dialog.sl-drawer[data-side='left'][open] { transform: translateX(-100%); }
+      dialog.sl-sheet[data-side='top'][open] { transform: translateY(-100%); }
       dialog.sl-drawer[open] { transform: translateX(100%); }
       dialog.sl-sheet[open] { transform: translateY(100%); }
     }
@@ -149,6 +153,8 @@
   .sl-confirm-dialog { --sl-dialog-accent: var(--sl-color-danger); }
   .sl-drawer[data-side='right'] { border-left: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
   .sl-sheet[data-side='bottom'] { border-top: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
+  .sl-drawer[data-side='left'] { border-right: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
+  .sl-sheet[data-side='top'] { border-bottom: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
 
   /* El contenido entra un instante después que la ventana. */
   dialog[class*='sl-'][open] .sl-dialog-box > * { animation: sl-in-rise 0.35s var(--sl-ease) 0.04s both; }

@@ -57,9 +57,12 @@ export const movable: Behavior = (root) => {
   };
 
   const resize = (from: Box & { width: number; height: number }, dx: number, dy: number) => {
-    const width = side === 'bottom' ? from.width : between(from.width + (side === 'right' ? -dx : dx), MIN_WIDTH, innerWidth);
-    const height = side === 'right' ? from.height : between(from.height + (side === 'bottom' ? -dy : dy), MIN_HEIGHT, innerHeight);
-    if (side) return set(side === 'right' ? { width } : { height });
+    // Anclado a un borde solo crece hacia el otro lado.
+    const aside = side === 'left' || side === 'right';
+    const stacked = side === 'top' || side === 'bottom';
+    const width = stacked ? from.width : between(from.width + (side === 'right' ? -dx : dx), MIN_WIDTH, innerWidth);
+    const height = aside ? from.height : between(from.height + (side === 'bottom' ? -dy : dy), MIN_HEIGHT, innerHeight);
+    if (side) return set(aside ? { width } : { height });
     // Centrado, crece hacia los dos lados: se compensa para que la esquina siga al puntero.
     set({ width, height, x: from.x + (width - from.width) / 2, y: from.y + (height - from.height) / 2 });
   };

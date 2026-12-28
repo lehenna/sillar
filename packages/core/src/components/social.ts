@@ -2,7 +2,7 @@
  * Lo que la gente publica y comenta. Los botones avisan con su "value"; quién
  * puede qué y qué se guarda es de la aplicación.
  */
-import { define, use } from '../component.js';
+import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot, type Child } from '../node.js';
 import { Avatar } from './data.js';
@@ -35,19 +35,26 @@ export const FollowCard = define('FollowCard', { name: '', handle: '', src: '', 
   h('div', {}, use(Avatar, { name: p.name, src: p.src }), h('div', {}, h('b', {}, p.name), p.handle && h('span', {}, p.handle)), h('button', { type: 'button', class: 'sl-button', 'data-variant': p.following ? 'outline' : 'accent', 'data-size': 'sm', value: p.handle || p.name }, p.following ? p.followingLabel : p.followLabel)),
   { props: { name: 'Grace', handle: '@grace' } });
 export const Mention = define('Mention', { name: '', href: '#' }, (p) => h('a', { href: p.href }, `@${p.name}`), { props: { name: 'ada' } });
+export const OnlineListRoot = part('OnlineList', 'OnlineListRoot', { label: 'Who is here' }, (p) => h('ul', { class: 'sl-online-list', 'aria-label': p.label }, slot()));
+export const OnlineListItem = part('OnlineList', 'OnlineListItem', { name: '', src: '', status: 'online' as 'online' | 'away' | 'offline', statusLabel: 'Online' }, (p) =>
+  h('li', { 'data-status': p.status }, face(p.name, p.src), h('span', {}, p.name), h('small', {}, p.statusLabel), slot()), { props: { name: 'Ada' }, children: '', choices: { status: ['online', 'away', 'offline'] } });
 export const OnlineList = define('OnlineList', { people: [] as { name: string; status?: 'online' | 'away' | 'offline'; src?: string }[], label: 'Who is here', onlineLabel: 'Online', awayLabel: 'Away', offlineLabel: 'Offline' }, (p) => {
   const names = { online: p.onlineLabel, away: p.awayLabel, offline: p.offlineLabel };
-  return h('ul', { 'aria-label': p.label }, p.people.map((person) => h('li', { 'data-status': person.status ?? 'online' }, face(person.name, person.src), h('span', {}, person.name), h('small', {}, names[person.status ?? 'online']))));
+  return use(OnlineListRoot, { label: p.label }, p.people.map((person) => use(OnlineListItem, { name: person.name, src: person.src ?? '', status: person.status ?? 'online', statusLabel: names[person.status ?? 'online'] })));
 }, { props: { people: [{ name: 'Ada' }, { name: 'Grace', status: 'away' }, { name: 'Alan', status: 'offline' }] } });
+export const PollRoot = part('Poll', 'PollRoot', { question: '' }, (p) => h('fieldset', { class: 'sl-poll', $rest: true }, h('legend', {}, p.question), slot()), { props: { question: 'Next component?' } });
+export const PollOption = part('Poll', 'PollOption', { name: 'poll', value: '', checked: false, percent: '' as number | '' }, (p) =>
+  h('label', { style: { '--sl-value': p.percent === '' ? 0 : p.percent } }, h('input', { type: 'radio', name: p.name, value: p.value, checked: p.checked || undefined }), h('span', {}, slot()), p.percent !== '' && h('b', {}, `${p.percent}%`)), { props: { value: 'charts' }, children: 'Charts' });
 export const Poll = define('Poll', { question: '', options: [] as { id: string; label: string; votes: number }[], voted: '', name: 'poll', votesLabel: 'votes' }, (p) => {
   const all = p.options.reduce((n, o) => n + o.votes, 0);
-  return h('fieldset', { $rest: true }, h('legend', {}, p.question), p.options.map((o) => {
-    const part = all ? Math.round((o.votes / all) * 100) : 0;
-    return h('label', { style: { '--sl-value': p.voted ? part : 0 } }, h('input', { type: 'radio', name: p.name, value: o.id, checked: o.id === p.voted || undefined }), h('span', {}, o.label), p.voted && h('b', {}, `${part}%`));
-  }), h('small', {}, `${all} ${p.votesLabel}`));
+  const share = (votes: number) => (all ? Math.round((votes / all) * 100) : 0);
+  return use(PollRoot, { question: p.question, $rest: true }, [p.options.map((o) => use(PollOption, { name: p.name, value: o.id, checked: o.id === p.voted, percent: p.voted ? share(o.votes) : '' }, o.label)), h('small', {}, `${all} ${p.votesLabel}`)]);
 }, { props: { question: 'Next component?', voted: 'charts', options: [{ id: 'charts', label: 'Charts', votes: 12 }, { id: 'maps', label: 'Maps', votes: 5 }] } });
+export const ShareLinksRoot = part('ShareLinks', 'ShareLinksRoot', { label: 'Share' }, (p) => h('nav', { class: 'sl-share-links', 'aria-label': p.label }, slot()));
+export const ShareLink = part('ShareLinks', 'ShareLink', { href: '', label: '', icon: 'external' }, (p) =>
+  h('a', { href: p.href, 'aria-label': p.label, 'data-tip': p.label, rel: 'noreferrer', target: '_blank' }, icon(p.icon, 18), slot()), { props: { href: 'https://example.com', label: 'Website' }, children: '' });
 export const ShareLinks = define('ShareLinks', { links: [] as { label: string; href: string; icon?: string }[], label: 'Share' }, (p) =>
-  h('nav', { 'aria-label': p.label }, p.links.map((l) => h('a', { href: l.href, 'aria-label': l.label, 'data-tip': l.label, rel: 'noreferrer', target: '_blank' }, icon(l.icon ?? 'external', 18)))),
+  use(ShareLinksRoot, { label: p.label }, p.links.map((l) => use(ShareLink, { href: l.href, label: l.label, icon: l.icon ?? 'external' }))),
   { props: { links: [{ label: 'Website', href: 'https://example.com', icon: 'globe' }, { label: 'Email', href: 'mailto:a@example.com', icon: 'mail' }] } });
 export const Achievement = define('Achievement', { title: '', text: '', icon: 'star', unlocked: false, lockedLabel: 'Locked' }, (p) =>
   h('div', { 'data-unlocked': p.unlocked ? 'true' : undefined }, h('i', {}, icon(p.unlocked ? p.icon : 'lock', 22)), h('div', {}, h('b', {}, p.title), p.text && h('span', {}, p.text), !p.unlocked && h('small', {}, p.lockedLabel))),

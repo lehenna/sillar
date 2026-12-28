@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@sillarui/astro": "workspace:*",
+    "@sillarui/cli": "workspace:*",
     "@sillarui/core": "workspace:*",
     "@sillarui/styles": "workspace:*",
     "astro": "^7.5.3"

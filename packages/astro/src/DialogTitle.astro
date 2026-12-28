@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DialogTitle } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof DialogTitle>;
+
+const html = await render(DialogTitle, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

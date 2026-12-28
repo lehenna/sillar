@@ -1,0 +1,19 @@
+---
+// Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el teclado, la posición y el sonido.
+import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from '@sillarui/astro';
+
+const { label, items, icon, variant, size, ...props } = Astro.props;
+---
+
+<DropdownMenuRoot {...props}>
+  <DropdownMenuTrigger icon={icon} variant={variant} size={size}>{label}</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    {
+      items.map(({ label, separator, heading, ...item }) => {
+        if (separator) return <DropdownMenuSeparator />;
+        if (heading) return <DropdownMenuLabel>{label}</DropdownMenuLabel>;
+        return <DropdownMenuItem value={label} {...item}>{label}</DropdownMenuItem>;
+      })
+    }
+  </DropdownMenuContent>
+</DropdownMenuRoot>

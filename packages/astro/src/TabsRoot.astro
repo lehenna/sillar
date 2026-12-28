@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TabsRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof TabsRoot>;
+
+const html = await render(TabsRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

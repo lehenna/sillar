@@ -8,5 +8,6 @@ const icons: Record<string, string> = {
 /** La raíz del sitio, con su barra final: no siempre es "/". */
 export const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-export const sections = categories.map((category) => ({ ...category, icon: icons[category.id] ?? 'folder', href: `${root}${category.id}/` }));
-export const total = categories.reduce((sum, category) => sum + category.components.length, 0);
+/** Las piezas de un componente no son entradas del catálogo: se documentan con él. */
+export const sections = categories.map((category) => ({ ...category, components: category.components.filter((c) => !c.example.part), icon: icons[category.id] ?? 'folder', href: `${root}${category.id}/` }));
+export const total = sections.reduce((sum, category) => sum + category.components.length, 0);

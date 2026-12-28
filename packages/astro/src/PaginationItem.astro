@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PaginationItem } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PaginationItem>;
+
+const html = await render(PaginationItem, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

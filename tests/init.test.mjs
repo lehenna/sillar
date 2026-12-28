@@ -7,8 +7,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
 import * as core from '@sillarui/core';
-import { add, blockFiles, blocks } from '../packages/cli/add.js';
+import { registry } from '@sillarui/core';
+import { add, blockFiles, components } from '../packages/cli/add.js';
+import { used } from '../packages/cli/styles.js';
 import { detectManager, init, withImports } from '../packages/cli/init.js';
+import { appUsage } from '../packages/cli/styles.js';
 
 function project(files) {
   const folder = mkdtempSync(join(tmpdir(), 'sillar-'));
@@ -57,38 +60,82 @@ test('a lock file outside the repository does not count', (t) => {
   assert.deepEqual(detectManager(join(folder, 'repo', 'app')), ['npm', 'install']);
 });
 
-test('every copied block renders like the original', async (t) => {
-  // Dentro del repositorio, para que la copia encuentre @sillarui/core.
-  const folder = mkdtempSync(join(dirname(fileURLToPath(import.meta.url)), '.blocks-'));
-  t.after(() => rmSync(folder, { recursive: true, force: true }));
-  assert.ok(blocks.includes('PageHeader') && blocks.includes('Hero'));
-  for (const [file, source] of Object.entries(blockFiles(blocks))) {
-    const target = join(folder, file.replace('.ts', '.mjs'));
-    writeFileSync(target, ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText);
-    const [[name, copy]] = Object.entries(await import(pathToFileURL(target).href)).filter(([, value]) => value?.render);
-    const { props = {}, slots, children } = core[name].example;
-    const content = { ...slots, ...(children && { default: children }) };
-    assert.equal(core.html(copy, props, content), core.html(core[name], props, content), name);
-  }
-});
-
-test('every copied block passes a strict type check', (t) => {
-  const folder = mkdtempSync(join(dirname(fileURLToPath(import.meta.url)), '.types-'));
-  t.after(() => rmSync(folder, { recursive: true, force: true }));
-  const paths = Object.entries(blockFiles(blocks)).map(([file, source]) => {
-    writeFileSync(join(folder, file), source);
-    return join(folder, file);
-  });
-  const program = ts.createProgram(paths, { strict: true, noEmit: true, skipLibCheck: true, module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext, target: ts.ScriptTarget.ES2022, lib: ['lib.es2023.d.ts', 'lib.dom.d.ts'] });
-  assert.deepEqual(ts.getPreEmitDiagnostics(program).map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' ')), []);
-});
-
 test('add does not replace a copy unless asked', (t) => {
   const folder = project({});
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  assert.deepEqual(add(['LoginForm'], folder), ['login-form.ts']);
-  assert.ok(existsSync(join(folder, 'login-form.ts')));
-  assert.throws(() => add(['LoginForm'], folder), /Already there/);
-  add(['LoginForm'], folder, { force: true });
-  assert.throws(() => add(['Button'], folder), /Not a block/);
+  assert.deepEqual(add(['LoginForm'], folder, { framework: 'react' }), ['login-form.jsx']);
+  assert.ok(existsSync(join(folder, 'login-form.jsx')));
+  assert.throws(() => add(['LoginForm'], folder, { framework: 'react' }), /Already there/);
+  add(['LoginForm'], folder, { framework: 'react', force: true });
+  assert.throws(() => add(['Button'], folder, { framework: 'react' }), /Not a component or a block/);
+});
+
+test('init adds the style plugin to the build it knows', (t) => {
+  const cases = [
+    ['{"dependencies":{"react":"19"}}', 'vite.config.ts', "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n});\n", /plugins: \[sillarui\(\), react\(\)\]/],
+    ['{"dependencies":{"astro":"7"}}', 'astro.config.mjs', 'export default defineConfig({ base: "/" });\n', /integrations: \[sillarui\(\)\]/],
+    ['{"dependencies":{"next":"16","react":"19"}}', 'next.config.ts', 'const nextConfig = {};\n\nexport default nextConfig;\n', /export default withSillarui\(nextConfig\);/],
+    ['{"dependencies":{"next":"16"}}', 'next.config.js', 'module.exports = withMDX(config);\n', /require\('@sillarui\/cli\/next'\)\(withMDX\(config\)\);/],
+  ];
+  for (const [manifest, config, before, after] of cases) {
+    const folder = project({ 'package.json': manifest, [config]: before });
+    t.after(() => rmSync(folder, { recursive: true, force: true }));
+    const done = init(folder);
+    assert.equal(done.plugin, config);
+    assert.ok(done.devInstall.includes('@sillarui/cli'));
+    const first = read(folder, config);
+    assert.match(first, after);
+    init(folder);
+    assert.equal(read(folder, config), first);
+  }
+  const bare = project({ 'package.json': '{"dependencies":{"next":"16"}}' });
+  t.after(() => rmSync(bare, { recursive: true, force: true }));
+  const next = init(bare);
+  assert.equal(next.plugin, 'next.config.mjs');
+  assert.ok(!next.devInstall.includes('-D'));
+  const unknown = project({ 'package.json': '{"dependencies":{"vue":"3"}}' });
+  t.after(() => rmSync(unknown, { recursive: true, force: true }));
+  assert.match(init(unknown).notes.join(' '), /@sillarui\/cli\/vite/);
+});
+
+test('the whole application is read, with its own libraries that use Sillar UI', (t) => {
+  const folder = project({
+    'package.json': '{"dependencies":{"my-ui":"1"}}',
+    'src/a.tsx': "import { Button } from '@sillarui/react';",
+    'node_modules/my-ui/package.json': '{"name":"my-ui","peerDependencies":{"@sillarui/react":"1"}}',
+    'node_modules/my-ui/dist/b.js': "import { Calendar } from '@sillarui/react';",
+    'dist/old.js': "import { Card } from '@sillarui/react';",
+  });
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  assert.deepEqual([...appUsage(folder).names].sort(), ['Button', 'Calendar']);
+  const empty = project({ 'package.json': '{}', 'src/a.js': '1;' });
+  t.after(() => rmSync(empty, { recursive: true, force: true }));
+  assert.equal(appUsage(empty), null);
+});
+
+test('add copies a component built from its pieces, in the framework of the app', (t) => {
+  const folder = mkdtempSync(join(tmpdir(), 'sillarui-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  assert.deepEqual(add(['tabs', 'DropdownMenu'], folder, { framework: 'react', typescript: true }), ['tabs.tsx', 'dropdown-menu.tsx']);
+  assert.deepEqual(add(['Dialog'], folder, { framework: 'vue' }), ['Dialog.vue']);
+  for (const name of components) {
+    for (const framework of ['react', 'vue', 'astro']) {
+      const [source] = Object.values(blockFiles([name], { framework, typescript: true }));
+      // Solo piezas que existen.
+      for (const piece of source.match(/import \{([^}]*)\} from '@sillarui\/\w+'/)[1].split(',')) assert.ok(registry.some((c) => c.name === piece.trim().split(' as ')[0]), `${framework} ${name}: ${piece}`);
+      // Y que compila en su framework.
+      if (framework === 'react') for (const code of [source, blockFiles([name], { framework }) && Object.values(blockFiles([name], { framework }))[0]]) assert.deepEqual(ts.transpileModule(code, { reportDiagnostics: true, fileName: 'c.tsx', compilerOptions: { jsx: ts.JsxEmit.ReactJSX } }).diagnostics, [], `${name}\n${code}`);
+    }
+    const [plain] = Object.values(blockFiles([name], { framework: 'react' }));
+    assert.doesNotMatch(plain, /^type |import type|Props\)/m, name);
+  }
+  // Un campo no tiene JavaScript: el aviso se escucha en la pieza que lo da.
+  assert.match(Object.values(blockFiles(['Select'], { framework: 'react' }))[0], /<SelectRoot onSlChange=\{onSlChange\}>/);
+  assert.throws(() => add(['Tabs'], folder, {}), /--framework/);
+});
+
+test('a package of your own that passes Sillar UI through does not bring every style', () => {
+  assert.equal(used("export * from '@sillarui/react';", { library: true }).everything, false);
+  assert.equal(used("export * from '@sillarui/react';").everything, true);
+  assert.deepEqual([...used("import { Button } from 'my-ui';", { libraries: ['my-ui'] }).names], ['Button']);
 });

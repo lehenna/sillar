@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DockRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof DockRoot>;
+
+const html = await render(DockRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

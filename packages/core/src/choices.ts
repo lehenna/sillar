@@ -13,6 +13,7 @@ const shared: Record<string, readonly (string | number)[]> = {
   align: ['start', 'center'],
   side: ['left', 'right'],
   position: ['top', 'bottom'],
+  placement: ['top', 'bottom', 'left', 'right'],
   collapse: ['sm', 'md', 'lg'],
   level: [1, 2, 3, 4, 5, 6],
   type: ['button', 'submit', 'reset'],

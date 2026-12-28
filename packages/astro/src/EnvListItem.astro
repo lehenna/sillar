@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { EnvListItem } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof EnvListItem>;
+
+const html = await render(EnvListItem, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

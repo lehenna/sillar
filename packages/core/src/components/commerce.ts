@@ -2,7 +2,7 @@
  * Piezas de tienda. Solo pintan: precios, existencias y reglas los pone la
  * aplicación, que escucha los botones por su "value".
  */
-import { define, use } from '../component.js';
+import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
 import { Stars } from './data.js';
@@ -37,8 +37,11 @@ export const ShippingOptions = define('ShippingOptions', { legend: 'Delivery', n
 export const PaymentMethods = define('PaymentMethods', { legend: 'Payment', name: 'payment', value: '', options }, (p) =>
   h('div', {}, use(ChoiceCards, { legend: p.legend, name: p.name, value: p.value, options: p.options })), { props: { value: 'card', options: ways } });
 
+export const OrderTrackerRoot = part('OrderTracker', 'OrderTrackerRoot', { label: 'Order status' }, (p) => h('ol', { class: 'sl-order-tracker', 'aria-label': p.label }, slot()));
+export const OrderTrackerStage = part('OrderTracker', 'OrderTrackerStage', { done: false, current: false, time: '' }, (p) =>
+  h('li', { 'data-done': p.done ? 'true' : undefined, 'aria-current': p.current ? 'step' : undefined }, h('i', {}, p.done && icon('check', 12)), h('b', {}, slot()), p.time && h('time', {}, p.time)), { props: { done: true, time: '09:10' }, children: 'Paid' });
 export const OrderTracker = define('OrderTracker', { stages: [] as { label: string; time?: string }[], current: 0, label: 'Order status' }, (p) =>
-  h('ol', { 'aria-label': p.label }, p.stages.map((s, n) => h('li', { 'data-done': n <= p.current ? 'true' : undefined, 'aria-current': n === p.current ? 'step' : undefined }, h('i', {}, n <= p.current && icon('check', 12)), h('b', {}, s.label), s.time && h('time', {}, s.time)))),
+  use(OrderTrackerRoot, { label: p.label }, p.stages.map((s, n) => use(OrderTrackerStage, { done: n <= p.current, current: n === p.current, time: s.time ?? '' }, s.label))),
   { props: { current: 1, stages: [{ label: 'Paid', time: '09:10' }, { label: 'Packed', time: '11:00' }, { label: 'Sent' }, { label: 'Delivered' }] } });
 
 export const Invoice = define('Invoice', { title: 'Invoice', number: '', date: '', items: [] as { name: string; quantity: number; price: string }[], total: '', itemLabel: 'Item', quantityLabel: 'Quantity', priceLabel: 'Price', totalLabel: 'Total' }, (p) =>

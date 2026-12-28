@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ImageGridRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ImageGridRoot>;
+
+const html = await render(ImageGridRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

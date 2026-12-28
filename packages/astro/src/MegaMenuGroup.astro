@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { MegaMenuGroup } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof MegaMenuGroup>;
+
+const html = await render(MegaMenuGroup, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

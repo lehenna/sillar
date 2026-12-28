@@ -10,7 +10,7 @@ const pages = readdirSync(demo, { withFileTypes: true }).filter((entry) => entry
 
 test('the demo shows every component', () => {
   const shown = new Set(pages.flatMap((page) => [...page.matchAll(/data-piece="(\w+)"/g)].map((match) => match[1])));
-  assert.deepEqual(registry.map((c) => c.name).filter((name) => !shown.has(name)), []);
+  assert.deepEqual(registry.filter((c) => !c.example.part).map((c) => c.name).filter((name) => !shown.has(name)), []);
 });
 
 test('no demo screen repeats an id', () => {

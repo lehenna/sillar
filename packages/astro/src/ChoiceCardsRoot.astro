@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ChoiceCardsRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ChoiceCardsRoot>;
+
+const html = await render(ChoiceCardsRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

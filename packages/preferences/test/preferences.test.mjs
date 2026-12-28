@@ -10,7 +10,7 @@ test('only what differs and is valid survives the cookie', () => {
 });
 
 test('sounds are on, and quiet, unless changed', () => {
-  assert.equal(parse('').volume, 'low');
+  assert.equal(parse('').volume, 'medium');
   assert.equal(parse('').sound, 'on');
   assert.equal(parse('prefs=sound.off').sound, 'off');
 });

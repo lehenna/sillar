@@ -1,4 +1,4 @@
-import { define, use, type Component } from '../component.js';
+import { define, kebab as kebabName, part, use, type Component } from '../component.js';
 import { calendar } from './calendar.js';
 import { icon } from '../icons.js';
 import { h, slot, type Child, type Element } from '../node.js';
@@ -46,23 +46,28 @@ export const PhoneInput = input('PhoneInput', 'tel', { autocomplete: 'tel' });
 /** Botón que abre un panel flotante. */
 const opener = (panel: string, label: string, name: string) => h('button', { type: 'button', popovertarget: panel, 'aria-label': label }, icon(name, 16));
 
+type Choice = { name: string; value: string; checked: boolean; icon: string };
+const choice: Choice = { name: '', value: '', checked: false, icon: '' };
+
+/* Las piezas de un selector: el botón, el panel y cada opción, que es un radio. */
+export const SelectRoot = part('Select', 'SelectRoot', {}, () => h('div', { 'data-sl': 'popover pick' }, slot()));
+export const SelectTrigger = part('Select', 'SelectTrigger', { target: '', disabled: false }, (p) =>
+  h('button', { type: 'button', class: 'sl-control sl-trigger', popovertarget: p.target || undefined, disabled: p.disabled || undefined, $rest: true }, slot(), icon('chevronDown', 16)));
+export const SelectValue = part('Select', 'SelectValue', {}, () => h('span', { 'data-value': '' }, slot()));
+export const SelectContent = part('Select', 'SelectContent', {}, () => h('div', { popover: 'auto', class: 'sl-panel sl-options', role: 'radiogroup' }, slot()));
+export const SelectItem = part('Select', 'SelectItem', { ...choice }, (p) =>
+  h('label', {}, h('input', { type: 'radio', name: p.name || undefined, value: p.value, checked: p.checked || undefined, $rest: true }), p.icon && icon(p.icon, 16), h('span', {}, slot()), icon('check', 14)), { props: { name: 'demo', value: 'a' } });
+
 /** Lista de una sola elección: radios propios, así envía el formulario sin JavaScript. */
-function choiceList(panel: string, labelledBy: string, name: string, list: Option[], value: string, extra: Record<string, unknown> = {}) {
-  return h(
-    'div',
-    { id: panel, popover: 'auto', class: 'sl-panel sl-options', role: 'radiogroup', 'aria-labelledby': labelledBy },
-    list.map((o) => h('label', {}, h('input', { type: 'radio', name, value: o.value, checked: o.value === value || undefined, ...extra }), o.icon && icon(o.icon, 16), h('span', {}, o.label), icon('check', 14))),
-  );
-}
+const choiceList = (panel: string, labelledBy: string, name: string, list: Option[], value: string, extra: Record<string, unknown> = {}) =>
+  use(SelectContent, { id: panel, 'aria-labelledby': labelledBy }, list.map((o) => use(SelectItem, { name, value: o.value, checked: o.value === value, icon: o.icon ?? '', ...extra }, o.label)));
 
 export const Select = define('Select', { ...labelled, options, value: '', name: '', placeholder: 'Choose…', required: false, disabled: false }, (p, id) =>
   field(p, id, () =>
-    h(
-      'div',
-      { 'data-sl': 'popover pick' },
-      h('button', { type: 'button', id, class: 'sl-control sl-trigger', popovertarget: `${id}-panel`, disabled: p.disabled || undefined, 'aria-labelledby': `${id}-label ${id}-value` }, h('span', { id: `${id}-value`, 'data-value': '' }, p.options.find((o) => o.value === p.value)?.label ?? p.placeholder), icon('chevronDown', 16)),
+    use(SelectRoot, {}, [
+      use(SelectTrigger, { id, target: `${id}-panel`, disabled: p.disabled, 'aria-labelledby': `${id}-label ${id}-value` }, use(SelectValue, { id: `${id}-value` }, p.options.find((o) => o.value === p.value)?.label ?? p.placeholder)),
       choiceList(`${id}-panel`, `${id}-label`, p.name || id, p.options, p.value, { required: p.required || undefined }),
-    )),
+    ])),
   { props: { ...example.props, options: sample, value: 'a' } });
 
 const dateControl = (id: string, attrs: Record<string, unknown>, value: string, p: { openLabel: string; previousLabel: string; nextLabel: string; locale: string }) =>
@@ -135,9 +140,18 @@ export const TagsInput = define('TagsInput', { ...labelled, tags: [] as string[]
   field(p, id, (attrs) =>
     h('div', { class: 'sl-tags', 'data-sl': 'tags', 'data-remove': p.removeLabel }, p.tags.map((t) => h('span', { class: 'sl-tag' }, t, h('button', { type: 'button', 'aria-label': `${p.removeLabel} ${t}` }, icon('x', 12)))), h('input', { placeholder: p.placeholder, ...attrs, class: undefined }))),
   { props: { ...example.props, tags: ['one', 'two'] } });
+export const ComboboxRoot = part('Combobox', 'ComboboxRoot', {}, () => h('div', { class: 'sl-combo', 'data-sl': 'combobox' }, slot()));
+export const ComboboxInput = part('Combobox', 'ComboboxInput', { placeholder: 'Type to filter' }, (p) => h('input', { role: 'combobox', 'aria-expanded': 'false', autocomplete: 'off', placeholder: p.placeholder, $rest: true }), { props: { 'aria-label': 'Search' }, children: '' });
+export const ComboboxList = part('Combobox', 'ComboboxList', {}, () => h('ul', { role: 'listbox', hidden: true }, slot()));
+export const ComboboxItem = part('Combobox', 'ComboboxItem', { value: '', icon: '' }, (p) => h('li', { role: 'option', 'data-value': p.value, tabindex: '-1' }, p.icon && icon(p.icon, 16), slot()), { props: { value: 'a' } });
 export const Combobox = define('Combobox', { ...labelled, options, placeholder: 'Type to filter' }, (p, id) =>
-  field(p, id, (attrs) =>
-    h('div', { class: 'sl-combo', 'data-sl': 'combobox' }, h('input', { role: 'combobox', 'aria-expanded': 'false', 'aria-controls': `${id}-list`, autocomplete: 'off', placeholder: p.placeholder, ...attrs }), h('ul', { id: `${id}-list`, role: 'listbox', hidden: true }, p.options.map((o) => h('li', { role: 'option', 'data-value': o.value, tabindex: '-1' }, o.label))))),
+  field(p, id, (attrs) => {
+    const { $rest, ...control } = attrs;
+    return use(ComboboxRoot, {}, [
+      use(ComboboxInput, { 'aria-controls': `${id}-list`, placeholder: p.placeholder, ...control, $rest }),
+      use(ComboboxList, { id: `${id}-list` }, p.options.map((o) => use(ComboboxItem, { value: o.value, icon: o.icon ?? '' }, o.label))),
+    ]);
+  }),
   { props: { ...example.props, options: sample } });
 
 const toggle = (name: string, type: 'checkbox' | 'radio', role?: string) =>
@@ -147,18 +161,26 @@ export const Checkbox = toggle('Checkbox', 'checkbox');
 export const Radio = toggle('Radio', 'radio');
 export const Switch = toggle('Switch', 'checkbox', 'switch');
 
-const choices = (name: string, type: 'checkbox' | 'radio') =>
+/* Los grupos de opciones: una raíz por aspecto y la misma opción para todos. */
+const group = (name: string) => part(name, `${name}Root`, { legend: '' }, (p) => h('fieldset', { class: `sl-${kebabName(name)}`, $rest: true }, p.legend && h('legend', {}, p.legend), slot()), { props: { legend: 'Pick' } });
+export const RadioGroupRoot = group('RadioGroup');
+export const CheckboxGroupRoot = group('CheckboxGroup');
+export const ChoiceCardsRoot = group('ChoiceCards');
+export const SegmentedRoot = group('Segmented');
+export const ChoiceItem = part('RadioGroup', 'ChoiceItem', { ...choice, type: 'radio' as 'radio' | 'checkbox', text: '', label: '', iconOnly: false, tooltip: '' }, (p) => {
+  const bare = p.iconOnly && Boolean(p.icon);
+  return h('label', { 'data-tip': p.tooltip || (bare ? p.label : undefined) }, h('input', { type: p.type, name: p.name, value: p.value, checked: p.checked || undefined, 'aria-label': bare ? p.label : undefined, $rest: true }), p.icon && icon(p.icon, 18), !bare && h('span', {}, p.label, slot(), p.text && h('small', {}, p.text)));
+}, { props: { name: 'demo', value: 'a', label: 'Alpha' }, children: '', choices: { type: ['radio', 'checkbox'] } });
+
+const choices = (name: string, type: 'checkbox' | 'radio', Root: ReturnType<typeof group>) =>
   define(name, { legend: '', name: 'choice', options, value: '', iconOnly: false }, (p) =>
-    h('fieldset', { $rest: true }, p.legend && h('legend', {}, p.legend), p.options.map((o) => {
-      const bare = p.iconOnly && Boolean(o.icon);
-      return h('label', { 'data-tip': bare ? o.label : undefined }, h('input', { type, name: p.name, value: o.value, checked: o.value === p.value || undefined, 'aria-label': bare ? o.label : undefined }), o.icon && icon(o.icon, 18), !bare && h('span', {}, o.label, o.text && h('small', {}, o.text)));
-    })),
+    use(Root, { legend: p.legend, $rest: true }, p.options.map((o) => use(ChoiceItem, { type, name: p.name, value: o.value, checked: o.value === p.value, icon: o.icon ?? '', label: o.label, text: o.text ?? '', iconOnly: p.iconOnly }))),
     { props: { legend: 'Pick', options: sample, value: 'a' } });
 
-export const RadioGroup = choices('RadioGroup', 'radio');
-export const CheckboxGroup = choices('CheckboxGroup', 'checkbox');
-export const ChoiceCards = choices('ChoiceCards', 'radio');
-export const Segmented = choices('Segmented', 'radio');
+export const RadioGroup = choices('RadioGroup', 'radio', RadioGroupRoot);
+export const CheckboxGroup = choices('CheckboxGroup', 'checkbox', CheckboxGroupRoot);
+export const ChoiceCards = choices('ChoiceCards', 'radio', ChoiceCardsRoot);
+export const Segmented = choices('Segmented', 'radio', SegmentedRoot);
 
 export const Rating = define('Rating', { label: 'Rating', name: 'rating', value: 0, max: 5 }, (p) =>
   h('fieldset', {}, h('legend', {}, p.label), Array.from({ length: p.max }, (_, i) => p.max - i).map((n) => h('label', {}, h('input', { type: 'radio', name: p.name, value: n, checked: n === p.value || undefined, 'aria-label': `${n}` }), icon('star', 22)))),
@@ -174,7 +196,7 @@ export const Form = define('Form', {}, () => h('form', { 'data-sl': 'form' }, sl
 export const PreferencesPanel = define('PreferencesPanel', { themeLabel: 'Theme', system: 'System', light: 'Light', dark: 'Dark', contrastLabel: 'High contrast', motionLabel: 'Reduce motion', soundLabel: 'Sounds', volumeLabel: 'Volume', low: 'Low', medium: 'Medium', high: 'High' }, (p, id) => {
   const mode = (value: string, label: string, name: string) => h('label', { 'data-tip': label }, h('input', { type: 'radio', name: `${id}-theme`, value, 'data-pref': 'theme', 'aria-label': label, checked: value === 'system' || undefined }), icon(name, 18));
   const flag = (label: string, pref: string, on: string, off: string, name: string, checked = false) => h('label', { class: 'sl-switch' }, icon(name, 16), h('span', {}, label), h('input', { type: 'checkbox', role: 'switch', value: on, 'data-pref': pref, 'data-off': off, checked: checked || undefined }));
-  const level = (value: string, label: string) => h('label', {}, h('input', { type: 'radio', name: `${id}-volume`, value, 'data-pref': 'volume', checked: value === 'low' || undefined }), h('span', {}, label));
+  const level = (value: string, label: string) => h('label', {}, h('input', { type: 'radio', name: `${id}-volume`, value, 'data-pref': 'volume', checked: value === 'medium' || undefined }), h('span', {}, label));
   return h('div', { 'data-sl': 'preferences' },
     h('fieldset', { class: 'sl-segmented' }, h('legend', {}, p.themeLabel), mode('system', p.system, 'monitor'), mode('light', p.light, 'sun'), mode('dark', p.dark, 'moon')),
     flag(p.contrastLabel, 'contrast', 'more', 'system', 'eye'),
@@ -193,8 +215,11 @@ export const PercentInput = affixed('PercentInput', { suffix: '%' }, { inputmode
 export const UsernameInput = affixed('UsernameInput', { prefix: '@' }, { autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' });
 export const DomainInput = affixed('DomainInput', { prefix: 'https://', suffix: '.com' }, { inputmode: 'url', autocapitalize: 'none', spellcheck: 'false' });
 
+export const SwitchGroupRoot = part('SwitchGroup', 'SwitchGroupRoot', { legend: '' }, (p) => h('fieldset', { class: 'sl-switch-group', $rest: true }, p.legend && h('legend', {}, p.legend), slot()), { props: { legend: 'Notify me' } });
+export const SwitchGroupItem = part('SwitchGroup', 'SwitchGroupItem', { name: '', checked: false }, (p) =>
+  h('label', {}, h('span', {}, slot()), h('input', { type: 'checkbox', role: 'switch', name: p.name, checked: p.checked || undefined, $rest: true })), { props: { name: 'email' }, children: 'By email' });
 export const SwitchGroup = define('SwitchGroup', { legend: '', items: [] as { name: string; label: string; checked?: boolean }[] }, (p) =>
-  h('fieldset', { $rest: true }, p.legend && h('legend', {}, p.legend), p.items.map((i) => h('label', {}, h('span', {}, i.label), h('input', { type: 'checkbox', role: 'switch', name: i.name, checked: i.checked || undefined })))),
+  use(SwitchGroupRoot, { legend: p.legend, $rest: true }, p.items.map((i) => use(SwitchGroupItem, { name: i.name, checked: i.checked ?? false }, i.label))),
   { props: { legend: 'Notify me', items: [{ name: 'email', label: 'By email', checked: true }, { name: 'push', label: 'On this device' }] } });
 
 export const SwatchPicker = define('SwatchPicker', { legend: 'Color', name: 'color', value: '', colors: swatches }, (p) =>

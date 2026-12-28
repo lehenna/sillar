@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TagNavRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TagNavRoot>;
+
+const html = await render(TagNavRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

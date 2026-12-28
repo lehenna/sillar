@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PollOption } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PollOption>;
+
+const html = await render(PollOption, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

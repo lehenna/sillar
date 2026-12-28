@@ -1,6 +1,6 @@
 # Plan: Sillar UI site, theme builder and CLI
 
-Status: phases 1 to 5 are implemented; phase 0 (release) and phase 6 are pending. `add` copies blocks and sections.
+Status: phases 1 to 5 are implemented, and the site is also the documentation (guides from `docs/guide`, a page for every component). Phase 0 (release) and phase 6 are pending. `add` copies components, blocks and sections.
 
 ## Goal
 
@@ -66,7 +66,7 @@ Sillar UI stays a dependency, so projects keep receiving fixes. Code is copied o
 |---|---|
 | `sillarui init` | Installs the packages of your framework, writes the theme and imports it |
 | `sillarui theme apply <file or code>` | Compiles a theme into the project |
-| `sillarui add <block>` | Copies the definition of a block, to change it |
+| `sillarui add <name>` | Copies a component, a block or a section in your framework |
 | `sillarui generate`, `sillarui audit` | Already there |
 
 The site gives the theme as a file, or as a code inside the command. Nothing is stored on a server, and the address of the page carries the theme, so it can be shared.

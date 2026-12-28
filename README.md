@@ -34,7 +34,7 @@ Every package is published to npm with the same version; see [releasing](docs/re
 | Blocks (18) | ActivityFeed, AppShell, ArticleCard, AuthCard, Checklist, ContactForm, DangerZone, FilterBar, FormSection, LoginForm, MediaCard, PageHeader, ProfileHeader, SettingsGroup, StatGrid, SubscribeForm, TableCard, UserCard |
 | Sections (16) | BlogSection, CallToAction, ContactSection, FaqSection, FeatureGrid, FeatureSplit, GallerySection, Hero, LogoCloud, NewsletterSection, PricingSection, StatsBand, StepsSection, TeamSection, TestimonialWall, TimelineSection |
 
-To add your own, or to build on these, see [components of your own](docs/customize.md#components-of-your-own).
+To add your own, or to build on these, see [components of your own](docs/guide/5-your-own-components.md).
 
 `examples/showcase` renders all of them, with a style and theme switcher.
 
@@ -72,86 +72,33 @@ import '@sillarui/styles/styles.css';
 - Events: components report with `sl-*` events. Use `onSlChange` in React, `@sl-change` in Vue, `addEventListener` elsewhere.
 - Dialogs and toasts: `openDialog(id)` and `toast(text, { tone })` from `@sillarui/core`, with a `<Toaster />` on the page.
 
-## Server first
-
-Components are HTML from the server. In React server components, one that has behavior only asks for its client half when that use needs it. For pages without JavaScript, import from `@sillarui/react/static`. Only those with behavior (102 of 415) ship client code; in React they are the `'use client'` half of the package. Put `<Feedback />` once in the layout for ripple and sounds.
-
-There are no unstyleable native controls: selects, dates, times, colors, meters, tooltips and validation messages are Sillar UI's own. Forms still submit natively.
-
-## Only what you use
-
-Behaviors load when a page has something that needs them, and in React each component is its own client file. The full stylesheet is 26 KB compressed; [`sillarui styles`](packages/cli/README.md) writes one with only the rules of the components you import.
-
 ## Accessibility, motion and sound
 
 - Every component passes axe on its own; every style passes AA contrast in light and dark.
-- `<PreferencesPanel />` lets people pick theme, high contrast, minimal motion and sounds. Sounds are on by default, at low volume. Every effect, sound and animation is [customizable](docs/customize.md).
+- `<PreferencesPanel />` lets people pick theme, high contrast, minimal motion and sounds. Sounds are on by default, at medium volume. Every effect, sound and animation is [customizable](docs/guide/3-effects-and-sounds.md).
 - On the server, `parse(cookieHeader)` and `attributes(prefs)` from `@sillarui/preferences` render `<html>` right the first time.
 
-## Accents
+## Guides
 
-`data-accent="violet"` (teal, blue, violet, rose, amber, lime, sky) on any container recolors what is inside.
+| Guide | About |
+|---|---|
+| [Getting started](docs/guide/1-getting-started.md) | Installing, server rendering, accessibility |
+| [Theming](docs/guide/2-theming.md) | Tokens, ready styles, theme files, accents |
+| [Effects and sounds](docs/guide/3-effects-and-sounds.md) | Animations, sounds, windows, states |
+| [Pieces and copies](docs/guide/4-pieces.md) | Arranging a component yourself, `sillarui add` |
+| [Components of your own](docs/guide/5-your-own-components.md) | Extending and composing |
+| [Languages and sessions](docs/guide/6-languages-and-sessions.md) | Built-in texts, `@sillarui/i18n`, `@sillarui/session` |
+| [CLI](packages/cli/README.md) | `init`, `add`, `theme`, `styles` |
 
-## Languages
+## Site
 
-Built-in texts come in English and Spanish: pass `locale="es"` to a component, call `setLocale('es')` in a one-language app, or add more with `addMessages`. For your own texts:
-
-```ts
-import { createI18n, matchLocale, acceptedLocales } from '@sillarui/i18n';
-const locale = matchLocale(['en', 'es'], 'en', ...acceptedLocales(request.headers.get('accept-language') ?? ''));
-const { t } = createI18n({ en, es }, locale, 'en');
-```
-
-## Sessions
-
-```ts
-import { createSessions, sameOrigin } from '@sillarui/session';
-const sessions = createSessions<{ userId: string }>({ secrets: [process.env.SESSION_SECRET!] });
-const cookie = await sessions.create({ userId });        // Set-Cookie
-const session = await sessions.read(request.headers.get('cookie'));
-```
-
-Data is signed, not encrypted: never put secrets in it. To end sessions early, pass `revoked`.
-
-## Customize
-
-From the widest to the narrowest. The library lives in CSS layers, so none of this needs `!important`.
-
-```css
-:root { --sl-color-accent: #f0ac2e; --sl-radius-control: 0.5rem; }   /* everything */
-.sl-button { --sl-button-height: 3rem; }                             /* one component */
-.sl-button[data-variant='brand'] { --sl-button-bg: hotpink; }        /* a new variant */
-```
-
-Ready-made styles:
-
-```ts
-import '@sillarui/styles/themes/portfolio.css'; // or blobgate, bbxlang, osutourney
-```
-
-```html
-<html data-style="portfolio" data-theme="dark">
-```
-
-Fonts are not bundled: load the ones your style names, or set `--sl-font`.
-
-Each category is also a file (`@sillarui/styles/parts/forms.css`), to load only what you use: import `@sillarui/tokens/tokens.css` and `parts/base.css` first.
-
-With Tailwind, pass utilities in `class` (`className` in React). Declare the layer order first, so utilities win over Sillar UI:
-
-```css
-@layer theme, base, sillarui, components, utilities;
-```
-
-## Theme builder
-
-Live at <https://lehenna.github.io/sillarui/>. `apps/site` shows every component by section and edits the theme while you look. Click a component to change its options and the variables it uses. It exports `theme.css`, `sillarui.theme.json` or the command that writes them:
+Live at <https://lehenna.github.io/sillarui/>. Documentation and theme builder: `apps/site` has the guides and a page for every component, and edits the theme while you look. Click a component to change its options and the variables it uses. It exports `theme.css`, `sillarui.theme.json` or the command that writes them:
 
 ```sh
 npx @sillarui/cli theme sillarui.theme.json --out src/theme
 ```
 
-`npx @sillarui/cli init` puts Sillar UI and a theme in a project, and `sillarui add` copies a block to change it; see [the CLI](packages/cli/README.md).
+`npx @sillarui/cli init` puts Sillar UI and a theme in a project, and `sillarui add` copies a component, a block or a section to change it; see [the CLI](packages/cli/README.md).
 
 Run it with `pnpm build` and then `pnpm --filter @sillarui/site dev`.
 

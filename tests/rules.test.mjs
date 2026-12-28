@@ -30,7 +30,10 @@ test('every component passes the accessibility checks', async () => {
   const demos = [...page.matchAll(/<!--demo:(\w+)-->(.*?)<!--\/demo-->/gs)];
   assert.equal(demos.length, registry.length);
   const failures = [];
+  // Las piezas se revisan dentro de su conjunto.
+  const parts = new Set(registry.filter((c) => c.example.part).map((c) => c.name));
   for (const [, name, markup] of demos) {
+    if (parts.has(name)) continue;
     // Una fila suelta se prueba dentro de su lista.
     const piece = name === 'ListRow' ? `<ul>${markup}</ul>` : markup;
     // Quien trae su propio <main> no puede ir dentro de otro.

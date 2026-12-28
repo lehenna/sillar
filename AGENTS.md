@@ -55,7 +55,8 @@ Identifiers, documentation and interface texts are in English. Code comments are
 1. `define()` it, with an example, in the module of its category.
 2. Style `.sl-<kebab-name>` in the matching file of `packages/styles/parts`.
 3. If it moves, `register` a behavior and name it in `data-sl`. Without one it stays server-only.
-4. `pnpm check`.
+4. A new prop name is described in `apps/site/src/lib/props.mjs`; a new event, in `events.mjs`.
+5. `pnpm check`.
 
 ## Commits
 

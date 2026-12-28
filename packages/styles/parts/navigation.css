@@ -49,6 +49,14 @@
   .sl-tabs [role='tab'], .sl-code-tabs [role='tab'] { padding: 0.625rem 1rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--sl-color-muted); font: 600 0.875rem var(--sl-font); cursor: pointer; transition: var(--sl-fast); }
   .sl-tabs [role='tab'][aria-selected='true'], .sl-code-tabs [role='tab'][aria-selected='true'] { border-color: var(--sl-color-accent); color: var(--sl-color-text); }
   .sl-tabs [role='tabpanel'] { padding-block: 1rem; animation: sl-rise 0.25s var(--sl-ease); }
+  .sl-tabs [role='tab']:disabled { opacity: 0.5; cursor: not-allowed; }
+  .sl-tabs[data-variant='pills'] [role='tablist'] { gap: 0.25rem; border: 0; }
+  .sl-tabs[data-variant='pills'] [role='tab'] { border: 0; border-radius: 999px; }
+  .sl-tabs[data-variant='pills'] [role='tab'][aria-selected='true'] { background: var(--sl-color-surface-2); }
+  .sl-tabs[data-orientation='vertical'] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-content: start; align-items: start; }
+  .sl-tabs[data-orientation='vertical'] > [role='tablist'] { grid-column: 1; grid-row: 1 / span 99; flex-direction: column; align-items: stretch; border-bottom: 0; border-right: 1px solid var(--sl-color-border); }
+  .sl-tabs[data-orientation='vertical'] > [role='tabpanel'] { grid-column: 2; padding-block: 0.625rem; }
+  .sl-tabs[data-orientation='vertical'][data-variant='pills'] > [role='tablist'] { border: 0; }
   .sl-code-tabs { overflow: hidden; border-radius: var(--sl-radius-sm); background: var(--sl-color-code-bg); color: var(--sl-color-code-text); }
   .sl-code-tabs [role='tablist'] { border-color: rgb(255 255 255 / 0.1); }
   .sl-code-tabs [role='tab'] { color: color-mix(in srgb, var(--sl-color-code-text) 70%, var(--sl-color-code-bg)); }
@@ -57,6 +65,9 @@
 
   .sl-accordion details, .sl-collapsible { border-bottom: 1px solid var(--sl-color-border); }
   :is(.sl-accordion, .sl-collapsible) summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; font-weight: 600; list-style: none; cursor: pointer; }
+  /* Icono y contador quedan junto al texto; solo la flecha se va al final. */
+  :is(.sl-accordion, .sl-collapsible) summary { justify-content: flex-start; gap: 0.5rem; }
+  :is(.sl-accordion, .sl-collapsible) summary > svg:last-child { margin-inline-start: auto; }
   :is(.sl-accordion, .sl-collapsible) summary::-webkit-details-marker { display: none; }
   :is(.sl-accordion, .sl-collapsible) summary svg { transition: transform 0.3s var(--sl-ease); }
   :is(.sl-accordion details, .sl-collapsible)[open] > summary svg { transform: rotate(180deg); }

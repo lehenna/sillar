@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { KanbanBoardRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof KanbanBoardRoot>;
+
+const html = await render(KanbanBoardRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
