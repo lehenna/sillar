@@ -89,3 +89,6 @@ h1 { font: 800 1.75rem var(--sl-font-display); margin: 0.5rem 0 1rem; }
   .brand { gap: 0.375rem; }
   .shortcut { display: none; }
 }
+/* El cursor propio manda solo sobre su vista previa: necesita sitio donde moverlo. */
+.stage:has(> .sl-custom-cursor) { min-height: 10rem; }
+.stage:has(> .sl-custom-cursor)::before { content: 'Move the pointer here'; align-self: center; justify-self: center; color: var(--sl-color-muted); font-size: 0.875rem; }

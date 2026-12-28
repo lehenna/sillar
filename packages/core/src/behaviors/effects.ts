@@ -152,14 +152,25 @@ export const cursor: Behavior = (root) => {
   const at = { x: -100, y: -100 };
   const lag = { x: -100, y: -100 };
   const move = (el: HTMLElement, x: number, y: number) => (el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(var(--sl-cursor-scale, 1))`);
+  // Dentro de una caja con "contain" o "transform", lo fijo se mide desde ella y se recorta:
+  // entonces el cursor solo manda sobre esa caja y fuera sigue el del sistema.
+  let host: Element | undefined;
+  const leave = () => {
+    host?.classList.remove('sl-has-cursor');
+    root.removeAttribute('data-visible');
+  };
   s.on(window, 'pointermove', (e: PointerEvent) => {
-    Object.assign(at, { x: e.clientX, y: e.clientY });
+    const origin = root.getBoundingClientRect();
+    const boxed = origin.left !== 0 || origin.top !== 0 || origin.width < document.documentElement.clientWidth;
+    host = boxed ? (root.parentElement ?? root) : document.documentElement;
+    if (boxed && !host.contains(e.target as Node)) return leave();
+    Object.assign(at, { x: e.clientX - origin.left, y: e.clientY - origin.top });
     move(dot, at.x, at.y);
-    document.documentElement.classList.add('sl-has-cursor');
+    host.classList.add('sl-has-cursor');
     root.setAttribute('data-visible', '');
     root.toggleAttribute('data-active', Boolean(closest(e, 'a, button, label, summary, [role=button]')));
   });
-  s.on(document.documentElement, 'pointerleave', () => root.removeAttribute('data-visible'));
+  s.on(document.documentElement, 'pointerleave', leave);
   // La escala la decide el estilo; va dentro del transform para no desplazar el punto.
   const press = (on: boolean) => root.toggleAttribute('data-pressed', on);
   s.on(window, 'pointerdown', () => press(true));
@@ -172,7 +183,7 @@ export const cursor: Behavior = (root) => {
       move(ring, lag.x, lag.y);
     }),
   );
-  s.add(() => document.documentElement.classList.remove('sl-has-cursor'));
+  s.add(leave);
   return s.done();
 };
 
