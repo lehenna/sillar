@@ -7,9 +7,9 @@
     "dev": "astro dev"
   },
   "dependencies": {
-    "@lehenna/astro": "workspace:*",
-    "@lehenna/core": "workspace:*",
-    "@lehenna/styles": "workspace:*",
+    "@sillarui/astro": "workspace:*",
+    "@sillarui/core": "workspace:*",
+    "@sillarui/styles": "workspace:*",
     "astro": "^7.5.3"
   }
 }

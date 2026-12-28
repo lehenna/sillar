@@ -1,18 +1,18 @@
-# @lehenna/astro
+# @sillarui/astro
 
-Sillar components for Astro 5 or later, without a UI framework.
+Sillar UI components for Astro 5 or later, without a UI framework.
 
 ```sh
-npm install @lehenna/astro
+npm install @sillarui/astro
 ```
 
 ```astro
 ---
-import { Button, ThemeScript } from '@lehenna/astro';
-import '@lehenna/styles/styles.css';
+import { Button, ThemeScript } from '@sillarui/astro';
+import '@sillarui/styles/styles.css';
 ---
 <ThemeScript />
 <Button href="/docs">Docs</Button>
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

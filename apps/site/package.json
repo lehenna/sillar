@@ -1,0 +1,15 @@
+{
+  "name": "@sillarui/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev"
+  },
+  "dependencies": {
+    "@sillarui/astro": "workspace:*",
+    "@sillarui/core": "workspace:*",
+    "@sillarui/styles": "workspace:*",
+    "astro": "^7.5.3"
+  }
+}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { className, registry } from '@lehenna/core';
+import { className, registry } from '@sillarui/core';
 
 const parts = new URL('../packages/styles/parts/', import.meta.url);
 const css = readdirSync(parts).map((file) => readFileSync(new URL(file, parts), 'utf8')).join('\n');

@@ -7,6 +7,8 @@ export interface Example {
   /** Texto del hueco principal. */
   children?: string;
   slots?: Record<string, string>;
+  /** Valores de una opción, cuando difieren de los habituales. */
+  choices?: Record<string, readonly (string | number)[]>;
 }
 
 export interface Component<P extends object = object> {
@@ -53,6 +55,9 @@ function tidy(node: Child): void {
   tidy(node.children);
 }
 
+/** Idioma de lo que se está pintando: lo heredan los componentes anidados. */
+let rendering: string | undefined;
+
 /** De las propiedades que llegan al árbol final. Lo usan todos los frameworks. */
 export function resolve<P extends object>(component: Component<P>, input: Record<string, unknown>, generatedId: string): Element {
   const own: Record<string, unknown> = { ...(component.defaults as Record<string, unknown>) };
@@ -75,7 +80,14 @@ export function resolve<P extends object>(component: Component<P>, input: Record
     else if (key in own) own[key] = value;
     else rest[key] = value;
   }
-  const root = component.render(own as P, id);
+  const outer = rendering;
+  rendering = locale;
+  let root: Element;
+  try {
+    root = component.render(own as P, id);
+  } finally {
+    rendering = outer;
+  }
   root.attrs.class = cx(className(component as unknown as Component<never>), root.attrs.class as string, extraClass);
   const style = [styleText(root.attrs.style), styleText(extraStyle)].filter(Boolean).join(';');
   if (style) root.attrs.style = style;
@@ -84,6 +96,74 @@ export function resolve<P extends object>(component: Component<P>, input: Record
   Object.assign(target.attrs, rest);
   tidy(root);
   return root;
+}
+
+/** Contenido para un componente anidado: el hueco principal, o uno por nombre. */
+export type Content = Child | Record<string, Child>;
+
+const isByName = (content: Content): content is Record<string, Child> => typeof content === 'object' && content !== null && !Array.isArray(content) && !('tag' in content) && !('slot' in content);
+const isEmpty = (child: Child) => child === undefined || child === null || child === false || child === '';
+
+/** Cierra los huecos de un árbol anidado: si no, se llenarían con lo del de fuera. */
+function fill(node: Child, content: Record<string, Child>): Child {
+  if (Array.isArray(node)) return node.map((child) => fill(child, content));
+  if (!node || typeof node !== 'object') return node;
+  if (!isSlot(node)) {
+    node.children = node.children.map((child) => fill(child, content));
+    return node;
+  }
+  const given = content[node.slot];
+  if (isEmpty(given)) return fill(node.fallback, content);
+  if (!node.wrap) return given;
+  // Un hueco reenviado conserva la regla de su envoltorio: sin contenido, nada.
+  if (given && typeof given === 'object' && !Array.isArray(given) && isSlot(given) && !given.fallback.length) return { ...given, wrap: node.wrap };
+  return { ...node.wrap, children: [given] };
+}
+
+/**
+ * Un componente dentro de otro, con su clase, sus atributos y su comportamiento.
+ * El contenido puede traer huecos propios: así se reenvían a quien usa el de fuera.
+ */
+export function use<P extends object>(component: Component<P>, props: Partial<P> & Record<string, unknown> = {}, content: Content = {}): Element {
+  const given = props as Record<string, unknown>;
+  const root = resolve(component, { locale: rendering, ...given }, String(given.id ?? `sl-${kebab(component.name)}`));
+  return fill(root, isByName(content) ? content : { default: content }) as Element;
+}
+
+/** Suma un comportamiento sin quitar los que ya tenga el elemento. */
+export function enhance(element: Element, name: string): Element {
+  element.attrs['data-sl'] = cx(element.attrs['data-sl'] as string | undefined, name);
+  return element;
+}
+
+export type Parent<P> = (change?: Partial<P>) => Element;
+
+/**
+ * Un componente a partir de otro: hereda sus opciones, su clase y su marcado.
+ * "render" recibe al padre ya listo para retocarlo.
+ */
+export function extend<P extends object, D extends object = object>(
+  base: Component<P>,
+  name: string,
+  defaults: D,
+  render: (props: Omit<P, keyof D> & D, parent: Parent<P>, id: string) => Element = (_, parent) => parent(),
+  example: Example = base.example,
+): Component<Omit<P, keyof D> & D> {
+  const merged = { ...base.defaults, ...defaults } as Omit<P, keyof D> & D;
+  const component = define(
+    name,
+    merged,
+    (props, id) => {
+      const parent: Parent<P> = (change) => {
+        const element = base.render({ ...(props as unknown as P), ...change }, id);
+        element.attrs.class = cx(className(base as unknown as Component<never>), element.attrs.class as string | undefined);
+        return element;
+      };
+      return render(props, parent, id);
+    },
+    example,
+  );
+  return { ...component, usesId: base.usesId || render.length > 2 };
 }
 
 /** Nombres de los huecos que tiene un árbol ya resuelto. */

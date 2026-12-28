@@ -1,5 +1,5 @@
 /* Del árbol neutro a React. Sin hooks: vale en el servidor. */
-import { flatten, isSlot, type Child, type Element } from '@lehenna/core';
+import { flatten, isSlot, type Child, type Element } from '@sillarui/core';
 import { createElement, Fragment, type AnchorHTMLAttributes, type ChangeEventHandler, type FormEventHandler, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 
 type Native = Omit<HTMLAttributes<HTMLElement> & InputHTMLAttributes<HTMLElement>, 'onChange' | 'onSubmit'> &

@@ -1,15 +1,15 @@
-# @lehenna/preferences
+# @sillarui/preferences
 
 Theme, contrast, motion and sound preferences, readable on the server.
 
 ```sh
-npm install @lehenna/preferences
+npm install @sillarui/preferences
 ```
 
 ```ts
-import { parse, attributes } from '@lehenna/preferences';
+import { parse, attributes } from '@sillarui/preferences';
 
 const html = attributes(parse(request.headers.get('cookie')));
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

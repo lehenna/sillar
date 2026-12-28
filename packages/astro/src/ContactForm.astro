@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ContactForm } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof ContactForm>;
+
+const html = await render(ContactForm, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

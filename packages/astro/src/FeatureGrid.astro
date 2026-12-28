@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { FeatureGrid } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof FeatureGrid>;
+
+const html = await render(FeatureGrid, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

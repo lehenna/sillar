@@ -1,0 +1,18 @@
+---
+import Preview from '../components/Preview.astro';
+import Site from '../layouts/Site.astro';
+import { sections } from '../lib/sections';
+
+export function getStaticPaths() {
+  return sections.map((section) => ({ params: { section: section.id }, props: { section } }));
+}
+
+const { section } = Astro.props;
+---
+
+<Site title={`${section.label} · Sillar UI`} current={section.id}>
+  <h1>{section.label}</h1>
+  <div class="previews">
+    {section.components.map((component) => <Preview component={component} />)}
+  </div>
+</Site>

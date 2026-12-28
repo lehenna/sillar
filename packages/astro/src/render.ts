@@ -1,4 +1,4 @@
-import { renderToString, resolve, slotNames, type Component, type Slots } from '@lehenna/core';
+import { renderToString, resolve, slotNames, type Component, type Slots } from '@sillarui/core';
 
 export type PropsOf<C> = C extends Component<infer P> ? Partial<P> & Record<string, unknown> : never;
 

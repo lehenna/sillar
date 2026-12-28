@@ -12,7 +12,8 @@ const messages: Record<string, Record<string, string>> = {
     'Add and press Enter': 'Escribe y pulsa Intro', 'Type to filter': 'Escribe para filtrar', 'Type a command': 'Escribe un comando',
     'Are you sure?': '¿Seguro?', Delete: 'Eliminar', Cancel: 'Cancelar', 'On this page': 'En esta página', 'Skip to content': 'Saltar al contenido',
     Theme: 'Tema', System: 'Sistema', Light: 'Claro', Dark: 'Oscuro', 'High contrast': 'Alto contraste', 'Reduce motion': 'Menos movimiento', Sounds: 'Sonidos', Volume: 'Volumen', Low: 'Bajo', Medium: 'Medio', High: 'Alto', Done: 'Listo', Move: 'Mover', Resize: 'Cambiar tamaño', Maximize: 'Maximizar',
-    Progress: 'Progreso', Usage: 'Uso', Rating: 'Valoración', Code: 'Código', Compare: 'Comparar', Before: 'Antes', After: 'Después',
+    Progress: 'Progreso', Usage: 'Uso', Rating: 'Valoración', Code: 'Código',
+    Favorite: 'Favorito', 'Press again to confirm': 'Pulsa otra vez para confirmar', Share: 'Compartir', Back: 'Volver', Print: 'Imprimir', 'Full screen': 'Pantalla completa', Download: 'Descargar', Options: 'Opciones', 'Save changes': 'Guardar cambios', 'You have unsaved changes': 'Tienes cambios sin guardar', Discard: 'Descartar', Filters: 'Filtros', Email: 'Correo', Password: 'Contraseña', 'Sign in': 'Iniciar sesión', Subscribe: 'Suscribirse', Name: 'Nombre', Message: 'Mensaje', Send: 'Enviar', 'Nothing yet': 'Aún no hay nada', Activity: 'Actividad', 'Danger zone': 'Zona de peligro', 'This cannot be undone.': 'No se puede deshacer.', Compare: 'Comparar', Before: 'Antes', After: 'Después',
   },
 };
 

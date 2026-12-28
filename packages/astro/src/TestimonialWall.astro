@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TestimonialWall } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TestimonialWall>;
+
+const html = await render(TestimonialWall, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

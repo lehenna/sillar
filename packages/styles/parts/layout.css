@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   .sl-container { width: min(var(--sl-container, 72rem), 100% - 2rem); margin-inline: auto; }
   .sl-container[data-size='sm'] { --sl-container: 40rem; }
   .sl-container[data-size='md'] { --sl-container: 56rem; }

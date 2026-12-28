@@ -18,10 +18,12 @@ To rehearse, run the workflow by hand from **Actions → Release → Run workflo
 npm can configure trusted publishing for packages that already exist, so no token is needed. A new configuration expires if it does not publish soon, so set it up right before a release. With npm 11.15 or later, signed in with `npm login`:
 
 ```sh
-for p in tokens styles preferences core react vue astro i18n session config; do
-  npm trust github "@lehenna/$p" --file release.yml --repo lehenna/sillar --allow-publish --yes
+for p in tokens styles preferences core react vue astro i18n session config cli; do
+  npm trust github "@sillarui/$p" --file release.yml --repo lehenna/sillarui --allow-publish --yes
   sleep 2
 done
 ```
 
-Then delete the `NPM_TOKEN` secret, if there is one, and revoke the token in npm. A new package cannot use this yet: publish its first version with a short-lived granular token in that secret.
+The packages were published as `@lehenna/*` up to 1.1.0. Under `@sillarui/*` all of them are new: create the `sillarui` organization on npm and publish their first version with a short-lived granular token. After moving, deprecate the old names with `npm deprecate "@lehenna/<name>" "Moved to @sillarui/<name>"`.
+
+Then delete the `NPM_TOKEN` secret, if there is one, and revoke the token in npm.

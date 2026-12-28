@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   .sl-alert, .sl-banner { display: flex; align-items: start; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid color-mix(in srgb, var(--sl-tone) 45%, transparent); border-radius: var(--sl-radius-sm); background: color-mix(in srgb, var(--sl-tone) 10%, var(--sl-color-surface)); font-size: 0.875rem; animation: sl-rise 0.3s var(--sl-ease); }
   .sl-alert > svg { color: var(--sl-tone); margin-top: 0.125rem; }
   .sl-alert > div, .sl-banner p { flex: 1; margin: 0; }
@@ -61,6 +61,6 @@
 
   .sl-command-palette input { width: 100%; }
   .sl-command-palette ul { margin: 0; padding: 0; list-style: none; max-height: 18rem; overflow: auto; }
-  .sl-command-palette li > * { display: block; width: 100%; padding: 0.625rem 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .sl-command-palette li > * { display: block; box-sizing: border-box; width: 100%; padding: 0.625rem 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .sl-command-palette li > *:hover, .sl-command-palette li > *:focus { background: var(--sl-color-surface-2); }
 }

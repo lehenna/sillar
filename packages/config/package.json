@@ -1,5 +1,5 @@
 {
-  "name": "@lehenna/config",
+  "name": "@sillarui/config",
   "version": "1.1.0",
   "license": "MIT",
   "type": "module",
@@ -9,11 +9,11 @@
     "components",
     "design-system"
   ],
-  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/config#readme",
-  "bugs": "https://github.com/lehenna/sillar/issues",
+  "homepage": "https://github.com/lehenna/sillarui/tree/main/packages/config#readme",
+  "bugs": "https://github.com/lehenna/sillarui/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lehenna/sillar.git",
+    "url": "git+https://github.com/lehenna/sillarui.git",
     "directory": "packages/config"
   },
   "publishConfig": {

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ExternalButton } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ExternalButton>;
+
+const html = await render(ExternalButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

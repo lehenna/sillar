@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   .sl-heading { margin: 0; font-family: var(--sl-font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
   .sl-heading[data-level='1'] { font-size: clamp(2.25rem, 5vw, 3.5rem); }
   .sl-heading[data-level='2'] { font-size: 1.875rem; }

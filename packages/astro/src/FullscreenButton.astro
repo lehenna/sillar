@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { FullscreenButton } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof FullscreenButton>;
+
+const html = await render(FullscreenButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

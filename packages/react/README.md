@@ -1,16 +1,16 @@
-# @lehenna/react
+# @sillarui/react
 
-Sillar components for React 18 or later.
+Sillar UI components for React 18 or later.
 
 ```sh
-npm install @lehenna/react
+npm install @sillarui/react
 ```
 
 ```tsx
-import { Button } from '@lehenna/react';
-import '@lehenna/styles/styles.css';
+import { Button } from '@sillarui/react';
+import '@sillarui/styles/styles.css';
 
 <Button variant="accent">Save</Button>
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

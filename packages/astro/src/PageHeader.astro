@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PageHeader } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PageHeader>;
+
+const html = await render(PageHeader, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

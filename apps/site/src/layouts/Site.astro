@@ -1,0 +1,65 @@
+---
+import { AppShell, CommandPalette, DialogTrigger, Feedback, ThemeScript, ThemeToggle, Toaster } from '@sillarui/astro';
+import '@sillarui/styles/styles.css';
+import '../site.css';
+import Configurator from '../components/Configurator.astro';
+import { paths } from '@sillarui/core';
+import { sections } from '../lib/sections';
+
+interface Props {
+  title: string;
+  current?: string;
+}
+
+const { title, current } = Astro.props;
+const search = sections.flatMap((s) => s.components.map((c) => ({ label: `${c.name} · ${s.label}`, href: `${s.href}#${c.name}` })));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <ThemeScript />
+    {/* El tema guardado se pone antes del primer pintado; como texto, nunca como HTML. */}
+    <script is:inline>
+      try {
+        const style = document.createElement('style');
+        style.id = 'sl-theme';
+        style.textContent = localStorage.getItem('sl-site-css') || '';
+        document.head.appendChild(style);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <AppShell id="site" panelLabel="Theme">
+      <div slot="header" class="brand">
+        <a href="/">Sillar UI</a>
+        <DialogTrigger variant="outline" size="sm" target="search">Search · Ctrl K</DialogTrigger>
+        <ThemeToggle />
+      </div>
+      <nav slot="nav" aria-label="Sections">
+        <ul class="section-links">
+          {sections.map((s) => (
+            <li>
+              <a href={s.href} aria-current={s.id === current ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[s.icon as keyof typeof paths]} /></svg>
+                <span>{s.label}</span>
+                <small>{s.components.length}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <slot />
+      <Configurator slot="panel" />
+    </AppShell>
+    <CommandPalette id="search" placeholder="Find a component" items={search} />
+    <Toaster />
+    <Feedback />
+    <script>
+      import '../lib/configurator';
+    </script>
+  </body>
+</html>

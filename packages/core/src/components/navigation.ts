@@ -16,7 +16,7 @@ const links = (list: NavItem[]) => list.map((i) => h('li', {}, h('a', { href: i.
 
 export const Navbar = define('Navbar', { items, label: 'Main', menuLabel: 'Menu', collapse: 'sm' as 'sm' | 'md' | 'lg' }, (p, id) =>
   h('header', { 'data-sl': 'navbar', 'data-collapse': p.collapse }, region('brand', 'div', { class: 'sl-brand' }), h('button', { type: 'button', class: 'sl-navbar-toggle', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': p.menuLabel }, icon('menu')), h('nav', { id, 'aria-label': p.label }, h('ul', {}, links(p.items))), region('actions', 'div', { class: 'sl-actions' })),
-  { props: { id: 'nav', items: sample }, slots: { brand: 'Sillar' } });
+  { props: { id: 'nav', items: sample }, slots: { brand: 'Sillar UI' } });
 export const NavPills = define('NavPills', { items, label: 'Sections' }, (p) => h('nav', { 'aria-label': p.label }, h('ul', {}, links(p.items))), { props: { items: sample } });
 export const SideNav = define('SideNav', { items, title: '' }, (p) => h('nav', { 'aria-label': p.title || 'Side' }, p.title && h('b', {}, p.title), h('ul', {}, links(p.items))), { props: { title: 'Guide', items: sample } });
 export const Breadcrumbs = define('Breadcrumbs', { items, label: 'Breadcrumb' }, (p) => h('nav', { 'aria-label': p.label }, h('ol', {}, links(p.items))), { props: { items: sample } });

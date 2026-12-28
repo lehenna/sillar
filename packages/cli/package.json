@@ -1,0 +1,38 @@
+{
+  "name": "@sillarui/cli",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Framework files and checks for components of your own",
+  "keywords": [
+    "ui",
+    "components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/lehenna/sillarui/tree/main/packages/cli#readme",
+  "bugs": "https://github.com/lehenna/sillarui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lehenna/sillarui.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js"
+  },
+  "bin": {
+    "sillarui": "./bin.js"
+  },
+  "files": [
+    "index.js",
+    "bin.js",
+    "add.js",
+    "init.js",
+    "blocks.js"
+  ],
+  "dependencies": {
+    "@sillarui/core": "workspace:^"
+  }
+}

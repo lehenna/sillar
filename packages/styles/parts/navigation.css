@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   :is(.sl-navbar, .sl-nav-pills, .sl-side-nav, .sl-breadcrumbs, .sl-pagination, .sl-footer, .sl-table-of-contents) :is(ul, ol) { display: flex; margin: 0; padding: 0; list-style: none; }
   :is(.sl-navbar, .sl-nav-pills, .sl-side-nav, .sl-breadcrumbs, .sl-pagination, .sl-footer, .sl-table-of-contents, .sl-dock) a { color: var(--sl-color-muted); text-decoration: none; transition: var(--sl-fast); }
   :is(.sl-navbar, .sl-side-nav, .sl-breadcrumbs, .sl-footer, .sl-table-of-contents) a:hover, :is(.sl-breadcrumbs, .sl-table-of-contents) a[aria-current] { color: var(--sl-color-text); }

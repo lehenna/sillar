@@ -1,4 +1,4 @@
-import { define } from '../component.js';
+import { define, use } from '../component.js';
 import { calendar } from './calendar.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
@@ -26,7 +26,7 @@ export const Card = define('Card', { interactive: false }, (p) => h('div', { 'da
 });
 export const Avatar = define('Avatar', { name: '', src: '', size: 'md' as 'sm' | 'md' | 'lg' }, (p) => h('span', { 'data-size': p.size, role: 'img', 'aria-label': p.name }, p.src ? h('img', { src: p.src, alt: '' }) : letter(p.name)), { props: { name: 'Ada' } });
 export const AvatarStack = define('AvatarStack', { names: [] as string[], max: 4 }, (p) =>
-  h('div', {}, p.names.slice(0, p.max).map((n) => h('span', { class: 'sl-avatar', role: 'img', 'aria-label': n, 'data-tip': n }, letter(n))), p.names.length > p.max && h('span', { class: 'sl-avatar' }, `+${p.names.length - p.max}`)),
+  h('div', {}, p.names.slice(0, p.max).map((n) => use(Avatar, { name: n, 'data-tip': n })), p.names.length > p.max && h('span', { class: 'sl-avatar' }, `+${p.names.length - p.max}`)),
   { props: { names: ['Ada', 'Grace', 'Alan', 'Edsger', 'Barbara'] } });
 export const Door = define('Door', { name: '', hue: 170 }, (p) => h('span', { 'aria-hidden': 'true', style: { '--sl-door-hue': p.hue } }, letter(p.name)), { props: { name: 'Store' } });
 export const Table = define('Table', { columns: [] as string[], rows: [] as string[][], sortable: false, caption: '' }, (p) =>

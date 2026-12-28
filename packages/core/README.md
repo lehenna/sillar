@@ -1,13 +1,13 @@
-# @lehenna/core
+# @sillarui/core
 
 Components, behaviors, theme, formats and clipboard. No framework.
 
 ```sh
-npm install @lehenna/core
+npm install @sillarui/core
 ```
 
 ```ts
-import '@lehenna/core/auto'; // brings server-rendered components to life
+import '@sillarui/core/auto'; // brings server-rendered components to life
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

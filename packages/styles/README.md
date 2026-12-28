@@ -1,14 +1,14 @@
-# @lehenna/styles
+# @sillarui/styles
 
-Styles, animations and style presets of the Sillar components.
+Styles, animations and style presets of the Sillar UI components.
 
 ```sh
-npm install @lehenna/styles
+npm install @sillarui/styles
 ```
 
 ```ts
-import '@lehenna/styles/styles.css';
-import '@lehenna/styles/themes/portfolio.css'; // optional preset
+import '@sillarui/styles/styles.css';
+import '@sillarui/styles/themes/portfolio.css'; // optional preset
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

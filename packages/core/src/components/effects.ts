@@ -1,4 +1,5 @@
-import { define } from '../component.js';
+import { define, use } from '../component.js';
+import { Button } from './actions.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
 import { particles, type Season } from '../season.js';
@@ -36,7 +37,7 @@ export const BorderBeam = define('BorderBeam', {}, () => h('div', {}, slot()), {
 export const Carousel = define('Carousel', { previousLabel: 'Previous', nextLabel: 'Next', label: 'Carousel' }, (p) =>
   h('div', { 'data-sl': 'carousel', role: 'region', 'aria-label': p.label }, h('div', { class: 'sl-track', tabindex: '0' }, slot()), h('button', { type: 'button', 'data-move': '-1', 'aria-label': p.previousLabel }, icon('chevronLeft', 16)), h('button', { type: 'button', 'data-move': '1', 'aria-label': p.nextLabel }, icon('chevronRight', 16))),
   { children: 'Slides' });
-export const CodeBox = define('CodeBox', { text: '', label: 'Copy' }, (p) => h('div', {}, h('pre', {}, p.text), h('button', { type: 'button', class: 'sl-button', 'data-variant': 'ghost', 'data-size': 'sm', 'data-sl': 'copy', 'data-text': p.text }, h('span', {}, p.label))), { props: { text: 'pnpm add @lehenna/vue' } });
+export const CodeBox = define('CodeBox', { text: '', label: 'Copy' }, (p) => h('div', {}, h('pre', {}, p.text), use(Button, { variant: 'ghost', size: 'sm', 'data-sl': 'copy', 'data-text': p.text }, h('span', {}, p.label))), { props: { text: 'pnpm add @sillarui/vue' } });
 export const Terminal = define('Terminal', { title: 'bash', lines: [] as string[] }, (p) => h('div', {}, h('header', {}, h('i', {}), h('i', {}), h('i', {}), h('span', {}, p.title)), h('pre', {}, p.lines.map((line, i) => h('span', { style: { '--sl-i': i } }, line)), h('b', {}))), {
   props: { lines: ['$ pnpm check', 'ok'] },
 });

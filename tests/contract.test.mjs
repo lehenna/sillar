@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { registry } from '@lehenna/core';
-import * as react from '@lehenna/react';
-import * as vue from '@lehenna/vue';
+import { registry } from '@sillarui/core';
+import * as react from '@sillarui/react';
+import * as vue from '@sillarui/vue';
 import { renderToString } from '@vue/server-renderer';
 import { JSDOM } from 'jsdom';
 import { createElement } from 'react';

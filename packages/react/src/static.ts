@@ -1,4 +1,4 @@
-import { resolve, type Component } from '@lehenna/core';
+import { resolve, type Component } from '@sillarui/core';
 import { forwardRef, useId, type ReactNode } from 'react';
 import { bindings, element, type SillarProps } from './tree.js';
 

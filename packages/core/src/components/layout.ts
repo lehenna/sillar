@@ -5,13 +5,13 @@ type Gap = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 const gap = 'md' as Gap;
 const items = 'A · B · C';
 
-export const Container = define('Container', { size: 'md' as 'sm' | 'md' | 'lg' | 'full' }, (p) => h('div', { 'data-size': p.size }, slot()), { children: 'Centered content' });
+export const Container = define('Container', { size: 'md' as 'sm' | 'md' | 'lg' | 'full' }, (p) => h('div', { 'data-size': p.size }, slot()), { children: 'Centered content', choices: { size: ['sm', 'md', 'lg', 'full'] } });
 export const Stack = define('Stack', { gap }, (p) => h('div', { 'data-gap': p.gap }, slot()), { children: items });
 export const Cluster = define('Cluster', { gap, justify: 'start' as 'start' | 'center' | 'between' | 'end' }, (p) => h('div', { 'data-gap': p.gap, 'data-justify': p.justify }, slot()), { children: items });
 export const Grid = define('Grid', { gap, min: '16rem' }, (p) => h('div', { 'data-gap': p.gap, style: { '--sl-grid-min': p.min } }, slot()), { children: items });
 export const Split = define('Split', { ratio: '1fr 1fr' }, (p) => h('div', { style: { '--sl-split': p.ratio } }, slot(), region('aside', 'div')), { children: 'Main', slots: { aside: 'Aside' } });
 export const Center = define('Center', {}, () => h('div', {}, slot()), { children: 'Centered' });
-export const Spacer = define('Spacer', { size: '1rem' }, (p) => h('div', { style: { height: p.size }, 'aria-hidden': 'true' }));
+export const Spacer = define('Spacer', { size: '1rem' }, (p) => h('div', { style: { height: p.size }, 'aria-hidden': 'true' }), { choices: { size: [] } });
 export const Divider = define('Divider', { label: '' }, (p) => h('div', { role: 'separator' }, p.label && h('span', {}, p.label)), { props: { label: 'or' } });
 export const Section = define('Section', { eyebrow: '', title: '' }, (p) => h('section', {}, p.eyebrow && h('p', { class: 'sl-kicker' }, p.eyebrow), p.title && h('h2', {}, p.title), slot()), {
   props: { eyebrow: '01 / Work', title: 'Projects' },

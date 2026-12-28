@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   .sl-arches { position: var(--sl-arches-position, fixed); inset: 0; z-index: -1; min-height: 10rem; overflow: hidden; pointer-events: none; color: var(--sl-color-accent); }
   .sl-arches svg { position: absolute; width: var(--sl-arches-size, 125rem); height: var(--sl-arches-size, 125rem); left: 50%; bottom: 0; translate: -50% 0; }
   .sl-arches path { fill: currentColor; stroke: currentColor; fill-opacity: 0.022; stroke-opacity: 0.13; animation: sl-breathe 7s ease-in-out infinite; animation-delay: calc(var(--sl-i) * 0.35s); }

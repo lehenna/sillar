@@ -1,0 +1,48 @@
+body { margin: 0; }
+h1 { font: 800 1.75rem var(--sl-font-display); margin: 0.5rem 0 1rem; }
+.brand { display: flex; flex: 1; align-items: center; gap: 0.75rem; min-width: 0; }
+.brand > a { margin-right: auto; font: 800 1.25rem var(--sl-font-display); color: inherit; text-decoration: none; }
+.section-links { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; }
+.section-links a { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.625rem; border-radius: var(--sl-radius-sm); color: var(--sl-color-muted); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+.section-links a:hover { background: var(--sl-color-surface-2); color: var(--sl-color-text); }
+.section-links a[aria-current] { background: var(--sl-color-accent); color: var(--sl-color-on-accent); }
+.section-links svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.section-links small { margin-left: auto; font: 0.6875rem var(--sl-font-mono); }
+
+.previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+/* Solo se maqueta y pinta lo que está a la vista. */
+.preview { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 14rem; contain: layout paint; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); background: var(--sl-color-bg); }
+.preview.wide { grid-column: 1 / -1; }
+.preview > .stage { display: grid; align-content: start; gap: 0.75rem; padding: 1rem; overflow: auto; }
+.preview:target { outline: 2px solid var(--sl-color-accent); }
+.stage .sl-arches { --sl-arches-size: 14rem; --sl-arches-position: relative; height: 14rem; }
+.stage .sl-back-to-top { --sl-back-position: relative; right: auto; bottom: auto; --sl-back-opacity: 1; pointer-events: auto; transform: none; }
+.stage .sl-app-shell { min-height: 0; }
+.stage :is(.sl-app-nav, .sl-app-panel) { position: static; height: auto; }
+
+.configurator { display: grid; gap: 0.75rem; }
+.config-head, .config-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+/* Las pestañas van con icono; el nombre sigue ahí para quien no lo ve. */
+.configurator [role='tablist'] > button { font-size: 0; }
+.config-group { display: grid; gap: 0.875rem; padding-top: 0.75rem; }
+.config-group fieldset { min-width: 0; margin: 0; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.presets button { width: 2rem; height: 2rem; border: 2px solid var(--sl-color-border); border-radius: 50%; background: linear-gradient(135deg, var(--light) 50%, var(--dark) 50%); cursor: pointer; }
+.colors { display: grid; gap: 0.625rem; }
+.colors label { text-transform: capitalize; }
+.ratios { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; font: 600 0.6875rem var(--sl-font-mono); }
+.ratios li { padding: 0.2rem 0.5rem; border: 1px solid var(--sl-color-success); border-radius: 999px; }
+.ratios li::before { content: '✓ '; }
+.ratios li[data-pass='false'] { border-color: var(--sl-color-danger); }
+.ratios li[data-pass='false']::before { content: '✕ '; }
+.export-bar { position: sticky; bottom: 0; display: grid; padding-block: 0.5rem; background: var(--sl-color-surface); }
+.export-bar[hidden] { display: none; }
+#export pre { max-height: 40vh; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+.preview > header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--sl-color-border); }
+.preview > header h2 { margin: 0; padding: 0.5rem 0.875rem; font: 600 0.75rem var(--sl-font-mono); }
+.preview > header a { color: var(--sl-color-muted); text-decoration: none; }
+.preview[data-selected] { border-color: var(--sl-color-accent); box-shadow: 0 0 0 1px var(--sl-color-accent); }
+.selected-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.configurator h4 { margin: 0; font: 600 0.75rem var(--sl-font-mono); color: var(--sl-color-muted); }
+[data-component-panel] label { text-transform: capitalize; }
+.hint { margin: 0; color: var(--sl-color-muted); font-size: 0.875rem; }

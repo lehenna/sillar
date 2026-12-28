@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { FavoriteButton } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof FavoriteButton>;
+
+const html = await render(FavoriteButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

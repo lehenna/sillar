@@ -1,4 +1,4 @@
-import { flatten, isSlot, mountAll, resolve, type Child, type Component, type Element } from '@lehenna/core';
+import { flatten, isSlot, mountLive, resolve, type Child, type Component, type Element } from '@sillarui/core';
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, useId, type Slots, type VNode } from 'vue';
 
 function children(list: Child[], slots: Slots): (VNode | string)[] {
@@ -25,7 +25,12 @@ function model(component: Component<never>, attrs: Record<string, unknown>, emit
   return { value: modelValue, onInput: (e: Event) => emit(read(e).value) };
 }
 
-export function create<P extends object>(component: Component<P>) {
+/** Componentes que son solo marcado: no activan ni vigilan nada en el navegador. */
+export const createStatic = <P extends object>(component: Component<P>) => adapt(component, false);
+
+export const create = <P extends object>(component: Component<P>) => adapt(component, true);
+
+function adapt<P extends object>(component: Component<P>, live: boolean) {
   const own = Object.entries(component.defaults as Record<string, unknown>);
   return defineComponent({
     name: component.name,
@@ -37,7 +42,7 @@ export function create<P extends object>(component: Component<P>) {
       const root = ref<HTMLElement>();
       const id = useId();
       let cleanup = () => {};
-      onMounted(() => (cleanup = mountAll(root.value!)));
+      if (live) onMounted(() => (cleanup = mountLive(root.value!)));
       onBeforeUnmount(() => cleanup());
       return () => {
         const bound = model(component as unknown as Component<never>, attrs, (value) => emit('update:modelValue', value));

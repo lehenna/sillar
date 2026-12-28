@@ -1,15 +1,15 @@
-# @lehenna/i18n
+# @sillarui/i18n
 
 Typed translations, plurals and locale detection.
 
 ```sh
-npm install @lehenna/i18n
+npm install @sillarui/i18n
 ```
 
 ```ts
-import { createI18n } from '@lehenna/i18n';
+import { createI18n } from '@sillarui/i18n';
 
 const { t } = createI18n({ en, es }, 'es', 'en');
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

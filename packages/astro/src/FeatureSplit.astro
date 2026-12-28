@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { FeatureSplit } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof FeatureSplit>;
+
+const html = await render(FeatureSplit, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

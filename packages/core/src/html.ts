@@ -33,6 +33,13 @@ export function renderToString(node: Element, slots: Slots = {}): string {
   return `${open}${children(node.children, slots)}</${node.tag}>`;
 }
 
+/** Necesita navegador si con alguna combinación de sus opciones pide un comportamiento. */
+export function needsClient<P extends object>(component: Component<P>) {
+  const flags = Object.fromEntries(Object.entries(component.defaults).filter(([, value]) => typeof value === 'boolean').map(([key]) => [key, true]));
+  const { props = {}, slots } = component.example;
+  return [{}, props, { ...props, ...flags }, { ...props, ...flags, loading: false }].some((input) => html(component, input, slots).includes('data-sl='));
+}
+
 /** HTML de un componente sin framework alguno. */
 export const html = <P extends object>(component: Component<P>, props: Record<string, unknown> = {}, slots: Slots = {}, id = 'sl') =>
   renderToString(resolve(component, props, id), slots);

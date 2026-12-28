@@ -80,6 +80,20 @@ export const command: Behavior = (root) => {
     const query = field.value.toLowerCase();
     $$(el, 'li').forEach((li) => (li.hidden = !li.textContent!.toLowerCase().includes(query)));
   });
+  // Enter abre el primer resultado y las flechas recorren la lista, sin salir del teclado.
+  s.on(el, 'keydown', (e: KeyboardEvent) => {
+    const found = $$(el, 'li:not([hidden]) [data-item]');
+    if (e.key === 'Enter' && e.target === field) {
+      e.preventDefault();
+      found[0]?.click();
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const at = found.indexOf(document.activeElement as HTMLElement);
+    const next = at + (e.key === 'ArrowDown' ? 1 : -1);
+    (found[next] ?? (next < 0 ? field : found[at]))?.focus();
+  });
   s.on(el, 'click', (e) => {
     const item = closest(e, '[data-item]');
     if (!item) return;

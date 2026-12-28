@@ -30,12 +30,12 @@ const ratio = (a, b) => {
 
 const pairs = [['text', 'bg'], ['text', 'surface'], ['muted', 'bg'], ['muted', 'surface'], ['accent', 'bg'], ['accent', 'surface'], ['on-accent', 'accent'], ['on-primary', 'primary'], ['danger', 'surface'], ['on-danger', 'danger'], ['success', 'surface'], ['warning', 'surface']];
 const tokens = read('tokens/tokens.css');
-const themes = ['sillar', ...readdirSync(new URL('../packages/styles/themes/', import.meta.url)).map((f) => f.replace('.css', ''))];
+const themes = ['sillarui', ...readdirSync(new URL('../packages/styles/themes/', import.meta.url)).map((f) => f.replace('.css', ''))];
 
 for (const theme of themes) {
   for (const mode of ['light', 'dark']) {
     test(`${theme} ${mode}`, () => {
-      const file = theme === 'sillar' ? '' : read(`styles/themes/${theme}.css`);
+      const file = theme === 'sillarui' ? '' : read(`styles/themes/${theme}.css`);
       const colors = {
         ...declarations(tokens, (s) => s === ':root'),
         ...(mode === 'dark' ? declarations(tokens, (s) => s === ":root[data-theme='dark']") : {}),

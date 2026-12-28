@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-const core = await import('@lehenna/core');
+const core = await import('@sillarui/core');
 
 const mount = (markup) => {
   document.body.innerHTML = markup;

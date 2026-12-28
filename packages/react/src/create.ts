@@ -1,6 +1,6 @@
 'use client';
 
-import { mountAll, resolve, type Component } from '@lehenna/core';
+import { mountLive, resolve, type Component } from '@sillarui/core';
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type ReactNode } from 'react';
 import { bindings, element, type SillarProps } from './tree.js';
 
@@ -14,7 +14,7 @@ export function create<P extends object>(component: Component<P>) {
     const own = Object.fromEntries(Object.entries(rest).filter(([key]) => !/^onSl[A-Z]/.test(key)));
     const local = useRef<HTMLElement>(null);
     useImperativeHandle(ref, () => local.current!, []);
-    useEffect(() => mountAll(local.current!), []);
+    useEffect(() => mountLive(local.current!), []);
     useEffect(() => {
       const root = local.current!;
       const listeners = events.map(([key, fn]) => [key.slice(2).replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase(), fn as EventListener] as const);

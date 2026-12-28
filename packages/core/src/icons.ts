@@ -2,6 +2,7 @@ import { h } from './node.js';
 
 export const paths = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  back: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   x: 'M6 6l12 12M18 6L6 18',
   move: 'M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3',
   maximize: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',

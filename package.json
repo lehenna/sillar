@@ -1,19 +1,20 @@
 {
-  "name": "sillar",
+  "name": "sillarui",
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "pnpm --filter \"@lehenna/core...\" build && node scripts/generate.mjs",
-    "build": "pnpm generate && pnpm -r --filter \"!@lehenna/core\" build",
+    "generate": "pnpm --filter \"@sillarui/core...\" build && node scripts/generate.mjs",
+    "build": "pnpm generate && pnpm -r --filter \"!@sillarui/core\" build",
     "test": "node --test --test-timeout=60000 \"packages/*/test/*.test.mjs\" \"tests/*.test.mjs\"",
     "release": "node scripts/release.mjs",
     "check": "pnpm build && node scripts/generate.mjs --check && pnpm test"
   },
   "devDependencies": {
-    "@lehenna/core": "workspace:*",
-    "@lehenna/react": "workspace:*",
-    "@lehenna/styles": "workspace:*",
-    "@lehenna/vue": "workspace:*",
+    "@sillarui/cli": "workspace:*",
+    "@sillarui/core": "workspace:*",
+    "@sillarui/react": "workspace:*",
+    "@sillarui/styles": "workspace:*",
+    "@sillarui/vue": "workspace:*",
     "@vue/server-renderer": "^3.5.0",
     "axe-core": "^4.14.1",
     "jsdom": "^27.0.0",

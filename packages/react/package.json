@@ -1,5 +1,5 @@
 {
-  "name": "@lehenna/react",
+  "name": "@sillarui/react",
   "version": "1.1.0",
   "license": "MIT",
   "type": "module",
@@ -9,11 +9,11 @@
     "components",
     "design-system"
   ],
-  "homepage": "https://github.com/lehenna/sillar/tree/main/packages/react#readme",
-  "bugs": "https://github.com/lehenna/sillar/issues",
+  "homepage": "https://github.com/lehenna/sillarui/tree/main/packages/react#readme",
+  "bugs": "https://github.com/lehenna/sillarui/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lehenna/sillar.git",
+    "url": "git+https://github.com/lehenna/sillarui.git",
     "directory": "packages/react"
   },
   "publishConfig": {
@@ -21,8 +21,16 @@
   },
   "exports": {
     ".": {
+      "react-server": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./static": {
+      "types": "./dist/static-only.d.ts",
+      "default": "./dist/static-only.js"
     }
   },
   "scripts": {
@@ -32,8 +40,8 @@
     "dist"
   ],
   "dependencies": {
-    "@lehenna/core": "workspace:^",
-    "@lehenna/styles": "workspace:^"
+    "@sillarui/core": "workspace:^",
+    "@sillarui/styles": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=18"

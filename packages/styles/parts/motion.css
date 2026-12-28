@@ -6,7 +6,7 @@
  * Todo se ajusta con variables: --sl-duration, --sl-delay, --sl-distance,
  * --sl-scale, --sl-lift, --sl-glow, --sl-tilt, --sl-step.
  */
-@layer sillar.motion {
+@layer sillarui.motion {
   @keyframes sl-in-fade { from { opacity: 0; } }
   [data-animate='fade'] { animation: sl-in-fade var(--sl-duration, 0.6s) var(--sl-ease) var(--sl-delay, 0s) both; }
   @keyframes sl-in-rise { from { opacity: 0; transform: translateY(var(--sl-distance, 16px)); } }
@@ -163,10 +163,19 @@
   @keyframes sl-life { to { transform: scaleX(0); } }
 }
 
-@layer sillar.components {
+@layer sillarui.components {
   .sl-success-mark { display: inline-block; width: var(--sl-mark-size, 4rem); color: var(--sl-color-success); }
   .sl-success-mark svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: sl-do-pulse 0.4s 0.7s ease-out; }
   .sl-success-mark :is(circle, path) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sl-draw 0.5s var(--sl-ease) forwards; }
   .sl-success-mark path { animation-delay: 0.4s; }
   @keyframes sl-draw { to { stroke-dashoffset: 0; } }
+}
+
+@layer sillarui.motion {
+  /* Los paneles del armazón son "popover" solo en pantallas chicas. */
+  .sl-app-shell > .sl-app-nav { --sl-enter: translateX(-100%); }
+  .sl-app-shell > .sl-app-panel { --sl-enter: translateX(100%); }
+  @media (min-width: 64rem) {
+    .sl-app-shell > :is(.sl-app-nav, .sl-app-panel) { opacity: 1; transform: none; transition: none; }
+  }
 }

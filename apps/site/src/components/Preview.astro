@@ -1,0 +1,32 @@
+---
+// Un componente con su ejemplo. Lo que no se ve no se maqueta ni se pinta.
+import * as sillar from '@sillarui/astro';
+import type { Component } from '@sillarui/core';
+
+interface Props {
+  component: Component;
+}
+
+const { component } = Astro.props;
+const { name, example, usesId } = component;
+const views = sillar as unknown as Record<string, any>;
+const View = views[name];
+const { DialogTrigger, IconButton } = sillar;
+const modals = ['Dialog', 'Drawer', 'Sheet', 'ConfirmDialog', 'CommandPalette'];
+const props = usesId ? { ...example.props, id: `demo-${name}` } : (example.props ?? {});
+const wide = ['blocks', 'sections'].includes(Astro.params.section ?? '');
+---
+
+<article class:list={['preview', { wide }]} id={name}>
+  <header>
+    <h2><a href={`#${name}`}>{name}</a></h2>
+    <IconButton label={`Configure ${name}`} icon="settings" size="sm" data-configure />
+  </header>
+  <div class="stage">
+    {modals.includes(name) && <DialogTrigger variant="outline" size="sm" target={`demo-${name}`}>Open</DialogTrigger>}
+    <View {...props}>
+      {example.children}
+      {Object.entries(example.slots ?? {}).map(([slot, text]) => <Fragment slot={slot}>{text as string}</Fragment>)}
+    </View>
+  </div>
+</article>

@@ -1,18 +1,18 @@
-# @lehenna/vue
+# @sillarui/vue
 
-Sillar components for Vue 3.5 or later.
+Sillar UI components for Vue 3.5 or later.
 
 ```sh
-npm install @lehenna/vue
+npm install @sillarui/vue
 ```
 
 ```vue
 <script setup>
-import { Button } from '@lehenna/vue';
-import '@lehenna/styles/styles.css';
+import { Button } from '@sillarui/vue';
+import '@sillarui/styles/styles.css';
 </script>
 
 <template><Button>Save</Button></template>
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

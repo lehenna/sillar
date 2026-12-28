@@ -25,7 +25,7 @@ globalThis.AudioContext = class {
   }
 };
 
-const core = await import('@lehenna/core');
+const core = await import('@sillarui/core');
 const count = (run) => {
   played.length = 0;
   run();

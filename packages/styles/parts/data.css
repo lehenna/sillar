@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   [data-tone='neutral'] { --sl-tone: var(--sl-color-muted); }
   [data-tone='accent'] { --sl-tone: var(--sl-color-accent); }
   [data-tone='success'] { --sl-tone: var(--sl-color-success); }

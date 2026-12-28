@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DangerZone } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof DangerZone>;
+
+const html = await render(DangerZone, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

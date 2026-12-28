@@ -6,9 +6,9 @@ import { dom } from './dom.mjs';
 const messages = [];
 for (const level of ['error', 'warn']) console[level] = (...args) => messages.push(args.join(' ').slice(0, 300));
 
-const { registry } = await import('@lehenna/core');
-const react = await import('@lehenna/react');
-const vue = await import('@lehenna/vue');
+const { registry } = await import('@sillarui/core');
+const react = await import('@sillarui/react');
+const vue = await import('@sillarui/vue');
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { createApp, h, nextTick } = await import('vue');

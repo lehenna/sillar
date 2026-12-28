@@ -1,0 +1,56 @@
+---
+// Botones, bloques y secciones a todo el ancho, con sus ejemplos.
+import * as sillar from '@sillarui/astro';
+import * as core from '@sillarui/core';
+import '@sillarui/styles/styles.css';
+
+const { ThemeScript, ThemeToggle, Feedback } = sillar;
+const components = sillar as unknown as Record<string, any>;
+const named = (names: string) => names.split(' ').map((name) => (core as unknown as Record<string, any>)[name]);
+const groups = [
+  { title: 'Buttons', list: named('ToggleButton FavoriteButton CountButton ConfirmButton SubmitButton ShareButton BackButton PrintButton FullscreenButton DownloadButton ExternalButton CloseButton ToggleGroup FormActions SaveBar') },
+  { title: 'Blocks', list: named('PageHeader FilterBar FormSection SettingsGroup AuthCard LoginForm SubscribeForm ContactForm StatGrid TableCard UserCard ProfileHeader MediaCard ArticleCard ActivityFeed Checklist DangerZone') },
+  { title: 'Sections', list: named('Hero CallToAction FeatureGrid FeatureSplit PricingSection TestimonialWall FaqSection LogoCloud StatsBand TeamSection StepsSection GallerySection TimelineSection BlogSection ContactSection NewsletterSection') },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Sillar UI: buttons, blocks and sections</title>
+    <ThemeScript />
+    <style is:global>
+      body { margin: 0; }
+      .page { max-width: 68rem; margin: auto; padding: 2rem 1rem 6rem; }
+      .piece { margin-bottom: 2.5rem; }
+      .piece > small { display: block; margin-bottom: 0.5rem; font: 600 0.75rem var(--sl-font-mono); color: var(--sl-color-muted); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <ThemeToggle />
+      <Feedback />
+      {
+        groups.map(({ title, list }) => (
+          <Fragment>
+            <h2>{title}</h2>
+            {list.map(({ name, example, usesId }) => {
+              const Component = components[name];
+              return (
+                <div class="piece">
+                  <small>{name}</small>
+                  <Component {...example.props} {...(usesId ? { id: `page-${name}` } : {})}>
+                    {example.children}
+                    {Object.entries(example.slots ?? {}).map(([slot, text]) => <Fragment slot={slot}>{text as string}</Fragment>)}
+                  </Component>
+                </div>
+              );
+            })}
+          </Fragment>
+        ))
+      }
+    </div>
+  </body>
+</html>

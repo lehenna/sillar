@@ -1,6 +1,6 @@
-@layer sillar.tokens, sillar.base, sillar.components, sillar.motion;
+@layer sillarui.tokens, sillarui.base, sillarui.components, sillarui.motion;
 
-@layer sillar.base {
+@layer sillarui.base {
   body {
     background: var(--sl-color-bg);
     color: var(--sl-color-text);
@@ -33,7 +33,7 @@
   }
 }
 
-@layer sillar.motion {
+@layer sillarui.motion {
   @keyframes sl-spin { to { transform: rotate(360deg); } }
   @keyframes sl-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
   @keyframes sl-rise { from { opacity: 0; transform: translateY(12px); } }
@@ -71,7 +71,7 @@
 @property --sl-ripple { syntax: '<percentage>'; initial-value: 0%; inherits: false; }
 @property --sl-ripple-alpha { syntax: '<percentage>'; initial-value: 0%; inherits: false; }
 
-@layer sillar.motion {
+@layer sillarui.motion {
   [data-rippling] {
     background-image: radial-gradient(circle at var(--sl-rx) var(--sl-ry), color-mix(in srgb, currentColor var(--sl-ripple-alpha), transparent) var(--sl-ripple), transparent 0) !important;
     animation: sl-press 0.55s ease-out;

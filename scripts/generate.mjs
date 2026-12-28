@@ -2,24 +2,26 @@
 //   node scripts/generate.mjs          escribe
 //   node scripts/generate.mjs --check  falla si algo quedó sin generar
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { html, registry } from '../packages/core/dist/index.js';
+import { needsClient as requiresClient, registry } from '../packages/core/dist/index.js';
+import { blockSources } from './block-sources.mjs';
 
 const banner = '// Generado por scripts/generate.mjs: no editar.';
 const path = (file) => new URL(`../packages/${file}`, import.meta.url);
-/** Necesita navegador si con alguna combinación de sus opciones pide un comportamiento. */
-function interactive(component) {
-  const flags = Object.fromEntries(Object.entries(component.defaults).filter(([, v]) => typeof v === 'boolean').map(([k]) => [k, true]));
-  const { props = {}, slots } = component.example;
-  return [{}, props, { ...props, ...flags }].some((input) => html(component, input, slots).includes('data-sl='));
-}
-const needsClient = new Set(registry.filter(interactive).map((c) => c.name));
+const needsClient = new Set(registry.filter(requiresClient).map((c) => c.name));
 
 const module = (list, factory, directive = '') =>
-  `${directive}${banner}\nimport * as core from '@lehenna/core';\nimport { create } from './${factory}.js';\n\n${list.map((c) => `export const ${c.name} = /* @__PURE__ */ create(core.${c.name});`).join('\n')}\n`;
+  `${directive}${banner}\nimport * as core from '@sillarui/core';\nimport { create } from './${factory}.js';\n\n${list.map((c) => `export const ${c.name} = /* @__PURE__ */ create(core.${c.name});`).join('\n')}\n`;
+
+const interactive = registry.filter((c) => needsClient.has(c.name));
+const passive = registry.filter((c) => !needsClient.has(c.name));
+const exported = (list, factory) => list.map((c) => `export const ${c.name} = /* @__PURE__ */ ${factory}(core.${c.name});`).join('\n');
+const vue = `${banner}\nimport * as core from '@sillarui/core';\nimport { create, createStatic } from './create.js';\n\n${exported(passive, 'createStatic')}\n${exported(interactive, 'create')}\n`;
+// Para componentes de servidor: cada uso decide si hace falta la parte de cliente.
+const server = `${banner}\nimport * as core from '@sillarui/core';\nimport { ${interactive.map((c) => `${c.name} as ${c.name}Client`).join(', ')} } from './client.js';\nimport { perUse } from './per-use.js';\n\n${interactive.map((c) => `export const ${c.name} = /* @__PURE__ */ perUse(core.${c.name}, ${c.name}Client);`).join('\n')}\n`;
 
 const astro = (name) => `---
 // Generado por scripts/generate.mjs: no editar.
-import { ${name} } from '@lehenna/core';
+import { ${name} } from '@sillarui/core';
 import { render, type PropsOf } from './render.js';
 ${needsClient.has(name) ? "import Client from './Client.astro';\n" : ''}
 type Props = PropsOf<typeof ${name}>;
@@ -36,7 +38,7 @@ const client = `---
 ---
 
 <script>
-  import '@lehenna/core/auto';
+  import '@sillarui/core/auto';
 </script>
 `;
 
@@ -45,7 +47,9 @@ const astroIndex = [...registry.map((c) => c.name), 'ThemeScript', 'Feedback'].m
 const files = {
   'react/src/components.ts': module(registry.filter((c) => !needsClient.has(c.name)), 'static'),
   'react/src/client.ts': module(registry.filter((c) => needsClient.has(c.name)), 'create', "'use client';\n\n"),
-  'vue/src/components.ts': module(registry, 'create'),
+  'vue/src/components.ts': vue,
+  'react/src/server-components.ts': server,
+  'cli/blocks.js': `${banner}\nexport default ${JSON.stringify(blockSources(), null, 2)};\n`,
   'astro/src/Client.astro': client,
   'astro/src/index.ts': `${banner}\n${astroIndex}\n`,
   ...Object.fromEntries(registry.map((c) => [`astro/src/${c.name}.astro`, astro(c.name)])),

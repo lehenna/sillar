@@ -1,11 +1,11 @@
 ---
-import * as sillar from '@lehenna/astro';
-import { registry, soundNames } from '@lehenna/core';
-import '@lehenna/styles/styles.css';
-import '@lehenna/styles/themes/blobgate.css';
-import '@lehenna/styles/themes/portfolio.css';
-import '@lehenna/styles/themes/bbxlang.css';
-import '@lehenna/styles/themes/osutourney.css';
+import * as sillar from '@sillarui/astro';
+import { registry, soundNames } from '@sillarui/core';
+import '@sillarui/styles/styles.css';
+import '@sillarui/styles/themes/blobgate.css';
+import '@sillarui/styles/themes/portfolio.css';
+import '@sillarui/styles/themes/bbxlang.css';
+import '@sillarui/styles/themes/osutourney.css';
 
 const { ThemeScript, Select, ThemeToggle, DialogTrigger, Feedback, PreferencesPanel } = sillar;
 const modals = ['Dialog', 'Drawer', 'Sheet', 'ConfirmDialog', 'CommandPalette'];
@@ -15,7 +15,7 @@ const entrances = ['fade', 'rise', 'drop', 'left', 'right', 'zoom', 'pop', 'flip
 const hovers = ['lift', 'grow', 'shrink', 'tilt', 'glow', 'bright', 'border', 'underline', 'fill', 'shine', 'wiggle', 'jelly', 'bounce'];
 const moves = ['shake', 'bounce', 'pulse', 'wiggle', 'tada', 'heartbeat', 'flash', 'jelly', 'swing', 'rubber'];
 const presses = ['squish', 'sink', 'shrink', 'grow'];
-const themes = ['sillar', 'blobgate', 'portfolio', 'bbxlang', 'osutourney'].map((t) => ({ value: t, label: t }));
+const themes = ['sillarui', 'blobgate', 'portfolio', 'bbxlang', 'osutourney'].map((t) => ({ value: t, label: t }));
 ---
 
 <!doctype html>
@@ -23,7 +23,7 @@ const themes = ['sillar', 'blobgate', 'portfolio', 'bbxlang', 'osutourney'].map(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Sillar</title>
+    <title>Sillar UI</title>
     <ThemeScript />
     <style is:global>
       body { margin: 0; }
@@ -36,14 +36,16 @@ const themes = ['sillar', 'blobgate', 'portfolio', 'bbxlang', 'osutourney'].map(
       .demo .sl-arches { --sl-arches-size: 14rem; --sl-arches-position: relative; height: 14rem; }
       .demo .sl-arches path { fill-opacity: 0.06; }
       .demo .sl-back-to-top { --sl-back-position: relative; right: auto; bottom: auto; --sl-back-opacity: 1; pointer-events: auto; transform: none; }
+      .demo .sl-app-shell { min-height: 0; }
+      .demo :is(.sl-app-nav, .sl-app-panel) { position: static; height: auto; }
       .demo > small { display: block; margin-bottom: 0.75rem; font: 600 0.75rem var(--sl-font-mono); color: var(--sl-color-muted); }
     </style>
   </head>
   <body>
     <div class="page">
       <div class="bar">
-        <h1>Sillar · {registry.length} components</h1>
-        <div id="style"><Select id="theme" label="Style" value="sillar" options={themes} /></div>
+        <h1>Sillar UI · {registry.length} components</h1>
+        <div id="style"><Select id="theme" label="Style" value="sillarui" options={themes} /></div>
         <ThemeToggle />
       </div>
       <PreferencesPanel />

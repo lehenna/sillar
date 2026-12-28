@@ -1,17 +1,17 @@
-# @lehenna/session
+# @sillarui/session
 
 Signed cookie sessions for any server.
 
 ```sh
-npm install @lehenna/session
+npm install @sillarui/session
 ```
 
 ```ts
-import { createSessions } from '@lehenna/session';
+import { createSessions } from '@sillarui/session';
 
 const sessions = createSessions<{ userId: string }>({ secrets: [process.env.SESSION_SECRET!] });
 ```
 
 Data is signed, not encrypted: never put secrets in it.
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

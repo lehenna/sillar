@@ -1,6 +1,6 @@
-# Rules for working on Sillar
+# Rules for working on Sillar UI
 
-Sillar is the component library shared by several projects, for React, Vue and Astro. These rules apply to every change, by a person or an agent.
+Sillar UI is the component library shared by several projects, for React, Vue and Astro. These rules apply to every change, by a person or an agent.
 
 ## UI and UX
 
@@ -35,7 +35,7 @@ Check what is wrong first, return, and leave the main path unindented. No `else`
 ### Customization
 
 - Colors, spacing and shapes come from tokens (`--sl-*`) or from the variables of the piece (`--sl-button-*`). Components take no fixed theme color.
-- Styles stay inside `@layer sillar.*`, so the application always wins.
+- Styles stay inside `@layer sillarui.*`, so the application always wins.
 - Every component accepts a class.
 - Every built-in text is a prop with an English default, added to `packages/core/src/messages.ts`.
 

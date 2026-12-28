@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-const core = await import('@lehenna/core');
-const vue = await import('@lehenna/vue');
+const core = await import('@sillarui/core');
+const vue = await import('@sillarui/vue');
 const { createApp, h, ref, nextTick } = await import('vue');
 
 function render(component, props) {

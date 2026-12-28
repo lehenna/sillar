@@ -1,0 +1,80 @@
+---
+// El panel de tema: solo marcado de Sillar UI; lo mueve lib/configurator.ts.
+import { Alert, Button, CodeTabs, ColorInput, Dialog, DialogTrigger, IconButton, Segmented, Slider, Switch, Tabs } from '@sillarui/astro';
+import { colorTokens } from '@sillarui/core';
+
+const label = (token: string) => token.replace('color-', '').replaceAll('-', ' ');
+const presets = [
+  { name: 'Teal', light: '#0c7c6a', dark: '#62d5bd' },
+  { name: 'Blue', light: '#2d5fc4', dark: '#7aa7ff' },
+  { name: 'Violet', light: '#6a45c4', dark: '#b9a2ff' },
+  { name: 'Rose', light: '#b52a54', dark: '#ff8fae' },
+  { name: 'Amber', light: '#8a5300', dark: '#f6b73c' },
+  { name: 'Lime', light: '#44700c', dark: '#c6ff3d' },
+];
+const hidden = ['color-code-bg', 'color-code-text', 'color-primary-hover'];
+const tabs = [
+  { id: 'color', label: 'Color', icon: 'palette' },
+  { id: 'shape', label: 'Shape', icon: 'grid' },
+  { id: 'type', label: 'Type', icon: 'edit' },
+  { id: 'feel', label: 'Sound and motion', icon: 'volume' },
+  { id: 'component', label: 'Selected component', icon: 'settings' },
+];
+const option = (value: string, text: string) => ({ value, label: text });
+---
+
+<div class="configurator">
+  <header class="config-head">
+    <b>Theme</b>
+    <span class="config-tools">
+      <IconButton label="Undo" icon="back" data-undo disabled />
+      <IconButton label="Reset" icon="refresh" data-reset />
+    </span>
+  </header>
+
+  <Tabs id="config" tabs={tabs} label="Theme options">
+    <div slot="color" class="config-group">
+      <Segmented legend="Editing" name="mode" value="light" options={[{ value: 'light', label: 'Light', icon: 'sun' }, { value: 'dark', label: 'Dark', icon: 'moon' }]} />
+      <div class="presets" role="group" aria-label="Accent presets">
+        {presets.map((p) => <button type="button" data-preset data-light={p.light} data-dark={p.dark} aria-label={p.name} data-tip={p.name} style={`--light:${p.light};--dark:${p.dark}`}></button>)}
+      </div>
+      <ul class="ratios" aria-label="Contrast" data-ratios></ul>
+      <div class="colors">
+        {colorTokens.filter((t) => !hidden.includes(t)).map((token) => <div data-token={token}><ColorInput id={`t-${token}`} label={label(token)} /></div>)}
+      </div>
+    </div>
+    <div slot="shape" class="config-group">
+      <Segmented legend="Controls" name="radius-control" value="999px" options={[option('0px', 'Square'), option('0.5rem', 'Soft'), option('999px', 'Pill')]} />
+      <Slider id="s-radius" label="Corners" min={0} max={16} value={8} data-shape="radius" data-unit="rem" data-divide="8" />
+      <Slider id="s-radius-sm" label="Small corners" min={0} max={12} value={5} data-shape="radius-sm" data-unit="rem" data-divide="8" />
+      <Slider id="s-slow" label="Animation length" min={0} max={20} value={13} data-shape="slow" data-unit="s" data-divide="20" />
+    </div>
+    <div slot="type" class="config-group">
+      <Segmented legend="Text" name="font" value="" options={[option("'Onest Variable', ui-sans-serif, system-ui, sans-serif", 'Sans'), option('Georgia, Cambria, serif', 'Serif'), option('ui-rounded, system-ui, sans-serif', 'Round'), option('ui-monospace, monospace', 'Mono')]} />
+      <Segmented legend="Titles" name="font-display" value="" options={[option('var(--sl-font)', 'Same'), option("'Gabarito Variable', var(--sl-font)", 'Display'), option('Georgia, Cambria, serif', 'Serif')]} />
+    </div>
+    <div slot="feel" class="config-group">
+      <Switch label="Sounds" name="sounds" checked />
+      <Switch label="Ripple" name="ripple" checked />
+      <Segmented legend="Sound pack" name="soundPack" value="default" options={['default', 'soft', 'glass', 'wood', 'retro'].map((v) => option(v, v))} />
+      <Button variant="outline" size="sm" icon="play" data-sl-sound="success">Listen</Button>
+    </div>
+    <div slot="component" class="config-group" data-component-panel>
+      <p class="hint">Click a component to configure it.</p>
+    </div>
+  </Tabs>
+
+  <footer class="export-bar" data-export-bar hidden>
+    <DialogTrigger variant="accent" target="export">Export theme</DialogTrigger>
+  </footer>
+
+  <Dialog id="export" title="Take your theme">
+    <CodeTabs id="files" label="Files" tabs={[{ id: 'css', label: 'theme.css', content: '' }, { id: 'json', label: 'sillarui.theme.json', content: '' }, { id: 'module', label: 'components.ts', content: '' }, { id: 'cli', label: 'Command', content: '' }]} />
+    <Alert tone="neutral">Import theme.css after the styles of Sillar UI. The command needs a release of @sillarui/cli with themes.</Alert>
+    <div slot="footer" class="sl-actions">
+      <Button variant="ghost" icon="link" data-share>Copy link</Button>
+      <Button variant="outline" icon="copy" data-copy>Copy</Button>
+      <Button variant="accent" icon="download" data-download>Download</Button>
+    </div>
+  </Dialog>
+</div>

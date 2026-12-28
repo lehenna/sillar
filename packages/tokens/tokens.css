@@ -1,9 +1,9 @@
 /*
- * El estilo por omisión de Sillar: petróleo y azafrán de Blobgate, con las
+ * El estilo por omisión de Sillar UI: petróleo y azafrán de Blobgate, con las
  * curvas y el ritmo del portafolio y bbxlang. Cada aplicación reemplaza lo que
  * quiera fuera de la capa.
  */
-@layer sillar.tokens {
+@layer sillarui.tokens {
   :root {
     color-scheme: light;
     --sl-color-bg: #ecf3f0;

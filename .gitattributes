@@ -1,0 +1,2 @@
+# El generador escribe LF: así Windows no ve cambios falsos.
+* text=auto eol=lf

@@ -1,13 +1,13 @@
-# @lehenna/config
+# @sillarui/config
 
 Shared TypeScript configuration.
 
 ```sh
-npm install @lehenna/config
+npm install @sillarui/config
 ```
 
 ```json
-{ "extends": "@lehenna/config/tsconfig.json" }
+{ "extends": "@sillarui/config/tsconfig.json" }
 ```
 
-Part of [Sillar](https://github.com/lehenna/sillar). MIT license.
+Part of [Sillar UI](https://github.com/lehenna/sillarui). MIT license.

@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { BackButton } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof BackButton>;
+
+const html = await render(BackButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

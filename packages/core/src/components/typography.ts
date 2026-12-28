@@ -5,6 +5,7 @@ import { h, slot } from '../node.js';
 export const Heading = define('Heading', { level: 2 as 1 | 2 | 3 | 4 | 5 | 6 }, (p) => h(`h${p.level}`, { 'data-level': p.level }, slot()), { children: 'Heading' });
 export const Text = define('Text', { size: 'md' as 'xs' | 'sm' | 'md' | 'lg', tone: 'default' as 'default' | 'muted' | 'accent' | 'danger' }, (p) => h('p', { 'data-size': p.size, 'data-tone': p.tone }, slot()), {
   children: 'Body text',
+  choices: { size: ['xs', 'sm', 'md', 'lg'], tone: ['default', 'muted', 'accent', 'danger'] },
 });
 export const Lead = define('Lead', {}, () => h('p', {}, slot()), { children: 'A larger introduction.' });
 export const Kicker = define('Kicker', { index: '' }, (p) => h('p', {}, p.index && h('b', {}, p.index), slot()), { props: { index: '01' }, children: 'Philosophy' });

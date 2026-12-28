@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { html, registry } from '@lehenna/core';
+import { html, registry } from '@sillarui/core';
 import axe from 'axe-core';
 import { JSDOM } from 'jsdom';
 
@@ -33,10 +33,12 @@ test('every component passes the accessibility checks', async () => {
   for (const [, name, markup] of demos) {
     // Una fila suelta se prueba dentro de su lista.
     const piece = name === 'ListRow' ? `<ul>${markup}</ul>` : markup;
-    const dom = new JSDOM(`<!doctype html><html lang="en"><title>t</title><body><main>${piece}</main></body></html>`, { runScripts: 'outside-only' });
+    // Quien trae su propio <main> no puede ir dentro de otro.
+    const host = piece.includes('<main') ? 'div' : 'main';
+    const dom = new JSDOM(`<!doctype html><html lang="en"><title>t</title><body><${host}>${piece}</${host}></body></html>`, { runScripts: 'outside-only' });
     dom.window.eval(axe.source);
     // Contraste y diseño necesitan un navegador; las reglas de página no aplican a una pieza suelta.
-    const result = await dom.window.axe.run(dom.window.document.querySelector('main'), { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+    const result = await dom.window.axe.run(dom.window.document.body.firstElementChild, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
     for (const v of result.violations) failures.push(`${name}: ${v.id} → ${v.nodes[0].html.slice(0, 90)}`);
   }
   assert.deepEqual(failures, []);

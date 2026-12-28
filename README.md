@@ -1,19 +1,20 @@
-# Sillar
+# Sillar UI
 
-A component library for React, Vue and Astro: 166 components defined once, with the same markup, styles and behavior everywhere, and customized per application.
+A component library for React, Vue and Astro: 215 components defined once, with the same markup, styles and behavior everywhere, and customized per application.
 
 | Package | What it has | Depends on |
 |---|---|---|
-| `@lehenna/tokens` | CSS variables: light, dark, high contrast and accents | |
-| `@lehenna/preferences` | Theme, contrast, motion and sound, readable on the server | |
-| `@lehenna/i18n` | Typed translations, plurals and locale detection | |
-| `@lehenna/session` | Signed cookie sessions and same-origin check | |
-| `@lehenna/styles` | Styles, animations and style presets | tokens |
-| `@lehenna/core` | Components, behaviors, theme, seasons, formats, clipboard. No framework | preferences |
-| `@lehenna/react` | React 18 or later | core, styles |
-| `@lehenna/vue` | Vue 3.5 or later | core, styles |
-| `@lehenna/astro` | Astro 5 or later, without a UI framework | core, styles |
-| `@lehenna/config` | TypeScript configuration | |
+| `@sillarui/tokens` | CSS variables: light, dark, high contrast and accents | |
+| `@sillarui/preferences` | Theme, contrast, motion and sound, readable on the server | |
+| `@sillarui/i18n` | Typed translations, plurals and locale detection | |
+| `@sillarui/session` | Signed cookie sessions and same-origin check | |
+| `@sillarui/styles` | Styles, animations and style presets | tokens |
+| `@sillarui/core` | Components, behaviors, theme, seasons, formats, clipboard. No framework | preferences |
+| `@sillarui/react` | React 18 or later | core, styles |
+| `@sillarui/vue` | Vue 3.5 or later | core, styles |
+| `@sillarui/astro` | Astro 5 or later, without a UI framework | core, styles |
+| `@sillarui/cli` | Framework files and checks for your own components | core |
+| `@sillarui/config` | TypeScript configuration | |
 
 Every package is published to npm with the same version; see [releasing](docs/releasing.md).
 
@@ -29,22 +30,27 @@ Every package is published to npm with the same version; see [releasing](docs/re
 | Feedback (19) | Alert, Banner, CommandPalette, ConfirmDialog, ContextMenu, Dialog, DialogTrigger, Drawer, DropdownMenu, HoverCard, LoadingBar, LoadingDots, Popover, ScrollProgress, Sheet, Spinner, SuccessMark, Toaster, Tooltip |
 | Navigation (12) | Accordion, Breadcrumbs, CodeTabs, Collapsible, Dock, Footer, NavPills, Navbar, Pagination, SideNav, TableOfContents, Tabs |
 | Effects (27) | Arches, Aurora, BorderBeam, BrowserFrame, Carousel, CodeBox, Confetti, CountUp, CustomCursor, DotsBackground, Float, Glow, Grain, GridBackground, Magnetic, Marquee, Parallax, PhoneFrame, Pop, Reveal, Ripple, Rise, SeasonAtmosphere, Spotlight, Terminal, Tilt, Typewriter |
+| Compound buttons (15) | BackButton, CloseButton, ConfirmButton, CountButton, DownloadButton, ExternalButton, FavoriteButton, FormActions, FullscreenButton, PrintButton, SaveBar, ShareButton, SubmitButton, ToggleButton, ToggleGroup |
+| Blocks (18) | ActivityFeed, AppShell, ArticleCard, AuthCard, Checklist, ContactForm, DangerZone, FilterBar, FormSection, LoginForm, MediaCard, PageHeader, ProfileHeader, SettingsGroup, StatGrid, SubscribeForm, TableCard, UserCard |
+| Sections (16) | BlogSection, CallToAction, ContactSection, FaqSection, FeatureGrid, FeatureSplit, GallerySection, Hero, LogoCloud, NewsletterSection, PricingSection, StatsBand, StepsSection, TeamSection, TestimonialWall, TimelineSection |
+
+To add your own, or to build on these, see [components of your own](docs/customize.md#components-of-your-own).
 
 `examples/showcase` renders all of them, with a style and theme switcher.
 
 ## Use
 
 ```tsx
-import { Button, Tabs, useTheme } from '@lehenna/react';
-import '@lehenna/styles/styles.css';
+import { Button, Tabs, useTheme } from '@sillarui/react';
+import '@sillarui/styles/styles.css';
 
 <Button variant="accent" busy={saving}>Save</Button>
 ```
 
 ```vue
 <script setup>
-import { Button, Input } from '@lehenna/vue';
-import '@lehenna/styles/styles.css';
+import { Button, Input } from '@sillarui/vue';
+import '@sillarui/styles/styles.css';
 </script>
 
 <template>
@@ -55,8 +61,8 @@ import '@lehenna/styles/styles.css';
 
 ```astro
 ---
-import { Button, ThemeScript } from '@lehenna/astro';
-import '@lehenna/styles/styles.css';
+import { Button, ThemeScript } from '@sillarui/astro';
+import '@sillarui/styles/styles.css';
 ---
 <ThemeScript />
 <Button href="/docs">Docs</Button>
@@ -64,19 +70,19 @@ import '@lehenna/styles/styles.css';
 
 - Named slots: `slots={{ menu: <a>Edit</a> }}` in React, `<template #menu>` in Vue, `<a slot="menu">` in Astro.
 - Events: components report with `sl-*` events. Use `onSlChange` in React, `@sl-change` in Vue, `addEventListener` elsewhere.
-- Dialogs and toasts: `openDialog(id)` and `toast(text, { tone })` from `@lehenna/core`, with a `<Toaster />` on the page.
+- Dialogs and toasts: `openDialog(id)` and `toast(text, { tone })` from `@sillarui/core`, with a `<Toaster />` on the page.
 
 ## Server first
 
-Components are HTML from the server. Only those with behavior (59 of 166) ship client code; in React they are the `'use client'` half of the package. Put `<Feedback />` once in the layout for ripple and sounds.
+Components are HTML from the server. In React server components, one that has behavior only asks for its client half when that use needs it. For pages without JavaScript, import from `@sillarui/react/static`. Only those with behavior (78 of 215) ship client code; in React they are the `'use client'` half of the package. Put `<Feedback />` once in the layout for ripple and sounds.
 
-There are no unstyleable native controls: selects, dates, times, colors, meters, tooltips and validation messages are Sillar's own. Forms still submit natively.
+There are no unstyleable native controls: selects, dates, times, colors, meters, tooltips and validation messages are Sillar UI's own. Forms still submit natively.
 
 ## Accessibility, motion and sound
 
 - Every component passes axe on its own; every style passes AA contrast in light and dark.
 - `<PreferencesPanel />` lets people pick theme, high contrast, minimal motion and sounds. Sounds are on by default, at low volume. Every effect, sound and animation is [customizable](docs/customize.md).
-- On the server, `parse(cookieHeader)` and `attributes(prefs)` from `@lehenna/preferences` render `<html>` right the first time.
+- On the server, `parse(cookieHeader)` and `attributes(prefs)` from `@sillarui/preferences` render `<html>` right the first time.
 
 ## Accents
 
@@ -87,7 +93,7 @@ There are no unstyleable native controls: selects, dates, times, colors, meters,
 Built-in texts come in English and Spanish: pass `locale="es"` to a component, call `setLocale('es')` in a one-language app, or add more with `addMessages`. For your own texts:
 
 ```ts
-import { createI18n, matchLocale, acceptedLocales } from '@lehenna/i18n';
+import { createI18n, matchLocale, acceptedLocales } from '@sillarui/i18n';
 const locale = matchLocale(['en', 'es'], 'en', ...acceptedLocales(request.headers.get('accept-language') ?? ''));
 const { t } = createI18n({ en, es }, locale, 'en');
 ```
@@ -95,7 +101,7 @@ const { t } = createI18n({ en, es }, locale, 'en');
 ## Sessions
 
 ```ts
-import { createSessions, sameOrigin } from '@lehenna/session';
+import { createSessions, sameOrigin } from '@sillarui/session';
 const sessions = createSessions<{ userId: string }>({ secrets: [process.env.SESSION_SECRET!] });
 const cookie = await sessions.create({ userId });        // Set-Cookie
 const session = await sessions.read(request.headers.get('cookie'));
@@ -116,7 +122,7 @@ From the widest to the narrowest. The library lives in CSS layers, so none of th
 Ready-made styles:
 
 ```ts
-import '@lehenna/styles/themes/portfolio.css'; // or blobgate, bbxlang, osutourney
+import '@sillarui/styles/themes/portfolio.css'; // or blobgate, bbxlang, osutourney
 ```
 
 ```html
@@ -125,17 +131,29 @@ import '@lehenna/styles/themes/portfolio.css'; // or blobgate, bbxlang, osutourn
 
 Fonts are not bundled: load the ones your style names, or set `--sl-font`.
 
-Each category is also a file (`@lehenna/styles/parts/forms.css`), to load only what you use: import `@lehenna/tokens/tokens.css` and `parts/base.css` first.
+Each category is also a file (`@sillarui/styles/parts/forms.css`), to load only what you use: import `@sillarui/tokens/tokens.css` and `parts/base.css` first.
 
-With Tailwind, pass utilities in `class` (`className` in React). Declare the layer order first, so utilities win over Sillar:
+With Tailwind, pass utilities in `class` (`className` in React). Declare the layer order first, so utilities win over Sillar UI:
 
 ```css
-@layer theme, base, sillar, components, utilities;
+@layer theme, base, sillarui, components, utilities;
 ```
+
+## Theme builder
+
+`apps/site` shows every component by section and edits the theme while you look. Click a component to change its options and the variables it uses. It exports `theme.css`, `sillarui.theme.json` or the command that writes them:
+
+```sh
+npx @sillarui/cli theme sillarui.theme.json --out src/theme
+```
+
+`npx @sillarui/cli init` puts Sillar UI and a theme in a project, and `sillarui add` copies a block to change it; see [the CLI](packages/cli/README.md).
+
+Run it with `pnpm build` and then `pnpm --filter @sillarui/site dev`.
 
 ## Another framework
 
-`@lehenna/core` gives each component as a neutral tree (`resolve`) or as HTML (`html`), and `mountAll(element)` brings it to life. `import '@lehenna/core/auto'` does it for a whole page. A new adapter is about fifty lines; `tests/contract.test.mjs` shows how to check that it renders the same.
+`@sillarui/core` gives each component as a neutral tree (`resolve`) or as HTML (`html`), and `mountAll(element)` brings it to life. `import '@sillarui/core/auto'` does it for a whole page. A new adapter is about fifty lines; `tests/contract.test.mjs` shows how to check that it renders the same.
 
 ## Develop
 

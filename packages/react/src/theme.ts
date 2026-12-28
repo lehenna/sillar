@@ -1,6 +1,6 @@
 'use client';
 
-import { currentTheme, toggleTheme, watchTheme, type Theme } from '@lehenna/core';
+import { currentTheme, toggleTheme, watchTheme, type Theme } from '@sillarui/core';
 import { useSyncExternalStore } from 'react';
 
 /** El tema de la página; en el servidor se supone claro. */

@@ -1,4 +1,4 @@
-import { define } from '../component.js';
+import { define, use } from '../component.js';
 import { icon } from '../icons.js';
 import { h, slot, type Child, type Element } from '../node.js';
 
@@ -33,7 +33,7 @@ export const IconButton = define('IconButton', { ...buttonDefaults, variant: 'gh
 export const ButtonGroup = define('ButtonGroup', { label: '' }, (p) => h('div', { role: 'group', 'aria-label': p.label || undefined }, slot()), { children: 'Day · Week · Month' });
 export const Fab = define('Fab', { ...buttonDefaults, variant: 'accent' as Variant, label: '', icon: 'plus' }, (p) => pressable(p, { 'aria-label': p.label }, icon(p.icon, 22)), { props: { label: 'Create' } });
 export const CopyButton = define('CopyButton', { ...buttonDefaults, variant: 'outline' as Variant, text: '', label: 'Copy' }, (p) => pressable(p, { 'data-sl': 'copy', 'data-text': p.text }, icon('copy', 16), h('span', {}, p.label)), {
-  props: { text: 'pnpm add @lehenna/react' },
+  props: { text: 'pnpm add @sillarui/react' },
 });
 export const ThemeToggle = define('ThemeToggle', { ...buttonDefaults, variant: 'ghost' as Variant, label: 'Toggle theme' }, (p) => pressable(p, { 'data-sl': 'theme', 'aria-label': p.label, 'data-tip': p.label }, slot('default', icon('sun'))));
 export const BackToTop = define('BackToTop', { label: 'Back to top' }, (p) =>
@@ -44,8 +44,14 @@ export const BackToTop = define('BackToTop', { label: 'Back to top' }, (p) =>
     icon('arrowUp', 16),
   ),
 );
+/** El botón principal recibe los atributos sueltos de quien usa el grupo. */
+function main({ variant, size, busy, disabled, href, type }: ButtonLike) {
+  const element = use(Button, { variant, size, busy, disabled, href, type }, slot());
+  element.attrs.$rest = true;
+  return element;
+}
 export const SplitButton = define('SplitButton', { ...buttonDefaults, label: 'More options' }, (p, id) =>
-  h('div', { 'data-sl': 'popover' }, pressable(p, { class: 'sl-button' }, slot()), h('button', { type: 'button', class: 'sl-button', 'data-variant': p.variant, popovertarget: `${id}-menu`, 'aria-label': p.label }, icon('chevronDown', 16)), h('div', { popover: 'auto', id: `${id}-menu`, class: 'sl-menu' }, slot('menu'))),
+  h('div', { 'data-sl': 'popover' }, main(p), use(Button, { variant: p.variant, size: p.size, disabled: p.disabled || p.busy, popovertarget: `${id}-menu`, 'aria-label': p.label }, icon('chevronDown', 16)), h('div', { popover: 'auto', id: `${id}-menu`, class: 'sl-menu' }, slot('menu'))),
   { props: { id: 'split' }, children: 'Publish', slots: { menu: 'Schedule' } },
 );
 export const Chip = define('Chip', { selected: false }, (p) => h('button', { type: 'button', 'aria-pressed': p.selected ? 'true' : 'false', 'data-sl': 'toggle', $rest: true }, slot()), { children: 'Filter' });

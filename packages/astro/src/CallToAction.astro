@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { CallToAction } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof CallToAction>;
+
+const html = await render(CallToAction, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

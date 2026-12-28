@@ -1,4 +1,4 @@
-@layer sillar.components {
+@layer sillarui.components {
   :is(.sl-field, .sl-input, .sl-email-input, .sl-url-input, .sl-phone-input, .sl-date-input, .sl-time-input, .sl-date-time-input, .sl-file-input, .sl-textarea, .sl-char-counter, .sl-select, .sl-password-input, .sl-search-input, .sl-input-group, .sl-number-stepper, .sl-color-input, .sl-slider, .sl-tags-input, .sl-combobox) {
     display: grid;
     align-content: start;

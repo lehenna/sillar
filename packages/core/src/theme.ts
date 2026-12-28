@@ -1,6 +1,6 @@
-import { apply, headScript, read, update, watch, type Preferences } from '@lehenna/preferences';
+import { apply, headScript, read, update, watch, type Preferences } from '@sillarui/preferences';
 
-export * from '@lehenna/preferences';
+export * from '@sillarui/preferences';
 export type Theme = 'light' | 'dark';
 
 export const currentTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');

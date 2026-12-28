@@ -1,0 +1,12 @@
+---
+// Un componente propio, hecho como lo haría una aplicación: la prueba lo revisa.
+import Client from '@sillarui/astro/Client.astro';
+import { render } from '@sillarui/astro/render';
+import { define, h, slot } from '@sillarui/core';
+
+const OwnNote = define('OwnNote', { tone: 'accent' }, (p) => h('p', { 'data-tone': p.tone, 'data-sl': 'own-note' }, slot()));
+const html = await render(OwnNote, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

@@ -1,7 +1,7 @@
-import { define } from '../component.js';
+import { define, use } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
-import { buttonDefaults, pressable } from './actions.js';
+import { Button, buttonDefaults, pressable } from './actions.js';
 import type { Tone } from './data.js';
 
 const close = (label: string) => h('button', { type: 'button', class: 'sl-close', 'data-dismiss': '', 'aria-label': label }, icon('x', 16));
@@ -14,7 +14,7 @@ export const Alert = define('Alert', { tone: 'accent' as Tone, title: '', dismis
 export const Banner = define('Banner', { tone: 'accent' as Tone, closeLabel: 'Close' }, (p) => h('div', { 'data-tone': p.tone, 'data-sl': 'dismiss' }, h('p', {}, slot()), close(p.closeLabel)), { children: 'New version available.' });
 export const SuccessMark = define('SuccessMark', { label: 'Done' }, (p) =>
   h('span', { role: 'img', 'aria-label': p.label }, h('svg', { viewBox: '0 0 52 52', 'aria-hidden': 'true' }, h('circle', { cx: '26', cy: '26', r: '23', pathLength: '1' }), h('path', { d: 'M15 27l7 7 15-15', pathLength: '1' }))));
-export const Spinner = define('Spinner', { label: 'Loading', size: '1.5rem' }, (p) => h('span', { role: 'status', 'aria-label': p.label, style: { '--sl-spinner-size': p.size } }));
+export const Spinner = define('Spinner', { label: 'Loading', size: '1.5rem' }, (p) => h('span', { role: 'status', 'aria-label': p.label, style: { '--sl-spinner-size': p.size } }), { choices: { size: [] } });
 export const LoadingDots = define('LoadingDots', { label: 'Loading' }, (p) => h('span', { role: 'status', 'aria-label': p.label }, h('i', {}), h('i', {}), h('i', {})));
 export const LoadingBar = define('LoadingBar', { label: 'Loading' }, (p) => h('div', { role: 'progressbar', 'aria-label': p.label }, h('i', {})));
 export const ScrollProgress = define('ScrollProgress', {}, () => h('div', { 'data-sl': 'scroll-progress', 'aria-hidden': 'true' }, h('i', {})));
@@ -41,15 +41,15 @@ export const Dialog = modal('Dialog');
 export const Drawer = modal('Drawer', 'right');
 export const Sheet = modal('Sheet', 'bottom');
 export const ConfirmDialog = define('ConfirmDialog', { title: 'Are you sure?', confirm: 'Delete', cancel: 'Cancel' }, (p, id) =>
-  h('dialog', { id, 'data-sl': 'dialog', 'aria-labelledby': `${id}-title`, $rest: true }, h('form', { method: 'dialog', class: 'sl-dialog-box' }, h('h2', { id: `${id}-title` }, p.title), h('div', {}, slot()), h('footer', {}, h('button', { class: 'sl-button', 'data-variant': 'ghost', value: 'cancel' }, p.cancel), h('button', { class: 'sl-button', 'data-variant': 'danger', value: 'confirm' }, p.confirm)))),
+  h('dialog', { id, 'data-sl': 'dialog', 'aria-labelledby': `${id}-title`, $rest: true }, h('form', { method: 'dialog', class: 'sl-dialog-box' }, h('h2', { id: `${id}-title` }, p.title), h('div', {}, slot()), h('footer', {}, use(Button, { variant: 'ghost', type: 'submit', value: 'cancel' }, p.cancel), use(Button, { variant: 'danger', type: 'submit', value: 'confirm' }, p.confirm)))),
   { props: { id: 'demo-confirm' }, children: 'This cannot be undone.' });
 export const DialogTrigger = define('DialogTrigger', { ...buttonDefaults, target: '' }, (p) => pressable(p, { 'data-sl': 'open', 'data-target': p.target }, slot()), { props: { target: 'demo-Dialog' }, children: 'Open dialog' });
 
 export const Popover = define('Popover', { label: 'Open' }, (p, id) =>
-  h('div', { 'data-sl': 'popover' }, h('button', { type: 'button', class: 'sl-button', 'data-variant': 'outline', popovertarget: `${id}-panel` }, p.label), h('div', { id: `${id}-panel`, popover: 'auto', class: 'sl-panel' }, slot())),
+  h('div', { 'data-sl': 'popover' }, use(Button, { variant: 'outline', popovertarget: `${id}-panel` }, p.label), h('div', { id: `${id}-panel`, popover: 'auto', class: 'sl-panel' }, slot())),
   { props: { id: 'pop' }, children: 'Panel content' });
 export const DropdownMenu = define('DropdownMenu', { label: 'Menu', items }, (p, id) =>
-  h('div', { 'data-sl': 'popover menu' }, h('button', { type: 'button', class: 'sl-button', 'data-variant': 'outline', popovertarget: `${id}-menu` }, p.label, icon('chevronDown', 16)), h('div', { id: `${id}-menu`, popover: 'auto', role: 'menu', class: 'sl-menu' }, p.items.map((i) => h(i.href ? 'a' : 'button', { role: 'menuitem', href: i.href, type: i.href ? undefined : 'button', 'data-item': i.label }, i.icon && icon(i.icon, 16), i.label)), slot())),
+  h('div', { 'data-sl': 'popover menu' }, use(Button, { variant: 'outline', popovertarget: `${id}-menu` }, [p.label, icon('chevronDown', 16)]), h('div', { id: `${id}-menu`, popover: 'auto', role: 'menu', class: 'sl-menu' }, p.items.map((i) => h(i.href ? 'a' : 'button', { role: 'menuitem', href: i.href, type: i.href ? undefined : 'button', 'data-item': i.label }, i.icon && icon(i.icon, 16), i.label)), slot())),
   { props: { id: 'menu', items: sample } });
 export const ContextMenu = define('ContextMenu', { items }, (p, id) =>
   h('div', { 'data-sl': 'context-menu menu' }, h('div', {}, slot()), h('div', { id: `${id}-menu`, popover: 'auto', role: 'menu', class: 'sl-menu' }, p.items.map((i) => h('button', { type: 'button', role: 'menuitem', 'data-item': i.label }, i.icon && icon(i.icon, 16), i.label)))),

@@ -1,11 +1,11 @@
-// Los controles de Sillar dentro de un formulario de React. Requiere "pnpm build".
+// Los controles de Sillar UI dentro de un formulario de React. Requiere "pnpm build".
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
 const { createElement: h, act, useState } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { Field, Form, NumberStepper, Switch } = await import('@lehenna/react');
+const { Field, Form, NumberStepper, Switch } = await import('@sillarui/react');
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 async function mount(node) {
