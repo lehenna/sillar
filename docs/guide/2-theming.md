@@ -54,7 +54,7 @@ A `sillarui.theme.json` holds tokens for light, dark and shape, the effects of h
 
 `vars` are variables without their `--sl-` prefix, set only inside that component: its own ones or theme tokens. `defaults` change its options; `themeModule` writes them as a module that uses `extend`, and `sillarui theme --react` (or `--vue`, `--astro`) generates the components from it.
 
-## Hover, press and focus
+## Hover, press, focus and always
 
 `effects` replaces what the pieces do, for all of them or for one component:
 
@@ -63,8 +63,9 @@ A `sillarui.theme.json` holds tokens for light, dark and shape, the effects of h
 | `hover` (combine them) | none, lift, grow, shrink, tilt, glow, bright, border, tint, wiggle, jelly, bounce |
 | `press` | none, squish, sink, shrink, grow |
 | `focus` | ring, thick, dashed, halo |
+| `always` | none, neon, beam: a border that turns |
 
-Focus cannot be turned off. It reaches buttons, links, disclosure headers, checkbox and radio labels and whole cards inside Sillar UI; `data-interactive` adds any other element. Colors that a piece changes on hover stay. `data-hover` and `data-press` on an element still win.
+For all pieces, `always` reaches only what can be pressed; for one component it works on any. Focus cannot be turned off. It reaches buttons, links, disclosure headers, checkbox and radio labels and whole cards inside Sillar UI; `data-interactive` adds any other element. Colors that a piece changes on hover stay. `data-hover` and `data-press` on an element still win.
 
 Each effect is a set of variables, which your CSS or `vars` can set one by one: `--sl-hover-{translate,scale,rotate,transform,filter,shadow,border,background,animation}`, `--sl-press-{translate,scale,transform,filter}`, `--sl-focus-{width,style,color,offset,shadow,animation}` and `--sl-state-transition`. They apply to the piece that sets them, not to the pieces inside it; for all of them, use the `--sl-all-` prefix:
 

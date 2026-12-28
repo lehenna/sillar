@@ -55,8 +55,9 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     return Object.entries(stateEffects)
       .map(([state, list]) => {
         const options = ['', ...Object.keys(list)].map((name) => ({ value: name, label: name || 'default' }));
-        const control = html(Segmented, { legend: `On ${state}`, name: `e-${state}`, value: chosen[state as StateName] ?? '', options });
-        return `<div data-state="${state}"><h4 aria-hidden="true">on ${state}</h4>${control}</div>`;
+        const title = state === 'always' ? state : `on ${state}`;
+        const control = html(Segmented, { legend: title, name: `e-${state}`, value: chosen[state as StateName] ?? '', options });
+        return `<div data-state="${state}"><h4 aria-hidden="true">${title}</h4>${control}</div>`;
       })
       .join('');
   }

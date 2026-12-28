@@ -36,6 +36,12 @@ export const stateEffects = {
     dashed: { 'focus-width': '2px', 'focus-style': 'dashed', 'focus-offset': '3px' },
     halo: { 'focus-shadow': `0 0 0 4px ${mix(35)}` },
   },
+  // Lo que está siempre puesto. Vacío enciende el borde que gira (ver motion.css).
+  always: {
+    none: { ring: 'initial' },
+    neon: { ring: ' ' },
+    beam: { ring: ' ', 'ring-glow': '0px' },
+  },
 } satisfies Record<string, Record<string, Vars>>;
 
 export type StateName = keyof typeof stateEffects;
@@ -51,6 +57,7 @@ const base: Record<StateName, Vars> = {
   },
   press: { 'press-transform': 'none' },
   focus: {},
+  always: {},
 };
 
 const choices = (state: StateName, value: string) => (state === 'hover' ? value.trim().split(/\s+/) : [value]);

@@ -55,6 +55,7 @@ test('a theme chooses hover, press and focus for every piece or for one', () => 
   assert.match(css, /--sl-all-focus-shadow:/);
   assert.match(css, /\.sl-button \{[^}]*--sl-press-translate: 0 5px;/);
   assert.match(compileTheme({ effects: { hover: 'none' } }), /--sl-all-hover-filter: none;/);
+  assert.match(compileTheme({ effects: { always: 'neon' } }), /--sl-all-ring:  ;/);
   for (const effects of [{ hover: 'nope' }, { press: 'sink grow' }, { focus: 'none' }, { click: 'sink' }, { hover: 1 }]) {
     assert.ok(checkTheme({ effects }).length, JSON.stringify(effects));
     assert.ok(checkTheme({ components: { button: { effects } } }).length, JSON.stringify(effects));
@@ -65,7 +66,7 @@ test('every variable of an effect is read by the styles', () => {
   const css = ['base', 'motion'].map((part) => readFileSync(new URL(`../packages/styles/parts/${part}.css`, import.meta.url), 'utf8')).join('');
   for (const [state, list] of Object.entries(stateEffects)) {
     for (const name of Object.keys(list)) {
-      for (const variable of Object.keys(effectVars({ [state]: name }))) assert.ok(css.includes(`var(--sl-${variable},`), variable);
+      for (const variable of Object.keys(effectVars({ [state]: name }))) assert.match(css, new RegExp(`var\\(--sl-${variable}[,)]`), variable);
     }
   }
 });
