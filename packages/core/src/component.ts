@@ -9,6 +9,8 @@ export interface Example {
   slots?: Record<string, string>;
   /** Valores de una opción, cuando difieren de los habituales. */
   choices?: Record<string, readonly (string | number)[]>;
+  /** Pieza de otro componente, su nombre: solo tiene sentido dentro de él. */
+  part?: string;
 }
 
 export interface Component<P extends object = object> {
@@ -24,6 +26,10 @@ export interface Component<P extends object = object> {
 export function define<P extends object>(name: string, defaults: P, render: (props: P, id: string) => Element, example: Example = {}): Component<P> {
   return { name, defaults, render, example, usesId: render.length > 1 };
 }
+
+/** Una pieza de otro componente: se usa dentro de él y no es una entrada del catálogo. */
+export const part = <P extends object>(whole: string, name: string, defaults: P, render: (props: P, id: string) => Element, example: Example = {}) =>
+  define(name, defaults, render, { children: name, ...example, part: whole });
 
 export const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
@@ -88,7 +94,8 @@ export function resolve<P extends object>(component: Component<P>, input: Record
   } finally {
     rendering = outer;
   }
-  root.attrs.class = cx(className(component as unknown as Component<never>), root.attrs.class as string, extraClass);
+  // Una pieza puede llevar ya la clase del conjunto: no se repite.
+  root.attrs.class = [...new Set(cx(className(component as unknown as Component<never>), root.attrs.class as string, extraClass).split(' '))].join(' ');
   const style = [styleText(root.attrs.style), styleText(extraStyle)].filter(Boolean).join(';');
   if (style) root.attrs.style = style;
   Object.assign(root.attrs, events);

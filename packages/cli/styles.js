@@ -1,24 +1,30 @@
 // Los estilos de Sillar UI, con solo las reglas de lo que la aplicación usa.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve } from 'node:path';
 import classes from './classes.js';
 
 const sources = ['.js', '.jsx', '.ts', '.tsx', '.vue', '.astro', '.mjs'];
-const skipped = ['node_modules', 'dist', 'build', '.next', '.nuxt', '.astro', '.git'];
+const skipped = ['node_modules', 'dist', 'build', 'out', 'coverage', '.next', '.nuxt', '.astro', '.output', '.svelte-kit', '.git'];
 
-function filesIn(path) {
+function filesIn(path, skip = skipped) {
   if (!statSync(path).isDirectory()) return sources.includes(extname(path)) ? [path] : [];
-  return readdirSync(path).filter((name) => !skipped.includes(name)).flatMap((name) => filesIn(join(path, name)));
+  return readdirSync(path).filter((name) => !skip.includes(name)).flatMap((name) => filesIn(join(path, name), skip));
 }
 
-/** Los componentes que un código importa, y las clases "sl-" que escribe a mano. */
-export function used(code) {
+/**
+ * Los componentes que un código importa, y las clases "sl-" que escribe a mano.
+ * "libraries": paquetes propios que reexportan Sillar UI; "library": el código es de uno.
+ */
+export function used(code, { libraries = [], library = false } = {}) {
   const names = new Set();
   let everything = false;
-  for (const [, clause, from] of code.matchAll(/(?:import|export)\s+(?:type\s+)?([^;'"]*?)\s*from\s*['"](@sillarui\/(?:react|react\/static|vue|astro|core))['"]/g)) {
+  const from = ['@sillarui/(?:react|react/static|vue|astro|core)', ...libraries.map((name) => `${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/[^'"]*)?`)].join('|');
+  for (const [, verb, clause, source] of code.matchAll(new RegExp(`(import|export)\\s+(?:type\\s+)?([^;'"]*?)\\s*from\\s*['"](${from})['"]`, 'g'))) {
+    // Un paquete propio que lo pasa todo (export *) no usa nada: cuenta lo que se le pida a él.
+    const passes = library && verb === 'export' && clause.trim() === '*';
     // Con "* as" no se sabe cuáles se usan: entran todos.
-    if (clause.includes('*') && from !== '@sillarui/core') everything = true;
+    if (clause.includes('*') && source !== '@sillarui/core' && !passes) everything = true;
     for (const part of clause.match(/\{([^}]*)\}/)?.[1]?.split(',') ?? []) {
       const name = part.trim().split(/\s+as\s+/)[0];
       if (Object.hasOwn(classes.components, name)) names.add(name);
@@ -56,7 +62,7 @@ function blocks(css) {
 }
 
 /** Corta por comas que no estén dentro de paréntesis. */
-function split(selector) {
+export function split(selector) {
   const parts = [];
   let depth = 0;
   let from = 0;
@@ -72,7 +78,7 @@ function split(selector) {
 }
 
 /** ¿Puede este selector alcanzar algo, si solo existen estas clases? */
-function reachable(selector, present) {
+export function reachable(selector, present) {
   let plain = '';
   for (let i = 0; i < selector.length; i++) {
     const group = selector.slice(i).match(/^:(is|where|has|not)\(/);
@@ -122,20 +128,69 @@ export function fullStyles(folder = process.cwd()) {
   return load(entry);
 }
 
-/** Las reglas que necesitan esos componentes y esas clases. */
-export function purge(css, names, extra = []) {
+/** Las clases que pueden existir con esos componentes. */
+export function classesOf(names, extra = []) {
   const unknown = [...names].filter((name) => !Object.hasOwn(classes.components, name));
   if (unknown.length) throw new Error(`Unknown component: ${unknown.join(', ')}.`);
-  const present = new Set([...classes.shared, ...extra, ...[...names].flatMap((name) => classes.components[name])]);
-  return `${filter(css, present)}\n`;
+  return new Set([...classes.shared, ...extra, ...[...names].flatMap((name) => classes.components[name])]);
 }
 
-/** Mira el código de la aplicación y arma su hoja de estilos. */
+/** Las reglas que necesitan esos componentes y esas clases. */
+export function purge(css, names, extra = []) {
+  return `${filter(css, classesOf(names, extra))}\n`;
+}
+
+/** Lo que usan esos archivos, juntos. */
+function usedIn(files, options = () => ({})) {
+  const found = files.map((file) => used(readFileSync(file, 'utf8'), options(file)));
+  const names = new Set(found.some((f) => f.everything) ? Object.keys(classes.components) : found.flatMap((f) => [...f.names]));
+  return { names, written: found.flatMap((f) => f.written) };
+}
+
+const readManifest = (folder) => {
+  try {
+    return JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+};
+
+/** Las dependencias que a su vez usan Sillar UI (un paquete de interfaz propio). */
+function librariesUsingIt(folder) {
+  const { dependencies = {}, devDependencies = {} } = readManifest(folder);
+  return Object.keys({ ...dependencies, ...devDependencies })
+    .filter((name) => !name.startsWith('@sillarui/'))
+    .flatMap((name) => {
+      // Se busca hacia arriba como Node, sin exigir que el paquete exporte su package.json.
+      for (let at = resolve(folder); ; at = dirname(at)) {
+        const candidate = join(at, 'node_modules', name);
+        if (existsSync(candidate)) {
+          const { dependencies: own = {}, peerDependencies = {} } = readManifest(candidate);
+          return Object.keys({ ...own, ...peerDependencies }).some((d) => /^@sillarui\/(core|react|vue|astro)$/.test(d)) ? [{ name, path: realpathSync(candidate) }] : [];
+        }
+        if (dirname(at) === at) return [];
+      }
+    });
+}
+
+/**
+ * Lo que usa una aplicación entera: su carpeta, sus dependencias que usan Sillar UI
+ * y las carpetas de "include". Sin componentes devuelve null: no se recorta a ciegas.
+ */
+export function appUsage(folder = process.cwd(), include = []) {
+  const libraries = librariesUsingIt(folder);
+  // En un paquete publicado el código está en "dist".
+  const theirs = new Set(libraries.flatMap(({ path }) => filesIn(path, ['node_modules', '.git'])));
+  const files = [...filesIn(resolve(folder)), ...include.flatMap((path) => filesIn(resolve(folder, path))), ...theirs];
+  const { names, written } = usedIn(files, (file) => ({ libraries: libraries.map(({ name }) => name), library: theirs.has(file) }));
+  return names.size ? { names, written, files } : null;
+}
+
+/** Mira el código que se le indica y arma su hoja de estilos. */
 export function stylesFor(paths, { folder = process.cwd() } = {}) {
   const missing = paths.filter((path) => !existsSync(path));
   if (missing.length) throw new Error(`Not found: ${missing.join(', ')}.`);
-  const found = paths.flatMap(filesIn).map((file) => used(readFileSync(file, 'utf8')));
-  const names = new Set(found.some((f) => f.everything) ? Object.keys(classes.components) : found.flatMap((f) => [...f.names]));
+  const { names, written } = usedIn(paths.flatMap((path) => filesIn(path)));
   if (!names.size) throw new Error('No Sillar UI component is imported in those files.');
-  return { css: purge(fullStyles(folder), names, found.flatMap((f) => f.written)), names: [...names].sort() };
+  return { css: purge(fullStyles(folder), names, written), names: [...names].sort() };
 }

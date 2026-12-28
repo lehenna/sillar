@@ -1,4 +1,4 @@
-import { define } from '../component.js';
+import { define, part, use } from '../component.js';
 import { icon } from '../icons.js';
 import { h, slot } from '../node.js';
 
@@ -38,4 +38,7 @@ export const Diff = define('Diff', { before: '', after: '', removedLabel: 'Remov
   h('span', {}, p.before && h('del', { 'aria-label': `${p.removedLabel} ${p.before}` }, p.before), p.after && h('ins', { 'aria-label': `${p.addedLabel} ${p.after}` }, p.after)),
   { props: { before: 'colour', after: 'color' } });
 export const Footnote = define('Footnote', { number: 1, label: 'Note' }, (p, id) => h('sup', {}, h('a', { href: `#note-${p.number}`, id, 'aria-label': `${p.label} ${p.number}` }, p.number)), { props: { number: 1 } });
-export const Glossary = define('Glossary', { terms: [] as { term: string; meaning: string }[] }, (p) => h('dl', {}, p.terms.map((t) => [h('dt', {}, t.term), h('dd', {}, t.meaning)])), { props: { terms: [{ term: 'Token', meaning: 'A named design value.' }] } });
+export const GlossaryRoot = part('Glossary', 'GlossaryRoot', {}, () => h('dl', { class: 'sl-glossary' }, slot()));
+export const GlossaryTerm = part('Glossary', 'GlossaryTerm', {}, () => h('dt', {}, slot()), { children: 'Token' });
+export const GlossaryMeaning = part('Glossary', 'GlossaryMeaning', {}, () => h('dd', {}, slot()), { children: 'A named design value.' });
+export const Glossary = define('Glossary', { terms: [] as { term: string; meaning: string }[] }, (p) => use(GlossaryRoot, {}, p.terms.map((t) => [use(GlossaryTerm, {}, t.term), use(GlossaryMeaning, {}, t.meaning)])), { props: { terms: [{ term: 'Token', meaning: 'A named design value.' }] } });

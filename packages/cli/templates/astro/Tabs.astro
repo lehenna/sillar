@@ -1,0 +1,14 @@
+---
+// Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el teclado, la accesibilidad y el sonido.
+import { TabsContent, TabsList, TabsRoot, TabsTrigger } from '@sillarui/astro';
+
+const { tabs, value, label = 'Tabs', orientation, ...props } = Astro.props;
+const current = value ?? tabs.find((tab) => !tab.disabled)?.id;
+---
+
+<TabsRoot orientation={orientation} {...props}>
+  <TabsList label={label} orientation={orientation}>
+    {tabs.map(({ id, label, content, ...tab }) => <TabsTrigger value={id} selected={id === current} {...tab}>{label}</TabsTrigger>)}
+  </TabsList>
+  {tabs.map((tab) => <TabsContent value={tab.id} selected={tab.id === current}>{tab.content}</TabsContent>)}
+</TabsRoot>

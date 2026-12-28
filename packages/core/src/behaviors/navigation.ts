@@ -2,27 +2,57 @@ import { dayButtons, monthView, thisMonth } from '../calendar.js';
 import { renderToString } from '../html.js';
 import { $, $$, closest, emit, reducedMotion, scope, type Behavior } from './dom.js';
 
+let groups = 0;
+
 export const tabs: Behavior = (root) => {
   const s = scope();
-  const list = $(root, '[role=tablist]')!;
-  const all = () => $$(list, '[role=tab]');
-  const select = (tab: HTMLElement) => {
-    for (const other of all()) {
+  const group = `sl-tabs-${++groups}`;
+  const list = $(root, '[role=tablist]');
+  if (!list) return;
+  // Unas pestañas dentro de otras llevan sus propias piezas.
+  const own = (element: HTMLElement) => element.closest('[data-sl~="tabs"]') === root;
+  const all = () => $$(list, '[role=tab]').filter((tab) => !(tab as HTMLButtonElement).disabled);
+  const panelOf = (tab: HTMLElement) =>
+    document.getElementById(tab.getAttribute('aria-controls') ?? '') ?? $$(root, '[role=tabpanel]').find((panel) => own(panel) && panel.dataset.value === tab.dataset.value) ?? null;
+  /** Las piezas sueltas llegan sin ids: aquí se les dan para que se anuncien juntas. */
+  const link = () =>
+    $$(list, '[role=tab]').forEach((tab, at) => {
+      const panel = panelOf(tab);
+      if (!panel) return;
+      tab.id ||= `${group}-${at}-tab`;
+      panel.id ||= `${group}-${at}`;
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('aria-labelledby', tab.id);
+    });
+  const show = (tab: HTMLElement) => {
+    for (const other of $$(list, '[role=tab]')) {
       const on = other === tab;
       other.setAttribute('aria-selected', String(on));
       other.tabIndex = on ? 0 : -1;
-      document.getElementById(other.getAttribute('aria-controls')!)!.hidden = !on;
+      const panel = panelOf(other);
+      if (panel) panel.hidden = !on;
     }
-    emit(root, 'sl-change', tab.textContent);
   };
+  const select = (tab: HTMLElement) => {
+    link();
+    show(tab);
+    // El contador no forma parte del nombre.
+    emit(root, 'sl-change', [...tab.childNodes].filter((node) => !(node as Element).classList?.contains('sl-count')).map((node) => node.textContent).join(''));
+  };
+  link();
+  const first = all().find((tab) => tab.getAttribute('aria-selected') === 'true') ?? all()[0];
+  if (first) show(first);
   s.on(list, 'click', (e) => {
     const tab = closest(e, '[role=tab]');
     if (tab) select(tab);
   });
   s.on(list, 'keydown', (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const vertical = list.getAttribute('aria-orientation') === 'vertical';
+    if (!step || vertical !== (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+    e.preventDefault();
     const tabsNow = all();
-    const next = tabsNow[(tabsNow.indexOf(document.activeElement as HTMLElement) + (e.key === 'ArrowRight' ? 1 : -1) + tabsNow.length) % tabsNow.length]!;
+    const next = tabsNow[(tabsNow.indexOf(document.activeElement as HTMLElement) + step + tabsNow.length) % tabsNow.length]!;
     next.focus();
     select(next);
   });

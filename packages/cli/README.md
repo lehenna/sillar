@@ -8,23 +8,43 @@ In the folder of your project:
 npx @sillarui/cli init
 ```
 
-It installs the packages of your framework (React, Vue or Astro), writes the theme to `src/theme` and imports it in your entry point; what it cannot do safely, it prints. `--theme` takes the file or the code the site gives, `--framework` and `--out` override what it detects, and `--no-install` only prints the command. Running it again keeps your theme.
+It installs the packages of your framework (React, Vue or Astro), writes the theme to `src/theme` and imports it in your entry point; what it cannot do safely, it prints. `--theme` takes the file or the code the site gives, `--framework` and `--out` override what it detects, `--no-install` only prints the command and `--no-plugin` leaves your build as it is. Running it again keeps your theme.
 
-Copy a block or a section to change it:
+Copy a component, a block or a section to change it:
 
 ```sh
-npx @sillarui/cli add PageHeader LoginForm --out src/blocks
+npx sillarui add PageHeader LoginForm
 ```
 
-The copy keeps the name and the classes, so the styles still apply; from then on it is yours and does not receive fixes. `sillarui add` alone lists them.
+The copy is written for your framework, keeps the classes so the styles still apply, and from then on is yours: it does not receive fixes. Named places are props in React (`actions={…}`) and slots in Vue and Astro. `sillarui add` alone lists what can be copied.
 
-Ship only the styles you use:
+`sillarui add tabs` writes the component to `components/ui` in your framework, built from [pieces](../../docs/guide/4-pieces.md), so you can change it. Nothing needs it: `import { Tabs }` works as it is. `add` takes any component with [pieces](../../docs/guide/4-pieces.md), and any block or section. `Drawer` and `Sheet` are in `Dialog`.
+
+### Only the styles you use
+
+`init` sets this up: builds ship the rules of the components your app imports, and development keeps the whole sheet. By hand, install `@sillarui/cli` (a development dependency; in Next a regular one, because `next start` reads `next.config` too) and add one of these.
+
+```js
+// vite.config.ts
+import sillarui from '@sillarui/cli/vite';
+export default defineConfig({ plugins: [sillarui()] });
+
+// astro.config.mjs
+import sillarui from '@sillarui/cli/astro';
+export default defineConfig({ integrations: [sillarui()] });
+
+// next.config.mjs
+import withSillarui from '@sillarui/cli/next';
+export default withSillarui({ /* your config */ });
+```
+
+It reads your project folder and the dependencies that use Sillar UI. In a monorepo, name other folders with `include: ['../ui/src']` (in Next, `withSillarui(config, { include: [...] })`). The `sl-` classes you write by hand count; a name built at run time is not seen, and `import * as` keeps everything. It works on `import '@sillarui/styles/styles.css'`; with Vite, an `@import` of it inside your own CSS keeps everything.
+
+Without a plugin, write the sheet with a command and import it instead:
 
 ```sh
 npx sillarui styles src --out src/theme/sillarui.css
 ```
-
-It reads which components your code imports, and the `sl-` classes you write by hand, and writes their rules; import that file instead of `@sillarui/styles/styles.css`. Run it again when you start using another component: a `prebuild` script does it on its own. A name built at run time is not seen, and `import * as` keeps everything.
 
 To use the commands often:
 

@@ -1,6 +1,6 @@
 {
   "name": "@sillarui/cli",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "MIT",
   "type": "module",
   "description": "Framework files and checks for components of your own",
@@ -20,7 +20,11 @@
     "access": "public"
   },
   "exports": {
-    ".": "./index.js"
+    ".": "./index.js",
+    "./vite": "./vite.js",
+    "./astro": "./astro.js",
+    "./next": "./next.js",
+    "./add": "./add.js"
   },
   "bin": {
     "sillarui": "./bin.js"
@@ -30,9 +34,15 @@
     "bin.js",
     "add.js",
     "init.js",
-    "blocks.js",
+    "block-recipes.js",
     "styles.js",
-    "classes.js"
+    "classes.js",
+    "vite.js",
+    "astro.js",
+    "next.js",
+    "templates",
+    "recipes.js",
+    "compose.js"
   ],
   "dependencies": {
     "@sillarui/core": "workspace:^"

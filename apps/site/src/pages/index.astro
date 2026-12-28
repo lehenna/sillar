@@ -1,12 +1,14 @@
 ---
 import { Button, FeatureGrid, Hero } from '@sillarui/astro';
 import Site from '../layouts/Site.astro';
+import { guides } from '../lib/guides';
 import { sections, total } from '../lib/sections';
 ---
 
 <Site title="Sillar UI: components and themes">
   <Hero eyebrow={`${total} components`} title="One library, your theme" text="Change it on the right, look at every component, and take it to your project.">
-    <Button slot="actions" variant="accent" href={sections[0]!.href} iconEnd="arrowRight">Browse components</Button>
+    <Button slot="actions" variant="accent" href={guides[0]!.href} iconEnd="arrowRight">Get started</Button>
+    <Button slot="actions" variant="outline" href={sections[0]!.href}>Browse components</Button>
   </Hero>
   <FeatureGrid title="Made for React, Vue and Astro" features={[
     { title: 'Server first', text: 'HTML from the server; JavaScript only where it is needed.', icon: 'bolt' },

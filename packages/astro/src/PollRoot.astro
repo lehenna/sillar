@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PollRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof PollRoot>;
+
+const html = await render(PollRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

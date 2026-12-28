@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { LanguageMenuRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof LanguageMenuRoot>;
+
+const html = await render(LanguageMenuRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

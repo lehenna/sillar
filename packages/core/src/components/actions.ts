@@ -1,4 +1,4 @@
-import { define, use } from '../component.js';
+import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';
 import { h, slot, type Child, type Element } from '../node.js';
 
@@ -50,9 +50,11 @@ function main({ variant, size, busy, disabled, href, type }: ButtonLike) {
   element.attrs.$rest = true;
   return element;
 }
-export const SplitButton = define('SplitButton', { ...buttonDefaults, label: 'More options' }, (p, id) =>
-  h('div', { 'data-sl': 'popover' }, main(p), use(Button, { variant: p.variant, size: p.size, disabled: p.disabled || p.busy, popovertarget: `${id}-menu`, 'aria-label': p.label }, icon('chevronDown', 16)), h('div', { popover: 'auto', id: `${id}-menu`, class: 'sl-menu' }, slot('menu'))),
+export const SplitButton = define('SplitButton', { ...buttonDefaults, label: 'More options', placement: 'bottom' as 'top' | 'bottom' | 'left' | 'right' }, (p, id) =>
+  h('div', { 'data-sl': 'popover', 'data-placement': p.placement }, main(p), use(Button, { variant: p.variant, size: p.size, disabled: p.disabled || p.busy, popovertarget: `${id}-menu`, 'aria-label': p.label }, icon('chevronDown', 16)), h('div', { popover: 'auto', id: `${id}-menu`, class: 'sl-menu' }, slot('menu'))),
   { props: { id: 'split' }, children: 'Publish', slots: { menu: 'Schedule' } },
 );
 export const Chip = define('Chip', { selected: false }, (p) => h('button', { type: 'button', 'aria-pressed': p.selected ? 'true' : 'false', 'data-sl': 'toggle', $rest: true }, slot()), { children: 'Filter' });
 export const SkipLink = define('SkipLink', { href: '#main', label: 'Skip to content' }, (p) => h('a', { href: p.href }, slot('default', p.label)));
+/** Un icono del juego de la librería, para lo que armes tú. */
+export const Icon = part('Button', 'Icon', { name: 'star', pixels: 16 }, (p) => icon(p.name, p.pixels), { children: '' });

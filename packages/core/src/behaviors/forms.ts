@@ -48,9 +48,15 @@ export const stepper: Behavior = (root) => {
 };
 
 /** Una elección en un panel: la enseña en el botón o la escribe en su campo. */
+let picks = 0;
+
 export const pick: Behavior = (root) => {
   const s = scope();
-  const panel = $(root, '[popover]')!;
+  const panel = $(root, '[popover]');
+  if (!panel) return;
+  // Opciones sueltas sin "name" no se excluirían entre sí.
+  const loose = `sl-pick-${++picks}`;
+  $$<HTMLInputElement>(panel, 'input[type=radio]:not([name])').forEach((radio) => (radio.name = loose));
   const trigger = () => $(root, `[popovertarget="${panel.id}"]`)!;
   const close = () => {
     panel.hidePopover?.();
@@ -244,10 +250,15 @@ export const tags: Behavior = (root) => {
   return s.done();
 };
 
+let lists = 0;
+
 export const combobox: Behavior = (root) => {
   const s = scope();
   const field = input(root);
-  const list = $(root, '[role=listbox]')!;
+  const list = $(root, '[role=listbox]');
+  if (!list) return;
+  list.id ||= `sl-listbox-${++lists}`;
+  field.setAttribute('aria-controls', list.id);
   const options = () => $$(list, '[role=option]');
   const open = (show: boolean) => {
     list.hidden = !show;

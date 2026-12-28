@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TableBody } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TableBody>;
+
+const html = await render(TableBody, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

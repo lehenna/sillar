@@ -1,5 +1,6 @@
 import { copy as copyText } from '../clipboard.js';
 import { animate } from '../animate.js';
+import { audible } from '../feedback.js';
 import { playSound } from '../sound.js';
 import { read, toggleTheme, update, type Preferences } from '../theme.js';
 import { $, $$, closest, emit, scope, type Behavior } from './dom.js';
@@ -27,7 +28,7 @@ export const toaster: Behavior = (root) => {
     note.textContent = detail.text;
     note.style.setProperty('--sl-toast-life', `${detail.duration ?? 4000}ms`);
     root.append(note);
-    playSound(detail.sound ?? TONE_SOUNDS[detail.tone ?? ''] ?? 'notify');
+    if (audible(root)) playSound(detail.sound ?? TONE_SOUNDS[detail.tone ?? ''] ?? 'notify');
     const timer = setTimeout(() => note.remove(), detail.duration ?? 4000);
     s.add(() => clearTimeout(timer));
   });
@@ -42,9 +43,18 @@ export const open: Behavior = (root) => {
   return s.done();
 };
 
+let named = 0;
+
 export const dialog: Behavior = (root) => {
   const s = scope();
   const el = root as HTMLDialogElement;
+  // Con piezas sueltas nadie puso el nombre de la ventana: sale de su título.
+  for (const [attribute, selector, suffix] of [['aria-labelledby', 'h2', 'title'], ['aria-describedby', '.sl-dialog-description', 'description']] as const) {
+    const part = el.hasAttribute(attribute) || el.hasAttribute('aria-label') ? null : $(el, selector);
+    if (!part) continue;
+    part.id ||= `sl-dialog-${++named}-${suffix}`;
+    el.setAttribute(attribute, part.id);
+  }
   // Solo cuenta como clic en el fondo si empezó allí: seleccionar texto y soltar fuera no cierra.
   let outside = false;
   s.on(el, 'pointerdown', (e) => (outside = e.target === el));
@@ -103,27 +113,52 @@ export const command: Behavior = (root) => {
   return s.done();
 };
 
-/** Coloca el panel bajo su disparador. */
+/** Coloca el panel en un punto, sin que se salga de la pantalla. */
 function place(panel: HTMLElement, x: number, y: number) {
   Object.assign(panel.style, { inset: 'auto', margin: '0' });
   panel.style.left = `${Math.max(8, Math.min(x, innerWidth - panel.offsetWidth - 8))}px`;
   panel.style.top = `${Math.max(8, Math.min(y, innerHeight - panel.offsetHeight - 8))}px`;
 }
 
+const GAP = 6;
+const OPPOSITE: Record<string, string> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+
+/** Junto al disparador, del lado pedido; si allí no cabe y enfrente sí, se da la vuelta. */
+function beside(panel: HTMLElement, trigger: DOMRect, wanted = 'bottom') {
+  const { offsetWidth: width, offsetHeight: height } = panel;
+  const room: Record<string, boolean> = {
+    top: trigger.top - height - GAP >= 0,
+    bottom: trigger.bottom + height + GAP <= innerHeight,
+    left: trigger.left - width - GAP >= 0,
+    right: trigger.right + width + GAP <= innerWidth,
+  };
+  const side = !room[wanted] && room[OPPOSITE[wanted]!] ? OPPOSITE[wanted]! : wanted;
+  if (side === 'top') return place(panel, trigger.left, trigger.top - height - GAP);
+  if (side === 'left') return place(panel, trigger.left - width - GAP, trigger.top);
+  if (side === 'right') return place(panel, trigger.right + GAP, trigger.top);
+  place(panel, trigger.left, trigger.bottom + GAP);
+}
+
+let popovers = 0;
+
 export const popover: Behavior = (root) => {
   const s = scope();
-  const panel = $(root, '[popover]')!;
+  const panel = $(root, '[popover]');
+  if (!panel) return;
+  // Con piezas sueltas, el primer botón abre el panel.
+  panel.id ||= `sl-popover-${++popovers}`;
+  if (!$(root, `[popovertarget="${panel.id}"]`)) $(root, 'button')?.setAttribute('popovertarget', panel.id);
   s.on(panel, 'toggle', (e: ToggleEvent) => {
     if (e.newState !== 'open') return;
-    const trigger = $(root, `[popovertarget="${panel.id}"]`)!.getBoundingClientRect();
-    place(panel, trigger.left, trigger.bottom + 6);
+    beside(panel, $(root, `[popovertarget="${panel.id}"]`)!.getBoundingClientRect(), root.dataset.placement);
   });
   return s.done();
 };
 
 export const contextMenu: Behavior = (root) => {
   const s = scope();
-  const panel = $(root, '[popover]')!;
+  const panel = $(root, '[popover]');
+  if (!panel) return;
   s.on(root, 'contextmenu', (e: MouseEvent) => {
     e.preventDefault();
     panel.showPopover();
@@ -134,12 +169,13 @@ export const contextMenu: Behavior = (root) => {
 
 export const menu: Behavior = (root) => {
   const s = scope();
-  const panel = $(root, '[role=menu]')!;
-  const items = () => $$(panel, '[role=menuitem]');
+  const panel = $(root, '[role=menu]');
+  if (!panel) return;
+  const items = () => $$(panel, '[role=menuitem]:not(:disabled)');
   s.on(root, 'click', (e) => {
-    const item = closest(e, '[data-item]');
+    const item = closest(e, '[role=menuitem]');
     if (!item) return;
-    emit(root, 'sl-select', item.dataset.item);
+    emit(root, 'sl-select', item.dataset.item || item.textContent);
     panel.hidePopover?.();
   });
   s.on(panel, 'toggle', (e: ToggleEvent) => {

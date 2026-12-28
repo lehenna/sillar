@@ -3,7 +3,6 @@
 //   node scripts/generate.mjs --check  falla si algo quedó sin generar
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { needsClient as requiresClient, registry } from '../packages/core/dist/index.js';
-import { blockSources } from './block-sources.mjs';
 import { componentClasses } from './component-classes.mjs';
 
 const banner = '// Generado por scripts/generate.mjs: no editar.';
@@ -52,7 +51,6 @@ const files = {
   ...Object.fromEntries(interactive.map((c) => [`react/src/client/${c.name}.ts`, `'use client';\n\n${banner}\nimport { ${c.name} as component } from '@sillarui/core';\nimport { create } from '../create.js';\n\nexport const ${c.name} = /* @__PURE__ */ create(component);\n`])),
   'vue/src/components.ts': vue,
   'react/src/server-components.ts': server,
-  'cli/blocks.js': `${banner}\nexport default ${JSON.stringify(blockSources(), null, 2)};\n`,
   'cli/classes.js': `${banner}\nexport default ${JSON.stringify(componentClasses())};\n`,
   'astro/src/Client.astro': client,
   'astro/src/index.ts': `${banner}\n${astroIndex}\n`,

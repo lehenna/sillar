@@ -117,7 +117,7 @@ function source(audio: AudioContext, note: Note, start: number, length: number):
 
 export function playSound(name: Sound, volume = 0.06) {
   if (typeof document === 'undefined' || typeof AudioContext === 'undefined') return;
-  const { sound, volume: level = 'low' } = document.documentElement.dataset;
+  const { sound, volume: level = 'medium' } = document.documentElement.dataset;
   const tune = tunes.get(name);
   if (sound === 'off' || !tune) return;
   // Antes del primer gesto el navegador avisa y no suena: mejor no intentarlo.

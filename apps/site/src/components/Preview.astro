@@ -2,21 +2,24 @@
 // Un componente con su ejemplo. Lo que no se ve no se maqueta ni se pinta.
 import { IconButton } from '@sillarui/astro';
 import type { Component } from '@sillarui/core';
+import { root } from '../lib/sections';
 import Specimen from './Specimen.astro';
 
 interface Props {
   component: Component;
+  /** La sección a la que pertenece; en su página no viene en la dirección. */
+  section?: string;
 }
 
 const { component } = Astro.props;
 const { name } = component;
-const section = Astro.params.section ?? '';
+const section = Astro.props.section ?? Astro.params.section ?? '';
 const wide = ['blocks', 'sections'].includes(section);
 ---
 
 <article class:list={['preview', { wide }]} id={name}>
   <header>
-    <h2><a href={`#${name}`}>{name}</a></h2>
+    <h2><a href={`${root}components/${name}/`}>{name}</a></h2>
     <IconButton label={`Configure ${name}`} icon="settings" size="sm" data-configure />
   </header>
   <div class="stage">

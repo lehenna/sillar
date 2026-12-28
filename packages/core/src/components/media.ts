@@ -2,7 +2,7 @@
  * Imagen, vídeo y sonido. La reproducción es de la aplicación: los botones
  * solo dicen cuál se pulsó con su "value".
  */
-import { define } from '../component.js';
+import { define, part, use } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
 
@@ -30,8 +30,11 @@ export const TrackRow = define('TrackRow', { title: '', by: '', length: '', curr
   h('div', { 'aria-current': p.current ? 'true' : undefined }, button(p.title, `${p.playLabel} ${p.title}`, 'play'), cover(p.image, 16), h('div', {}, h('b', {}, p.title), p.by && h('span', {}, p.by)), p.length && h('time', {}, p.length)),
   { props: { title: 'Arches', by: 'Sillar', length: '3:12' } });
 
+export const PlaylistRoot = part('Playlist', 'PlaylistRoot', { label: 'Playlist' }, (p) => h('ol', { class: 'sl-playlist', 'aria-label': p.label }, slot()));
+export const PlaylistItem = part('Playlist', 'PlaylistItem', { title: '', by: '', length: '', current: false, playLabel: 'Play' }, (p) =>
+  h('li', { 'aria-current': p.current ? 'true' : undefined }, button(p.title, `${p.playLabel} ${p.title}`, 'play'), h('div', {}, h('b', {}, p.title), p.by && h('span', {}, p.by)), p.length && h('time', {}, p.length), slot()), { props: { title: 'Arches', by: 'Sillar', length: '3:12' }, children: '' });
 export const Playlist = define('Playlist', { tracks, label: 'Playlist', playLabel: 'Play' }, (p) =>
-  h('ol', { 'aria-label': p.label }, p.tracks.map((t) => h('li', { 'aria-current': t.current ? 'true' : undefined }, button(t.title, `${p.playLabel} ${t.title}`, 'play'), h('div', {}, h('b', {}, t.title), t.by && h('span', {}, t.by)), t.length && h('time', {}, t.length)))),
+  use(PlaylistRoot, { label: p.label }, p.tracks.map((t) => use(PlaylistItem, { title: t.title, by: t.by ?? '', length: t.length ?? '', current: t.current ?? false, playLabel: p.playLabel }))),
   { props: { tracks: songs } });
 
 export const MediaControls = define('MediaControls', { playing: false, label: 'Player', previousLabel: 'Previous', nextLabel: 'Next', playLabel: 'Play', pauseLabel: 'Pause' }, (p) =>
@@ -50,9 +53,10 @@ export const EpisodeCard = define('EpisodeCard', { title: '', number: '', date: 
   { props: { title: 'Designing once', number: '#12', date: '2027-01-12', length: '42 min' }, children: 'One component, three frameworks.' });
 
 const shots = [] as { src: string; alt: string; href?: string }[];
-export const ImageGrid = define('ImageGrid', { images: shots, min: '8rem' }, (p) =>
-  h('ul', { style: { '--sl-grid-min': p.min } }, p.images.map((i) => h('li', {}, h('a', { href: i.href ?? i.src }, h('img', { src: i.src, alt: i.alt, loading: 'lazy' }))))),
+export const ImageGridRoot = part('ImageGrid', 'ImageGridRoot', { min: '8rem' }, (p) => h('ul', { class: 'sl-image-grid', style: { '--sl-grid-min': p.min } }, slot()));
+export const ImageGridItem = part('ImageGrid', 'ImageGridItem', { src: '', alt: '', href: '' }, (p) => h('li', {}, h('a', { href: p.href || p.src }, h('img', { src: p.src, alt: p.alt, loading: 'lazy' })), slot()), { props: { src: 'a.png', alt: 'First' }, children: '' });
+export const ImageGrid = define('ImageGrid', { images: shots, min: '8rem' }, (p) => use(ImageGridRoot, { min: p.min }, p.images.map((i) => use(ImageGridItem, { src: i.src, alt: i.alt, href: i.href ?? '' }))),
   { props: { images: [{ src: 'a.png', alt: 'First' }, { src: 'b.png', alt: 'Second' }] } });
-export const Filmstrip = define('Filmstrip', { images: shots, label: 'Pictures' }, (p) =>
-  h('div', { role: 'group', 'aria-label': p.label, tabindex: '0' }, p.images.map((i) => h('img', { src: i.src, alt: i.alt, loading: 'lazy' }))),
+export const FilmstripRoot = part('Filmstrip', 'FilmstripRoot', { label: 'Pictures' }, (p) => h('div', { class: 'sl-filmstrip', role: 'group', 'aria-label': p.label, tabindex: '0' }, slot()));
+export const Filmstrip = define('Filmstrip', { images: shots, label: 'Pictures' }, (p) => use(FilmstripRoot, { label: p.label }, p.images.map((i) => h('img', { src: i.src, alt: i.alt, loading: 'lazy' }))),
   { props: { images: [{ src: 'a.png', alt: 'First' }, { src: 'b.png', alt: 'Second' }] } });

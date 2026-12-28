@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ComboboxList } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ComboboxList>;
+
+const html = await render(ComboboxList, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

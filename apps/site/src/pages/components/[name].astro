@@ -1,0 +1,91 @@
+---
+// La página de un componente: todo sale del registro, así que uno nuevo la tiene sin tocar nada.
+import { Snippet, TableBody, TableCell, TableHead, TableHeader, TableRoot, TableRow, Tabs } from '@sillarui/astro';
+import PropsTable from '../../components/PropsTable.astro';
+import { choicesOf, registry, type Component } from '@sillarui/core';
+import { blockFiles, blocks, components as copyable } from '@sillarui/cli/add';
+import Preview from '../../components/Preview.astro';
+import Site from '../../layouts/Site.astro';
+import { eventsOf } from '../../lib/events.mjs';
+import { sections } from '../../lib/sections';
+import { frameworks, usage } from '../../lib/usage.mjs';
+
+export function getStaticPaths() {
+  return sections.flatMap((section) => section.components.map((component) => ({ params: { name: component.name }, props: { component, section } })));
+}
+
+const { component, section } = Astro.props;
+const { name } = component;
+const events = eventsOf(component);
+
+const slots = [...(component.example.children ? ['default'] : []), ...Object.keys(component.example.slots ?? {})];
+const pieces = (registry as Component[]).filter((item) => item.example.part === name);
+const copies = copyable.includes(name) || blocks.includes(name);
+const copy = copies ? Object.values(blockFiles([name], { framework: 'react', typescript: true }) as Record<string, string>)[0] : '';
+const file = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+---
+
+<Site title={`${name} · Sillar UI`} current={section.id}>
+  <p class="crumb"><a href={section.href}>{section.label}</a></p>
+  <h1>{name}</h1>
+  <div class="component-page">
+    <!-- El configurador escucha en "previews". -->
+    <div class="previews"><Preview component={component} section={section.id} /></div>
+
+    <h2 id="usage">Usage</h2>
+    <Tabs id="usage-tabs" label="Framework" tabs={frameworks.map(([id, label]) => ({ id, label }))}>
+      {frameworks.map(([id, , example]) => <div slot={id}><Snippet file={example} code={usage(component, id)} /></div>)}
+    </Tabs>
+
+    {Object.keys(component.defaults).length > 0 && (
+      <Fragment>
+        <h2 id="props">Props</h2>
+        <PropsTable component={component} />
+      </Fragment>
+    )}
+    <p>It also accepts a class and whatever the element it renders accepts.</p>
+
+    {slots.length > 0 && (
+      <Fragment>
+        <h2 id="slots">Slots</h2>
+        <p>{slots.map((slot) => <code>{slot}</code>)}</p>
+      </Fragment>
+    )}
+
+    {events.length > 0 && (
+      <Fragment>
+        <h2 id="events">Events</h2>
+        <p>Listen with <code>onSlChange</code> in React, <code>@sl-change</code> in Vue or <code>addEventListener</code> elsewhere; the value comes in <code>event.detail</code>.</p>
+        <TableRoot>
+          <TableHeader><TableRow><TableHead>Event</TableHead><TableHead>When, and its detail</TableHead></TableRow></TableHeader>
+          <TableBody>{events.map(([event, text]) => <TableRow><TableCell header><code>{event}</code></TableCell><TableCell>{text}</TableCell></TableRow>)}</TableBody>
+        </TableRoot>
+      </Fragment>
+    )}
+
+    {pieces.length > 0 && (
+      <Fragment>
+        <h2 id="pieces">Pieces</h2>
+        <p>Arrange them yourself when the props are not enough.</p>
+        {pieces.map((piece) => (
+          <section class="piece">
+            <h3 id={piece.name}><code>{piece.name}</code></h3>
+            {Object.keys(piece.defaults).length > 0 && <PropsTable component={piece} />}
+          </section>
+        ))}
+      </Fragment>
+    )}
+
+    {copies && (
+      <Fragment>
+        <h2 id="copy">Copy it</h2>
+        <p>You do not need this to use it. To change how it is put together, take the code into your application.</p>
+        <Snippet file="Terminal" code={`npx sillarui add ${file}`} />
+        <details class="copy-source">
+          <summary>What it writes in React</summary>
+          <Snippet file={`${file}.tsx`} code={copy} />
+        </details>
+      </Fragment>
+    )}
+  </div>
+</Site>

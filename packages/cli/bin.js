@@ -4,13 +4,13 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { add, blocks } from './add.js';
+import { add, blocks, components } from './add.js';
 import { audit, files, frameworks, themeFiles } from './index.js';
-import { init } from './init.js';
+import { detectFramework, init } from './init.js';
 import { stylesFor } from './styles.js';
 
-const usage = `sillarui init [--theme <file or code>] [--framework <name>] [--out <folder>] [--no-install] [--force]
-sillarui add <block...> --out <folder> [--force]
+const usage = `sillarui init [--theme <file or code>] [--framework <name>] [--out <folder>] [--no-install] [--no-plugin] [--force]
+sillarui add <component or block...> [--out <folder>] [--framework <name>] [--force]
 sillarui styles <folder or file...> --out <file>
 sillarui theme <file or code> --out <folder> [--react] [--vue] [--astro]
 sillarui generate <module> --out <folder> [--react] [--vue] [--astro] [--from <specifier>]
@@ -23,11 +23,11 @@ function fail(message) {
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { out: { type: 'string' }, from: { type: 'string' }, css: { type: 'string', multiple: true }, theme: { type: 'string' }, framework: { type: 'string' }, force: { type: 'boolean' }, 'no-install': { type: 'boolean' }, react: { type: 'boolean' }, vue: { type: 'boolean' }, astro: { type: 'boolean' } },
+  options: { out: { type: 'string' }, from: { type: 'string' }, css: { type: 'string', multiple: true }, theme: { type: 'string' }, framework: { type: 'string' }, force: { type: 'boolean' }, 'no-install': { type: 'boolean' }, 'no-plugin': { type: 'boolean' }, react: { type: 'boolean' }, vue: { type: 'boolean' }, astro: { type: 'boolean' } },
 });
 const [command, entry] = positionals;
 if (!['init', 'add', 'styles', 'generate', 'audit', 'theme'].includes(command)) fail(usage);
-if (command !== 'init' && !entry) fail(command === 'add' ? `${usage}\n\nBlocks: ${blocks.join(', ')}` : usage);
+if (command !== 'init' && !entry) fail(command === 'add' ? `${usage}\n\nComponents: ${components.join(', ')}\nBlocks: ${blocks.join(', ')}` : usage);
 
 function write(folder, output) {
   for (const [file, content] of Object.entries(output)) {
@@ -43,13 +43,15 @@ const read = (source) => (source && existsSync(source) ? readFileSync(source, 'u
 
 if (command === 'init') {
   try {
-    const done = init(process.cwd(), { theme: read(values.theme), framework: values.framework, out: values.out, force: values.force });
+    const done = init(process.cwd(), { theme: read(values.theme), framework: values.framework, out: values.out, force: values.force, plugin: !values['no-plugin'] });
     console.log(`Theme written (${done.files.join(', ')})${done.entry ? ` and imported in ${done.entry}` : ''}.`);
+    if (done.plugin) console.log(`Unused styles are now left out of every build (${done.plugin}).`);
     for (const note of done.notes) console.log(note);
-    const [manager, ...args] = done.install;
-    if (values['no-install']) console.log(`Install: ${done.install.join(' ')}`);
-    // Con shell: en Windows los gestores son archivos .cmd. Los argumentos son fijos.
-    else if (spawnSync(done.install.join(' '), { stdio: 'inherit', shell: true }).status !== 0) fail(`Could not install with ${manager} ${args.join(' ')}`);
+    for (const command of [done.install, done.devInstall].filter(Boolean)) {
+      if (values['no-install']) console.log(`Install: ${command.join(' ')}`);
+      // Con shell: en Windows los gestores son archivos .cmd. Los argumentos son fijos.
+      else if (spawnSync(command.join(' '), { stdio: 'inherit', shell: true }).status !== 0) fail(`Could not install with ${command.join(' ')}`);
+    }
   } catch (error) {
     fail(error.message);
   }
@@ -57,11 +59,11 @@ if (command === 'init') {
 }
 
 if (command === 'add') {
-  if (!values.out) fail(usage);
   try {
-    const written = add(positionals.slice(1), values.out, { force: values.force });
-    console.log(`${written.join(', ')} written to ${values.out}`);
-    console.log(`For your framework: npx sillarui generate ${join(values.out, written[0])} --out ${values.out}/ui --react`);
+    const project = existsSync('package.json') ? JSON.parse(readFileSync('package.json', 'utf8')) : {};
+    const out = values.out ?? join(existsSync('src') ? 'src' : '', 'components/ui');
+    const written = add(positionals.slice(1), out, { force: values.force, framework: values.framework ?? detectFramework(project), typescript: existsSync('tsconfig.json') });
+    console.log(`${written.join(', ')} written to ${out}`);
   } catch (error) {
     fail(error.message);
   }

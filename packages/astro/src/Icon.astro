@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Icon } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Icon>;
+
+const html = await render(Icon, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

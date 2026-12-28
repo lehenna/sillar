@@ -50,6 +50,9 @@ importers:
       '@sillarui/astro':
         specifier: workspace:*
         version: link:../../packages/astro
+      '@sillarui/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@sillarui/core':
         specifier: workspace:*
         version: link:../../packages/core

@@ -9,7 +9,7 @@ Every frontend and app follows these, not only this library.
 5. **Icons help.** Use them to explain. When the icon says it all, drop the text and keep the accessible name.
 6. **Color.** Use accents on kickers, chips, markers, borders and hovers so a view never looks flat. Color never carries meaning alone.
 7. **Smooth motion.** Animate `transform` and `opacity`. Every app lets people keep only the minimum, and the system setting is honored.
-8. **Feedback.** Hover, focus, press and ripple on what can be pressed. Sounds for events, toasts, alerts and windows, on by default at low volume; people can turn them up or off.
+8. **Feedback.** Hover, focus, press and ripple on what can be pressed. Sounds for events, toasts, alerts and windows, on by default at medium volume; people can turn them up or off.
 9. **Shared plumbing.** Translation, preferences (theme, contrast, motion, sound) and sessions come from the shared packages.
 10. **Customizable.** Every effect, sound, animation and measure can be changed or turned off without editing the library.
 11. **Windows with identity.** Dialogs, drawers and confirmations have their own entrance, effects and sounds. Dialogs can be moved and resized, stay on screen and work from the keyboard; small screens turn this off.

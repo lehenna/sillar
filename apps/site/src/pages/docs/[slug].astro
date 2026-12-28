@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../lib/guides';
+
+export function getStaticPaths() {
+  return guides.map((guide, at) => ({ params: { slug: guide.slug }, props: { guide, previous: guides[at - 1], next: guides[at + 1] } }));
+}
+
+const { guide, previous, next } = Astro.props;
+---
+
+<Site title={`${guide.title} · Sillar UI`} current={guide.slug}>
+  <article class="guide sl-prose">
+    {guide.headings.length > 1 && (
+      <nav class="guide-contents" aria-label="On this page">
+        <ul>{guide.headings.map((heading) => <li><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <Fragment set:html={guide.content} />
+  </article>
+  <nav class="guide-steps" aria-label="Guides">
+    {previous && <a href={previous.href}>← {previous.title}</a>}
+    {next && <a class="guide-next" href={next.href}>{next.title} →</a>}
+  </nav>
+</Site>

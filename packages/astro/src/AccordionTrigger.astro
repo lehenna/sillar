@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { AccordionTrigger } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof AccordionTrigger>;
+
+const html = await render(AccordionTrigger, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

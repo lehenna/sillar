@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ContextMenuRoot } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof ContextMenuRoot>;
+
+const html = await render(ContextMenuRoot, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DropdownMenuTrigger } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof DropdownMenuTrigger>;
+
+const html = await render(DropdownMenuTrigger, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

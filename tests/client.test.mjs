@@ -14,6 +14,8 @@ const { createRoot } = await import('react-dom/client');
 const { createApp, h, nextTick } = await import('vue');
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
+// Una pieza suelta (una fila sin tabla) no es HTML válido: se monta dentro de su conjunto.
+const wholes = registry.filter((c) => !c.example.part);
 const propsOf = ({ name, example, usesId }) => (usesId ? { ...example.props, id: `demo-${name}` } : { ...example.props });
 const host = () => {
   document.body.innerHTML = '<div></div>';
@@ -22,14 +24,14 @@ const host = () => {
 
 test('react mounts every component without warnings', async () => {
   const root = createRoot(host());
-  await act(async () => root.render(registry.map((c) => createElement(react[c.name], { key: c.name, ...propsOf(c), slots: c.example.slots }, c.example.children))));
+  await act(async () => root.render(wholes.map((c) => createElement(react[c.name], { key: c.name, ...propsOf(c), slots: c.example.slots }, c.example.children))));
   await act(async () => root.unmount());
   assert.deepEqual(messages.splice(0), []);
 });
 
 test('vue mounts every component without warnings', async () => {
   const slots = ({ example }) => Object.fromEntries(Object.entries({ ...example.slots, ...(example.children && { default: example.children }) }).map(([name, text]) => [name, () => text]));
-  const app = createApp({ render: () => registry.map((c) => h(vue[c.name], propsOf(c), slots(c))) });
+  const app = createApp({ render: () => wholes.map((c) => h(vue[c.name], propsOf(c), slots(c))) });
   app.mount(host());
   await nextTick();
   app.unmount();

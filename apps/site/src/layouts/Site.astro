@@ -5,6 +5,7 @@ import '../site.css';
 import Configurator from '../components/Configurator.astro';
 import SavedTheme from '../components/SavedTheme.astro';
 import { paths } from '@sillarui/core';
+import { guides } from '../lib/guides';
 import { root, sections } from '../lib/sections';
 
 interface Props {
@@ -13,7 +14,10 @@ interface Props {
 }
 
 const { title, current } = Astro.props;
-const search = sections.flatMap((s) => s.components.map((c) => ({ label: `${c.name} · ${s.label}`, href: `${s.href}#${c.name}` })));
+const search = [
+  ...guides.map((guide) => ({ label: `${guide.title} · Guide`, href: guide.href })),
+  ...sections.flatMap((s) => s.components.map((c) => ({ label: `${c.name} · ${s.label}`, href: `${root}components/${c.name}/` }))),
+];
 ---
 
 <!doctype html>
@@ -29,10 +33,19 @@ const search = sections.flatMap((s) => s.components.map((c) => ({ label: `${c.na
       <div slot="header" class="brand">
         <a href={root}>Sillar UI</a>
         <a class="brand-link" href={`${root}demo/`}>Demo</a>
-        <DialogTrigger variant="outline" size="sm" target="search">Search · Ctrl K</DialogTrigger>
+        <DialogTrigger variant="outline" size="sm" target="search">Search<span class="shortcut">· Ctrl K</span></DialogTrigger>
         <ThemeToggle />
       </div>
       <nav slot="nav" aria-label="Sections">
+        <h2 class="nav-title">Guides</h2>
+        <ul class="section-links">
+          {guides.map((guide) => (
+            <li>
+              <a href={guide.href} aria-current={guide.slug === current ? 'page' : undefined}><span>{guide.title}</span></a>
+            </li>
+          ))}
+        </ul>
+        <h2 class="nav-title">Components</h2>
         <ul class="section-links">
           {sections.map((s) => (
             <li>
