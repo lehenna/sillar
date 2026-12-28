@@ -2,12 +2,16 @@
 import { define, use, type Example } from '../component.js';
 import { h, region, slot, type Child } from '../node.js';
 import { Button } from './actions.js';
-import { ArticleCard, ContactForm, SubscribeForm, UserCard, type Metric } from './blocks.js';
-import { FeatureCard, Gallery, Price, Stat, Testimonial, Timeline, type Entry } from './data.js';
+import { ArticleCard, ChartCard, ContactForm, StatGrid, SubscribeForm, UserCard, type Metric } from './blocks.js';
+import { Agenda, Changelog, ComparisonTable, FeatureCard, FileList, Gallery, KanbanBoard, Leaderboard, Price, ProjectCard, Stat, Testimonial, Timeline, type Entry } from './data.js';
 import { Grid, Masonry } from './layout.js';
 import { Accordion } from './navigation.js';
+import { ProductCard, ReviewCard } from './commerce.js';
+import { AlbumCard, EpisodeCard, VideoCard } from './media.js';
+import { Achievement, EventCard, FollowCard, JobRow, Post } from './social.js';
+import { ApiEndpoint, PackageTabs, Requirements, UptimeBar } from './docs.js';
 import { stateful, states, type States } from './states.js';
-import { Kicker, Lead } from './typography.js';
+import { Glossary, Kicker, Lead } from './typography.js';
 
 const intro = { eyebrow: '', title: '', text: '', align: 'start' as 'start' | 'center' };
 type Intro = typeof intro;
@@ -127,3 +131,103 @@ export const ContactSection = section('ContactSection', { action: '', busy: fals
 export const NewsletterSection = section('NewsletterSection', { action: '', align: 'center' as Intro['align'], busy: false, error: '', success: '', errors: {} as Record<string, string> }, (p, id) => use(SubscribeForm, { id: `${id}-news`, action: p.action, busy: p.busy, error: p.error, success: p.success, errors: p.errors }), {
   props: { id: 'news-section', title: 'Stay up to date' },
 });
+
+export const ChangelogSection = listing(
+  'ChangelogSection',
+  { releases: [] as { version: string; date: string; changes: string[] }[] },
+  (p) => p.releases,
+  (p) => use(Changelog, { releases: p.releases }),
+  { props: { title: 'What is new', releases: [{ version: '1.2.0', date: '2027-01-12', changes: ['Charts'] }] } },
+);
+
+export const ComparisonSection = listing(
+  'ComparisonSection',
+  { plans: [] as string[], features: [] as { name: string; values: (string | boolean)[] }[] },
+  (p) => p.features,
+  (p) => use(ComparisonTable, { plans: p.plans, features: p.features }),
+  { props: { title: 'Compare plans', plans: ['Free', 'Pro'], features: [{ name: 'Support', values: [false, true] }] } },
+);
+
+export const ScheduleSection = listing(
+  'ScheduleSection',
+  { days: [] as { day: string; events: { time: string; title: string; place?: string }[] }[] },
+  (p) => p.days,
+  (p) => use(Grid, { min: '16rem' }, p.days.map((d) => h('div', {}, h('h3', {}, d.day), use(Agenda, { events: d.events, label: d.day })))),
+  { props: { title: 'Program', days: [{ day: 'Friday', events: [{ time: '10:00', title: 'Opening' }] }, { day: 'Saturday', events: [{ time: '11:00', title: 'Workshops' }] }] } },
+);
+
+export const DashboardSection = listing(
+  'DashboardSection',
+  { stats: [] as Metric[], charts: [] as { title: string; kind?: 'columns' | 'bars' | 'line' | 'area' | 'donut'; data: { label: string; value: number }[] }[] },
+  (p) => [...p.stats, ...p.charts],
+  (p) => h('div', { class: 'sl-fields' }, p.stats.length > 0 && use(StatGrid, { stats: p.stats }), use(Grid, { min: '18rem' }, p.charts.map((c) => use(ChartCard, { ...c })))),
+  { props: { title: 'Overview', stats: [{ label: 'Users', value: '1,204' }], charts: [{ title: 'Visits', data: [{ label: 'Mon', value: 30 }, { label: 'Tue', value: 52 }] }] } },
+);
+
+export const DownloadSection = listing(
+  'DownloadSection',
+  { files: [] as { name: string; size?: string; href?: string }[] },
+  (p) => p.files,
+  (p) => use(FileList, { files: p.files }),
+  { props: { title: 'Downloads', files: [{ name: 'sillarui.zip', size: '2 MB', href: '#' }] } },
+);
+
+export const RankingSection = listing(
+  'RankingSection',
+  { people: [] as { name: string; value?: string }[] },
+  (p) => p.people,
+  (p) => use(Leaderboard, { items: p.people }),
+  { props: { title: 'Top players', people: [{ name: 'Ada', value: '1,240' }, { name: 'Grace', value: '1,105' }] } },
+);
+
+const tiles = <T>(name: string, list: T[], card: (item: T) => Child, title: string, min = '15rem') =>
+  listing(name, { items: [] as T[] }, (p) => p.items, (p) => use(Grid, { min }, p.items.map(card)), { props: { title, items: list } });
+
+export const ProductSection = tiles('ProductSection', [{ title: 'Notebook', price: '$9' }, { title: 'Pen', price: '$2' }], (item) => use(ProductCard, { ...item }), 'Shop');
+export const ReviewsSection = tiles('ReviewsSection', [{ author: 'Ada', text: 'Great.', rating: 5 }, { author: 'Grace', text: 'Solid.', rating: 4 }], ({ text, ...review }) => use(ReviewCard, { ...review }, text), 'Reviews');
+export const VideoSection = tiles('VideoSection', [{ title: 'Getting started', length: '4:10' }, { title: 'Theming', length: '6:25' }], (item) => use(VideoCard, { ...item }), 'Videos');
+export const AlbumSection = tiles('AlbumSection', [{ title: 'Quarry', by: 'Sillar' }, { title: 'Arches', by: 'Sillar' }], (item) => use(AlbumCard, { ...item }), 'Albums', '10rem');
+
+export const EpisodeSection = listing(
+  'EpisodeSection',
+  { episodes: [] as { title: string; text: string; number?: string; date?: string; length?: string }[] },
+  (p) => p.episodes,
+  (p) => h('div', { class: 'sl-fields' }, p.episodes.map(({ text, ...episode }) => use(EpisodeCard, { ...episode }, text))),
+  { props: { title: 'Episodes', episodes: [{ title: 'Designing once', text: 'One source.', number: '#12' }] } },
+);
+
+export const GlossarySection = listing(
+  'GlossarySection',
+  { terms: [] as { term: string; meaning: string }[] },
+  (p) => p.terms,
+  (p) => use(Glossary, { terms: p.terms }),
+  { props: { title: 'Glossary', terms: [{ term: 'Token', meaning: 'A named design value.' }] } },
+);
+
+export const EventsSection = tiles('EventsSection', [{ title: 'Community night', day: '14', month: 'Jan' }], (item) => use(EventCard, { ...item }), 'Events', '18rem');
+export const AchievementSection = tiles('AchievementSection', [{ title: 'First release', unlocked: true }, { title: 'Ten themes' }], (item) => use(Achievement, { ...item }), 'Achievements', '14rem');
+export const ShowcaseSection = tiles('ShowcaseSection', [{ title: 'Blobgate', tags: ['go'] }], (item) => use(ProjectCard, { ...item }), 'Built with it');
+export const CommunitySection = tiles('CommunitySection', [{ author: 'Ada', text: 'Shipped with it.' }], ({ text, ...post }: { author: string; text: string; time?: string }) => use(Post, { ...post }, text), 'Community', '18rem');
+export const PeopleSection = tiles('PeopleSection', [{ name: 'Ada', handle: '@ada' }, { name: 'Grace', handle: '@grace' }], (item) => use(FollowCard, { ...item }), 'People to follow', '16rem');
+
+const stacked = <T>(name: string, list: T[], row: (item: T) => Child, title: string) =>
+  listing(name, { items: [] as T[] }, (p) => p.items, (p) => h('div', { class: 'sl-fields' }, p.items.map(row)), { props: { title, items: list } });
+
+export const JobsSection = stacked('JobsSection', [{ title: 'Frontend engineer', place: 'Remote' }], (item) => use(JobRow, { ...item }), 'Open roles');
+export const ApiSection = stacked('ApiSection', [{ method: 'GET' as const, path: '/api/themes', summary: 'List themes' }, { method: 'POST' as const, path: '/api/themes', summary: 'Create one' }], (item) => use(ApiEndpoint, { ...item }), 'API');
+export const StatusSection = stacked('StatusSection', [{ name: 'API', uptime: '99.9%', days: ['up', 'slow', 'up'] as ('up' | 'slow' | 'down')[] }], (item) => use(UptimeBar, { ...item }), 'Status');
+
+export const InstallSection = section(
+  'InstallSection',
+  { packageName: '', requirements: [] as string[] },
+  (p, id) => h('div', { class: 'sl-fields' }, p.requirements.length > 0 && use(Requirements, { items: p.requirements }), p.packageName && use(PackageTabs, { id: `${id}-install`, name: p.packageName }), slot()),
+  { props: { id: 'install-section', title: 'Install', packageName: '@sillarui/react', requirements: ['Node 22 or newer'] } },
+);
+
+export const RoadmapSection = listing(
+  'RoadmapSection',
+  { columns: [] as { title: string; cards: { title: string; text?: string }[] }[] },
+  (p) => p.columns,
+  (p) => use(KanbanBoard, { columns: p.columns }),
+  { props: { title: 'Roadmap', columns: [{ title: 'Next', cards: [{ title: 'Maps' }] }, { title: 'Done', cards: [{ title: 'Charts' }] }] } },
+);

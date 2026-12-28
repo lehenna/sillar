@@ -153,3 +153,19 @@ export const SaveBar = define(
     use(Button, { variant: 'ghost', type: 'reset' }, p.discardLabel), use(Button, { variant: 'accent', type: 'submit', busy: p.busy }, p.saveLabel))),
   {},
 );
+
+export const SocialButtons = define('SocialButtons', { providers: [] as { id: string; label: string; icon?: string; href?: string }[], text: 'Continue with', label: 'Other ways to sign in' }, (p) =>
+  h('div', { role: 'group', 'aria-label': p.label }, p.providers.map((provider) => h(provider.href ? 'a' : 'button', { class: 'sl-button', 'data-variant': 'outline', type: provider.href ? undefined : 'button', href: provider.href, value: provider.href ? undefined : provider.id }, icon(provider.icon ?? 'external', 16), `${p.text} ${provider.label}`))),
+  { props: { providers: [{ id: 'github', label: 'GitHub', icon: 'code' }, { id: 'email', label: 'email', icon: 'mail' }] } });
+export const VoteButtons = define('VoteButtons', { score: 0, vote: 0 as -1 | 0 | 1, label: 'Vote', upLabel: 'Vote up', downLabel: 'Vote down' }, (p) =>
+  h('div', { role: 'group', 'aria-label': p.label }, h('button', { type: 'button', value: 'up', 'aria-pressed': p.vote === 1 ? 'true' : 'false', 'aria-label': p.upLabel }, icon('arrowUp', 16)), h('b', {}, p.score), h('button', { type: 'button', value: 'down', class: 'sl-down', 'aria-pressed': p.vote === -1 ? 'true' : 'false', 'aria-label': p.downLabel }, icon('arrowUp', 16))),
+  { props: { score: 42, vote: 1 } });
+export const ReactionBar = define('ReactionBar', { reactions: [] as { id: string; emoji: string; label: string; count: number; mine?: boolean }[], label: 'Reactions' }, (p) =>
+  h('div', { role: 'group', 'aria-label': p.label }, p.reactions.map((r) => h('button', { type: 'button', value: r.id, 'aria-pressed': r.mine ? 'true' : 'false', 'aria-label': `${r.label} ${r.count}` }, h('span', { 'aria-hidden': 'true' }, r.emoji), r.count))),
+  { props: { reactions: [{ id: 'like', emoji: '👍', label: 'Like', count: 4, mine: true }, { id: 'party', emoji: '🎉', label: 'Party', count: 2 }] } });
+export const QuickActions = define('QuickActions', { actions: [] as { id: string; label: string; icon: string; href?: string }[], label: 'Quick actions' }, (p) =>
+  h('div', { role: 'group', 'aria-label': p.label }, p.actions.map((a) => h(a.href ? 'a' : 'button', { type: a.href ? undefined : 'button', href: a.href, value: a.href ? undefined : a.id }, icon(a.icon, 22), h('span', {}, a.label)))),
+  { props: { actions: [{ id: 'new', label: 'New', icon: 'plus' }, { id: 'upload', label: 'Upload', icon: 'upload' }, { id: 'share', label: 'Share', icon: 'link' }] } });
+export const LoadMoreButton = define('LoadMoreButton', { button: 'Load more', busy: false, busyLabel: 'Loading', shown: 0, total: 0 }, (p) =>
+  h('div', {}, p.total > 0 && h('small', {}, `${p.shown} / ${p.total}`), h('button', { type: 'button', class: 'sl-button', 'data-variant': 'outline', 'aria-busy': p.busy ? 'true' : undefined, disabled: p.busy || undefined, $rest: true }, p.busy ? p.busyLabel : p.button)),
+  { props: { shown: 20, total: 84 } });

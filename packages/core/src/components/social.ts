@@ -1,0 +1,60 @@
+/*
+ * Lo que la gente publica y comenta. Los botones avisan con su "value"; quién
+ * puede qué y qué se guarda es de la aplicación.
+ */
+import { define, use } from '../component.js';
+import { icon } from '../icons.js';
+import { h, region, slot, type Child } from '../node.js';
+import { Avatar } from './data.js';
+
+export interface Reply {
+  author: string;
+  text: string;
+  time?: string;
+}
+const replies = [] as Reply[];
+const talk: Reply[] = [{ author: 'Ada', text: 'This reads well.', time: '2 h' }, { author: 'Grace', text: 'Agreed, ship it.', time: '1 h' }];
+const face = (name: string, src = '') => use(Avatar, { name, src, size: 'sm' });
+const act = (value: string, name: string, ...content: Child[]) => h('button', { type: 'button', value }, icon(name, 14), content);
+const byline = (author: string, time: string) => h('p', { class: 'sl-byline' }, h('b', {}, author), time && h('time', {}, time));
+
+export const Comment = define('Comment', { author: '', time: '', src: '', replyLabel: 'Reply' }, (p) =>
+  h('article', {}, face(p.author, p.src), h('div', {}, byline(p.author, p.time), h('div', {}, slot()), act('reply', 'mail', p.replyLabel))),
+  { props: { author: 'Ada', time: '2 h' }, children: 'This reads well.' });
+export const CommentThread = define('CommentThread', { comments: replies, label: 'Comments' }, (p) =>
+  h('section', { 'aria-label': p.label }, p.comments.map((c) => use(Comment, { author: c.author, time: c.time ?? '' }, c.text)), slot()),
+  { props: { comments: talk } });
+export const Composer = define('Composer', { author: '', action: '', label: 'Write something', button: 'Publish', name: 'text' }, (p, id) =>
+  h('form', { method: 'post', action: p.action || undefined, $rest: true }, p.author && face(p.author), h('div', {}, h('textarea', { class: 'sl-control', id, name: p.name, rows: 3, 'aria-label': p.label, placeholder: p.label, required: true }), h('div', { class: 'sl-actions' }, slot(), h('button', { type: 'submit', class: 'sl-button', 'data-variant': 'accent', 'data-size': 'sm' }, p.button)))),
+  { props: { id: 'composer', author: 'Ada' } });
+export const Post = define('Post', { author: '', time: '', src: '', likes: 0, comments: 0, liked: false, likeLabel: 'Like', commentLabel: 'Comment', shareLabel: 'Share' }, (p) =>
+  h('article', {}, h('header', {}, face(p.author, p.src), byline(p.author, p.time)), h('div', {}, slot()), region('media', 'div', { class: 'sl-post-media' }),
+    h('footer', {}, h('button', { type: 'button', value: 'like', 'aria-pressed': p.liked ? 'true' : 'false', 'aria-label': `${p.likeLabel} ${p.likes}` }, icon('heart', 14), p.likes), h('button', { type: 'button', value: 'comment', 'aria-label': `${p.commentLabel} ${p.comments}` }, icon('mail', 14), p.comments), act('share', 'link', p.shareLabel))),
+  { props: { author: 'Ada', time: '2 h', likes: 12, comments: 3 }, children: 'Shipped the new charts today.' });
+export const FollowCard = define('FollowCard', { name: '', handle: '', src: '', following: false, followLabel: 'Follow', followingLabel: 'Following' }, (p) =>
+  h('div', {}, use(Avatar, { name: p.name, src: p.src }), h('div', {}, h('b', {}, p.name), p.handle && h('span', {}, p.handle)), h('button', { type: 'button', class: 'sl-button', 'data-variant': p.following ? 'outline' : 'accent', 'data-size': 'sm', value: p.handle || p.name }, p.following ? p.followingLabel : p.followLabel)),
+  { props: { name: 'Grace', handle: '@grace' } });
+export const Mention = define('Mention', { name: '', href: '#' }, (p) => h('a', { href: p.href }, `@${p.name}`), { props: { name: 'ada' } });
+export const OnlineList = define('OnlineList', { people: [] as { name: string; status?: 'online' | 'away' | 'offline'; src?: string }[], label: 'Who is here', onlineLabel: 'Online', awayLabel: 'Away', offlineLabel: 'Offline' }, (p) => {
+  const names = { online: p.onlineLabel, away: p.awayLabel, offline: p.offlineLabel };
+  return h('ul', { 'aria-label': p.label }, p.people.map((person) => h('li', { 'data-status': person.status ?? 'online' }, face(person.name, person.src), h('span', {}, person.name), h('small', {}, names[person.status ?? 'online']))));
+}, { props: { people: [{ name: 'Ada' }, { name: 'Grace', status: 'away' }, { name: 'Alan', status: 'offline' }] } });
+export const Poll = define('Poll', { question: '', options: [] as { id: string; label: string; votes: number }[], voted: '', name: 'poll', votesLabel: 'votes' }, (p) => {
+  const all = p.options.reduce((n, o) => n + o.votes, 0);
+  return h('fieldset', { $rest: true }, h('legend', {}, p.question), p.options.map((o) => {
+    const part = all ? Math.round((o.votes / all) * 100) : 0;
+    return h('label', { style: { '--sl-value': p.voted ? part : 0 } }, h('input', { type: 'radio', name: p.name, value: o.id, checked: o.id === p.voted || undefined }), h('span', {}, o.label), p.voted && h('b', {}, `${part}%`));
+  }), h('small', {}, `${all} ${p.votesLabel}`));
+}, { props: { question: 'Next component?', voted: 'charts', options: [{ id: 'charts', label: 'Charts', votes: 12 }, { id: 'maps', label: 'Maps', votes: 5 }] } });
+export const ShareLinks = define('ShareLinks', { links: [] as { label: string; href: string; icon?: string }[], label: 'Share' }, (p) =>
+  h('nav', { 'aria-label': p.label }, p.links.map((l) => h('a', { href: l.href, 'aria-label': l.label, 'data-tip': l.label, rel: 'noreferrer', target: '_blank' }, icon(l.icon ?? 'external', 18)))),
+  { props: { links: [{ label: 'Website', href: 'https://example.com', icon: 'globe' }, { label: 'Email', href: 'mailto:a@example.com', icon: 'mail' }] } });
+export const Achievement = define('Achievement', { title: '', text: '', icon: 'star', unlocked: false, lockedLabel: 'Locked' }, (p) =>
+  h('div', { 'data-unlocked': p.unlocked ? 'true' : undefined }, h('i', {}, icon(p.unlocked ? p.icon : 'lock', 22)), h('div', {}, h('b', {}, p.title), p.text && h('span', {}, p.text), !p.unlocked && h('small', {}, p.lockedLabel))),
+  { props: { title: 'First release', text: 'Publish a version.', unlocked: true } });
+export const EventCard = define('EventCard', { title: '', day: '', month: '', place: '', href: '#' }, (p) =>
+  h('article', {}, h('time', {}, h('b', {}, p.day), h('span', {}, p.month)), h('div', {}, h('h3', {}, h('a', { href: p.href }, p.title)), p.place && h('p', {}, p.place)), region('actions', 'div', { class: 'sl-actions' })),
+  { props: { title: 'Community night', day: '14', month: 'Jan', place: 'Arequipa' } });
+export const JobRow = define('JobRow', { title: '', place: '', kind: '', href: '#' }, (p) =>
+  h('a', { href: p.href }, h('b', {}, p.title), h('span', {}, [p.place, p.kind].filter(Boolean).join(' · ')), icon('arrowRight', 16)),
+  { props: { title: 'Frontend engineer', place: 'Remote', kind: 'Full time' } });

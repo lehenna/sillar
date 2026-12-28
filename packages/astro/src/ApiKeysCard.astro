@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ApiKeysCard } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ApiKeysCard>;
+
+const html = await render(ApiKeysCard, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

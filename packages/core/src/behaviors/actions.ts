@@ -99,7 +99,8 @@ export const fullscreen: Behavior = (root) => {
   s.on(root, 'click', () => {
     if (document.fullscreenElement) return void document.exitFullscreen();
     const target = (root.dataset.target && document.getElementById(root.dataset.target)) || document.documentElement;
-    void target.requestFullscreen?.();
+    // El navegador puede negarlo (un marco sin permiso): el botón se queda como estaba.
+    target.requestFullscreen?.().catch(() => {});
   });
   s.on(document, 'fullscreenchange', () => {
     const on = Boolean(document.fullscreenElement);

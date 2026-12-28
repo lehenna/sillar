@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TermsCheck } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TermsCheck>;
+
+const html = await render(TermsCheck, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

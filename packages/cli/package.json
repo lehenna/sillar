@@ -1,6 +1,6 @@
 {
   "name": "@sillarui/cli",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
   "type": "module",
   "description": "Framework files and checks for components of your own",
@@ -30,7 +30,9 @@
     "bin.js",
     "add.js",
     "init.js",
-    "blocks.js"
+    "blocks.js",
+    "styles.js",
+    "classes.js"
   ],
   "dependencies": {
     "@sillarui/core": "workspace:^"

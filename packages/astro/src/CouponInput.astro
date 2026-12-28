@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { CouponInput } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof CouponInput>;
+
+const html = await render(CouponInput, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

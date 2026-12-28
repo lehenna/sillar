@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { EventCard } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof EventCard>;
+
+const html = await render(EventCard, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

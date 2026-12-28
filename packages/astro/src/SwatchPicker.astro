@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { SwatchPicker } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof SwatchPicker>;
+
+const html = await render(SwatchPicker, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

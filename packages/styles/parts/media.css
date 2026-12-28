@@ -1,0 +1,44 @@
+@layer sillarui.components {
+  .sl-video-embed iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: var(--sl-radius); background: var(--sl-color-surface-2); }
+  .sl-video-card > a { position: relative; display: block; overflow: hidden; border-radius: var(--sl-radius); color: inherit; }
+  .sl-video-card > a > :is(img, .sl-placeholder) { display: grid; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .sl-video-card > a > span { position: absolute; inset: 0; display: grid; place-content: center; }
+  .sl-video-card > a > span svg { box-sizing: content-box; padding: 0.75rem; border-radius: 50%; background: var(--sl-color-accent); color: var(--sl-color-on-accent); }
+  .sl-video-card time { position: absolute; right: 0.5rem; bottom: 0.5rem; border-radius: 0.375rem; padding: 0.125rem 0.375rem; background: var(--sl-color-surface); font: 700 0.6875rem var(--sl-font-mono); }
+  .sl-video-card h3 { margin: 0.5rem 0 0; font: 700 0.9375rem var(--sl-font-display); }
+  .sl-video-card p { margin: 0; color: var(--sl-color-muted); font-size: 0.8125rem; }
+
+  :is(.sl-track-row, .sl-playlist li) { display: flex; align-items: center; gap: 0.75rem; border-radius: var(--sl-radius-sm); padding: 0.375rem 0.5rem; }
+  :is(.sl-track-row, .sl-playlist li)[aria-current] { background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent); }
+  :is(.sl-track-row, .sl-playlist li) > div { display: grid; flex: 1; min-width: 0; font-size: 0.875rem; }
+  :is(.sl-track-row, .sl-playlist li) > div > span { color: var(--sl-color-muted); font-size: 0.8125rem; }
+  :is(.sl-track-row, .sl-playlist li) > time { color: var(--sl-color-muted); font: 0.75rem var(--sl-font-mono); }
+  .sl-track-row > :is(img, .sl-placeholder) { width: 2.5rem; height: 2.5rem; border-radius: var(--sl-radius-sm); object-fit: cover; }
+  .sl-playlist { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; }
+
+  :is(.sl-track-row, .sl-playlist li, .sl-episode-card) > button, .sl-media-controls button { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  :is(.sl-track-row, .sl-playlist li, .sl-episode-card) > button:hover, .sl-media-controls button:hover { background: var(--sl-color-surface-2); }
+  .sl-media-controls { display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+  .sl-media-controls button[data-main], .sl-episode-card > button { background: var(--sl-color-accent); color: var(--sl-color-on-accent); }
+  .sl-media-controls button[data-main]:hover, .sl-episode-card > button:hover { background: var(--sl-color-accent); filter: brightness(1.08); }
+
+  .sl-now-playing { display: flex; gap: 1rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); padding: 0.875rem; background: var(--sl-color-surface); }
+  .sl-now-playing > :is(img, .sl-placeholder) { width: 4.5rem; height: 4.5rem; border-radius: var(--sl-radius-sm); object-fit: cover; }
+  .sl-now-playing > div { display: grid; flex: 1; gap: 0.125rem; min-width: 0; font-size: 0.875rem; }
+  .sl-now-playing > div > span { color: var(--sl-color-muted); }
+  .sl-track-time { display: flex; align-items: center; gap: 0.5rem; font: 0.6875rem var(--sl-font-mono); }
+  .sl-track-time > div { flex: 1; height: 0.25rem; border-radius: 999px; background: linear-gradient(90deg, var(--sl-color-accent) calc(var(--sl-value) * 1%), var(--sl-color-surface-2) 0); }
+
+  .sl-album-card { display: grid; gap: 0.25rem; color: inherit; font-size: 0.875rem; text-decoration: none; }
+  .sl-album-card > :is(img, .sl-placeholder) { width: 100%; aspect-ratio: 1; border-radius: var(--sl-radius); object-fit: cover; }
+  .sl-album-card span { color: var(--sl-color-muted); font-size: 0.8125rem; }
+  .sl-episode-card { display: flex; align-items: flex-start; gap: 0.875rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); padding: 0.875rem; background: var(--sl-color-surface); }
+  .sl-episode-card small { color: var(--sl-color-muted); font: 0.75rem var(--sl-font-mono); }
+  .sl-episode-card h3 { margin: 0.125rem 0; font: 700 1rem var(--sl-font-display); }
+  .sl-episode-card p { margin: 0; color: var(--sl-color-muted); font-size: 0.875rem; }
+
+  .sl-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sl-grid-min, 8rem)), 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .sl-image-grid img { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--sl-radius-sm); object-fit: cover; }
+  .sl-filmstrip { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .sl-filmstrip img { flex: none; height: var(--sl-filmstrip-height, 8rem); border-radius: var(--sl-radius-sm); scroll-snap-align: start; object-fit: cover; }
+}

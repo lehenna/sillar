@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
+// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+await (await import('@sillarui/core')).loadBehaviors();
+
 const { define, h, slot, mountAll, register, start } = await import('@sillarui/core');
 const react = await import('@sillarui/react');
 const vue = await import('@sillarui/vue');

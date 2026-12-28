@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { TypingIndicator } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof TypingIndicator>;
+
+const html = await render(TypingIndicator, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

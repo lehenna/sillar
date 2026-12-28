@@ -1,18 +1,33 @@
 import { kebab } from '../component.js';
 import { $, $$, emit, reducedMotion, scope, type Behavior, type Cleanup } from './dom.js';
-import * as actions from './actions.js';
-import * as effects from './effects.js';
-import * as forms from './forms.js';
-import * as navigation from './navigation.js';
-import * as overlay from './overlay.js';
+import { catalog } from './catalog.js';
 
 export { emit, scope, type Behavior, type Cleanup } from './dom.js';
 export { openDialog, toast, type ToastOptions } from './overlay.js';
 
-const { openDialog: _open, toast: _toast, ...overlays } = overlay;
+/** Los ya cargados o registrados, por nombre de data-sl. */
+const behaviors = new Map<string, Behavior>();
+const loading = new Map<() => Promise<object>, Promise<void>>();
 
-/** Por nombre de data-sl. Cada aplicación puede añadir los suyos con register(). */
-const behaviors = new Map<string, Behavior>(Object.entries({ ...actions, ...effects, ...forms, ...navigation, ...overlays }).map(([name, fn]) => [kebab(name), fn as Behavior]));
+/** Trae el módulo de un comportamiento propio de la librería. */
+function load(name: string): Promise<void> | undefined {
+  const entry = catalog[name];
+  if (!entry || behaviors.has(name)) return undefined;
+  const [source] = entry;
+  const pending =
+    loading.get(source) ??
+    source().then((module) => {
+      for (const [other, [from, key]] of Object.entries(catalog)) {
+        // Lo que la aplicación registró con el mismo nombre manda.
+        if (from === source && !behaviors.has(other)) behaviors.set(other, (module as Record<string, Behavior>)[key]!);
+      }
+    });
+  loading.set(source, pending);
+  return pending;
+}
+
+/** Carga por adelantado: para pruebas, o para no esperar al primer uso. */
+export const loadBehaviors = async (names: string[] = behaviorNames()) => void (await Promise.all(names.map(load)));
 
 let started = false;
 
@@ -21,7 +36,7 @@ export function register(name: string, behavior: Behavior) {
   // La página ya arrancó: lo que esperaba este nombre se activa ahora.
   if (started) mountAll(document.body);
 }
-export const behaviorNames = () => [...behaviors.keys()];
+export const behaviorNames = () => [...new Set([...Object.keys(catalog), ...behaviors.keys()])];
 
 export interface BehaviorContext {
   root: HTMLElement;
@@ -62,28 +77,45 @@ export function behavior(name: string, setup: (context: BehaviorContext) => void
 
 /** Por elemento, lo que deshace cada comportamiento ya activo. */
 const mounted = new WeakMap<Element, Map<string, Cleanup | void>>();
+/** Los que aún se están cargando: soltar el elemento los cancela. */
+const waiting = new WeakMap<Element, Set<string>>();
 
 /** Activa los comportamientos de un elemento. Montarlo dos veces no hace nada. */
 export function mount(element: HTMLElement): Cleanup {
   const active = mounted.get(element) ?? new Map<string, Cleanup | void>();
   mounted.set(element, active);
-  const added: string[] = [];
-  for (const name of (element.dataset.sl ?? '').split(' ')) {
-    const behavior = behaviors.get(name);
-    // Uno sin registrar no se marca: puede llegar después.
-    if (!behavior || active.has(name)) continue;
-    active.set(name, behavior(element));
-    added.push(name);
+  const queued = waiting.get(element) ?? new Set<string>();
+  waiting.set(element, queued);
+  const wanted = (element.dataset.sl ?? '').split(' ').filter((name) => !active.has(name) && !queued.has(name) && (behaviors.has(name) || name in catalog));
+  const activate = (name: string) => {
+    const run = behaviors.get(name);
+    if (run && !active.has(name)) active.set(name, run(element));
+  };
+  const loads = wanted.map(load).filter(Boolean);
+  if (!loads.length) wanted.forEach(activate);
+  // Se activan juntos y en su orden, cuando todos hayan llegado.
+  if (loads.length) {
+    wanted.forEach((name) => queued.add(name));
+    Promise.all(loads).then(
+      () => wanted.filter((name) => queued.delete(name)).forEach(activate),
+      // Sin red el marcado sigue sirviendo; la próxima vez se vuelve a intentar.
+      (error) => {
+        loading.clear();
+        wanted.forEach((name) => queued.delete(name));
+        console.error(error);
+      },
+    );
   }
-  return () => unmount(element, added);
+  return () => unmount(element, wanted);
 }
 
 function unmount(element: Element, names?: string[]) {
   const active = mounted.get(element);
-  if (!active) return;
-  for (const name of names ?? [...active.keys()]) {
-    active.get(name)?.();
-    active.delete(name);
+  const queued = waiting.get(element);
+  for (const name of names ?? [...(active?.keys() ?? []), ...(queued ?? [])]) {
+    queued?.delete(name);
+    active?.get(name)?.();
+    active?.delete(name);
   }
 }
 

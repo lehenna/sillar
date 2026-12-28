@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Heatmap } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Heatmap>;
+
+const html = await render(Heatmap, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

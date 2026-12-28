@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { LeaderboardCard } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof LeaderboardCard>;
+
+const html = await render(LeaderboardCard, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

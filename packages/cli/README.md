@@ -18,6 +18,14 @@ npx @sillarui/cli add PageHeader LoginForm --out src/blocks
 
 The copy keeps the name and the classes, so the styles still apply; from then on it is yours and does not receive fixes. `sillarui add` alone lists them.
 
+Ship only the styles you use:
+
+```sh
+npx sillarui styles src --out src/theme/sillarui.css
+```
+
+It reads which components your code imports, and the `sl-` classes you write by hand, and writes their rules; import that file instead of `@sillarui/styles/styles.css`. Run it again when you start using another component: a `prebuild` script does it on its own. A name built at run time is not seen, and `import * as` keeps everything.
+
 To use the commands often:
 
 ```sh

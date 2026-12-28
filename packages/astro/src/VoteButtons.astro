@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { VoteButtons } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof VoteButtons>;
+
+const html = await render(VoteButtons, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

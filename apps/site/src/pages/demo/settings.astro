@@ -1,0 +1,22 @@
+---
+import { Alert, Card, FormActions, Input, Select, SettingsGroup, Split, Stack, Textarea } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="settings" text="Your account and what it tells you about.">
+  <Alert title="Your trial ends soon" dismissible>Choose a plan to keep your projects.</Alert>
+  <Split ratio="minmax(0, 2fr) minmax(0, 1fr)">
+    <Card>
+      <span slot="header">Profile</span>
+      <form>
+        <Stack>
+          <Input id="profile-name" name="name" label="Name" hint="As shown to others." value="Ada Lovelace" />
+          <Select id="profile-role" name="role" label="Role" value="editor" options={[{ value: 'owner', label: 'Owner' }, { value: 'editor', label: 'Editor' }]} />
+          <Textarea id="profile-bio" name="bio" label="About you" />
+          <FormActions />
+        </Stack>
+      </form>
+    </Card>
+    <SettingsGroup slot="aside" title="Notifications" settings={[{ name: 'email', title: 'Email', text: 'A summary every week.', checked: true }, { name: 'push', title: 'Push' }]} />
+  </Split>
+</Demo>

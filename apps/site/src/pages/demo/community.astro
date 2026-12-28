@@ -1,0 +1,21 @@
+---
+import { CommentThread, Composer, EventCard, FollowCard, OnlineList, Poll, PostFeed, ProfileHeader, Split, Stack } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="community" text="What people are building this week.">
+  <ProfileHeader name="Ada Lovelace" bio="Writes the first programs." stats={[{ label: 'Projects', value: '12' }, { label: 'Followers', value: '340' }]} />
+  <Split ratio="minmax(0, 2fr) minmax(0, 1fr)">
+    <Stack>
+      <Composer id="community-post" author="Ada" />
+      <PostFeed items={[{ author: 'Ada', time: '2 h', text: 'Charts are out.' }, { author: 'Grace', time: '5 h', text: 'Themes too.' }]} />
+      <CommentThread comments={[{ author: 'Ada', text: 'This reads well.', time: '2 h' }, { author: 'Grace', text: 'Agreed, ship it.', time: '1 h' }]} />
+    </Stack>
+    <Stack slot="aside">
+      <OnlineList people={[{ name: 'Ada' }, { name: 'Grace', status: 'away' }, { name: 'Alan', status: 'offline' }]} />
+      <Poll name="community-poll" question="Next component?" voted="charts" options={[{ id: 'charts', label: 'Charts', votes: 12 }, { id: 'maps', label: 'Maps', votes: 5 }]} />
+      <EventCard title="Community night" day="14" month="Jan" place="Arequipa" />
+      <FollowCard name="Grace" handle="@grace" />
+    </Stack>
+  </Split>
+</Demo>

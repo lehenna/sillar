@@ -159,8 +159,10 @@ export const menu: Behavior = (root) => {
 export const dismiss: Behavior = (root) => {
   const s = scope();
   s.on(root, 'click', (e) => {
-    if (!closest(e, '[data-dismiss]')) return;
-    emit(root, 'sl-close');
+    const button = closest(e, '[data-dismiss]');
+    if (!button) return;
+    // El valor del botón dice qué se eligió, como en un aviso de cookies.
+    emit(root, 'sl-close', button.getAttribute('value') ?? undefined);
     // Se oculta en vez de quitarlo: el framework sigue siendo dueño del nodo.
     root.hidden = true;
   });

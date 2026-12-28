@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { VideoCard } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof VideoCard>;
+
+const html = await render(VideoCard, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

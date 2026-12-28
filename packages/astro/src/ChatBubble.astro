@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ChatBubble } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ChatBubble>;
+
+const html = await render(ChatBubble, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

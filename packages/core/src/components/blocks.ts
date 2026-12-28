@@ -1,14 +1,19 @@
 /* Bloques: piezas ya armadas. Solo componen; los datos y las reglas son de la aplicación. */
-import { define, use } from '../component.js';
+import { define, use, type Component } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot, type Child } from '../node.js';
 import { Button, Chip } from './actions.js';
-import { ConfirmButton, SubmitButton } from './buttons.js';
-import { Alert } from './feedback.js';
-import { notice, stateful, states } from './states.js';
-import { Avatar, Card, Progress, SettingRow, Stat, Table, Tag, type Tone } from './data.js';
-import { EmailInput, PasswordInput, SearchInput, Switch, Textarea, Input } from './forms.js';
-import { Grid, Header } from './layout.js';
+import { ConfirmButton, SocialButtons, SubmitButton } from './buttons.js';
+import { Alert, NotificationList } from './feedback.js';
+import { notice, stateful, states, type States } from './states.js';
+import { Agenda, Avatar, Card, CartLine, ChatThread, DeviceRow, FileList, Leaderboard, OrderSummary, Progress, SearchResult, SecretValue, SettingRow, Stat, Table, Tag, UsageBar, UserList, type Tone } from './data.js';
+import { Achievement, CommentThread, Composer, EventCard, FollowCard, Poll, Post } from './social.js';
+import { UptimeBar } from './docs.js';
+import { AreaChart, BarChart, ColumnChart, DonutChart, LineChart, Sparkline, type Point } from './charts.js';
+import { EmailInput, FileDrop, Input, NameFields, UsernameInput, PasswordInput, Rating, SearchInput, Select, Switch, Textarea, type Option } from './forms.js';
+import { Divider, Grid, Header } from './layout.js';
+import { OrderTracker, PaymentMethods, RatingBreakdown, ReviewCard, ShippingOptions, WishlistItem } from './commerce.js';
+import { MediaControls, NowPlaying, Playlist, type Track } from './media.js';
 import { Breadcrumbs, type NavItem } from './navigation.js';
 
 export interface Metric {
@@ -192,4 +197,265 @@ export const DangerZone = define(
   { title: 'Danger zone', text: 'This cannot be undone.', button: 'Delete', confirmLabel: 'Press again to confirm' },
   (p) => h('section', {}, title(p.title, p.text), slot(), use(ConfirmButton, { confirmLabel: p.confirmLabel }, p.button)),
   {},
+);
+
+export const SignupForm = define(
+  'SignupForm',
+  { ...sending, nameLabel: 'Name', emailLabel: 'Email', passwordLabel: 'Password', button: 'Create account' },
+  (p, id) => form(p, () => [
+    use(Input, { id: `${id}-name`, label: p.nameLabel, error: p.errors.name ?? '', name: 'name', autocomplete: 'name', required: true }),
+    use(EmailInput, { id: `${id}-email`, label: p.emailLabel, error: p.errors.email ?? '', name: 'email', autocomplete: 'email', required: true }),
+    use(PasswordInput, { id: `${id}-password`, label: p.passwordLabel, error: p.errors.password ?? '', name: 'password', autocomplete: 'new-password', required: true }),
+    slot(),
+  ]),
+  { props: { id: 'signup' } },
+);
+
+export const ResetPasswordForm = define(
+  'ResetPasswordForm',
+  { ...sending, passwordLabel: 'New password', repeatLabel: 'Repeat password', button: 'Change password' },
+  (p, id) => form(p, () => [
+    use(PasswordInput, { id: `${id}-password`, label: p.passwordLabel, error: p.errors.password ?? '', name: 'password', autocomplete: 'new-password', required: true }),
+    use(PasswordInput, { id: `${id}-repeat`, label: p.repeatLabel, error: p.errors.repeat ?? '', name: 'repeat', autocomplete: 'new-password', required: true }),
+    slot(),
+  ]),
+  { props: { id: 'reset' } },
+);
+
+export const FeedbackForm = define(
+  'FeedbackForm',
+  { ...sending, ratingLabel: 'Rating', messageLabel: 'Message', button: 'Send' },
+  (p, id) => form(p, () => [
+    use(Rating, { label: p.ratingLabel }),
+    use(Textarea, { id: `${id}-message`, label: p.messageLabel, error: p.errors.message ?? '', name: 'message' }),
+    slot(),
+  ]),
+  { props: { id: 'feedback' } },
+);
+
+export const InviteForm = define(
+  'InviteForm',
+  { ...sending, label: 'Email', button: 'Invite', roles: [] as string[], roleLabel: 'Role' },
+  (p, id) => form(p, () => [
+    use(EmailInput, { id: `${id}-email`, label: p.label, error: p.errors.email ?? '', name: 'email', required: true }),
+    p.roles.length > 0 && use(Select, { id: `${id}-role`, label: p.roleLabel, name: 'role', options: p.roles.map((r) => ({ value: r, label: r })) }),
+    slot(),
+  ]),
+  { props: { id: 'invite', roles: ['Editor', 'Viewer'] } },
+);
+
+/** Tarjeta con título, acciones y un cuerpo con sus estados. */
+const panel = (p: States & { title: string }, empty: boolean, content: () => Child) =>
+  use(Card, {}, { header: [h('h2', {}, p.title), actions()], default: [stateful(p, empty, content), slot()] });
+const busy = (p: States) => ({ 'aria-busy': p.loading ? 'true' : undefined });
+
+export const ChartCard = define(
+  'ChartCard',
+  { ...states, title: '', data: [] as Point[], kind: 'columns' as 'columns' | 'bars' | 'line' | 'area' | 'donut' },
+  (p) => {
+    const chart = { columns: ColumnChart, bars: BarChart, line: LineChart, area: AreaChart, donut: DonutChart }[p.kind] as Component<{ data: Point[]; label: string }>;
+    return h('div', busy(p), panel(p, !p.data.length, () => use(chart, { data: p.data, label: p.title })));
+  },
+  { props: { title: 'Visits', data: [{ label: 'Mon', value: 30 }, { label: 'Tue', value: 52 }, { label: 'Wed', value: 41 }] } },
+);
+
+export const KpiCard = define(
+  'KpiCard',
+  { ...states, label: '', value: '', change: '', tone: 'success' as Tone, trend: [] as number[] },
+  (p) => h('div', busy(p), use(Card, {}, stateful(p, !p.value, () => [use(Stat, { label: p.label, value: p.value, change: p.change, tone: p.tone }), p.trend.length > 1 && use(Sparkline, { values: p.trend, label: p.label })]))),
+  { props: { label: 'Revenue', value: '$4,310', change: '+3%', trend: [3, 5, 4, 8, 7, 11] } },
+);
+
+export const ChatPanel = define(
+  'ChatPanel',
+  { ...states, title: '', messages: [] as { author: string; text: string; time?: string; own?: boolean }[], action: '', inputLabel: 'Message', button: 'Send' },
+  (p, id) => h('div', busy(p), use(Card, {}, {
+    header: [h('h2', {}, p.title), actions()],
+    default: stateful(p, !p.messages.length, () => use(ChatThread, { messages: p.messages, label: p.title })),
+    footer: h('form', { method: 'post', action: p.action || undefined, $rest: true }, h('input', { class: 'sl-control', id: `${id}-message`, name: 'message', 'aria-label': p.inputLabel, placeholder: p.inputLabel, autocomplete: 'off', required: true }), use(SubmitButton, {}, p.button)),
+  })),
+  { props: { id: 'chat', title: 'Support', messages: [{ author: 'Ada', text: 'Can you help?' }, { author: 'Me', text: 'Sure.', own: true }] } },
+);
+
+export const CartPanel = define(
+  'CartPanel',
+  { ...states, title: 'Your cart', lines: [] as { title: string; text?: string; price: string; quantity?: number; image?: string }[], subtotals: [] as { label: string; value: string }[], total: '', button: 'Checkout', href: '#' },
+  (p) => h('div', busy(p), panel(p, !p.lines.length, () => [
+    p.lines.map((line) => use(CartLine, { ...line })),
+    use(OrderSummary, { lines: p.subtotals, total: p.total }),
+    use(Button, { href: p.href }, p.button),
+  ])),
+  { props: { lines: [{ title: 'Notebook', price: '$9', quantity: 2 }], subtotals: [{ label: 'Shipping', value: '$4' }], total: '$22' } },
+);
+
+export const NotificationCenter = define(
+  'NotificationCenter',
+  { ...states, title: 'Notifications', items: [] as { title: string; text?: string; time?: string; unread?: boolean }[] },
+  (p) => h('div', busy(p), panel(p, !p.items.length, () => use(NotificationList, { items: p.items, label: p.title }))),
+  { props: { items: [{ title: 'Build passed', time: '2 m', unread: true }, { title: 'New comment', time: '1 h' }] } },
+);
+
+export const FileManager = define(
+  'FileManager',
+  { ...states, title: 'Files', files: [] as { name: string; size?: string; href?: string }[], dropLabel: 'Drop files here or browse', name: 'files' },
+  (p) => h('div', busy(p), use(Card, {}, {
+    header: [h('h2', {}, p.title), actions()],
+    default: [use(FileDrop, { label: p.dropLabel, name: p.name }), stateful(p, !p.files.length, () => use(FileList, { files: p.files })), slot()],
+  })),
+  { props: { files: [{ name: 'report.pdf', size: '240 KB', href: '#' }] } },
+);
+
+export const LeaderboardCard = define(
+  'LeaderboardCard',
+  { ...states, title: 'Leaderboard', people: [] as { name: string; value?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.people.length, () => use(Leaderboard, { items: p.people, label: p.title }))),
+  { props: { people: [{ name: 'Ada', value: '1,240' }, { name: 'Grace', value: '1,105' }] } },
+);
+
+export const AgendaCard = define(
+  'AgendaCard',
+  { ...states, title: 'Schedule', events: [] as { time: string; title: string; place?: string; tone?: Tone }[] },
+  (p) => h('div', busy(p), panel(p, !p.events.length, () => use(Agenda, { events: p.events, label: p.title }))),
+  { props: { events: [{ time: '09:00', title: 'Standup' }, { time: '14:00', title: 'Release', place: 'Room 2' }] } },
+);
+
+export const CheckoutForm = define(
+  'CheckoutForm',
+  { ...sending, emailLabel: 'Email', nameLabel: 'Name', addressLabel: 'Address', button: 'Pay now', shipping: [] as Option[], payments: [] as Option[] },
+  (p, id) => form(p, () => [
+    use(EmailInput, { id: `${id}-email`, label: p.emailLabel, error: p.errors.email ?? '', name: 'email', autocomplete: 'email', required: true }),
+    use(Input, { id: `${id}-name`, label: p.nameLabel, error: p.errors.name ?? '', name: 'name', autocomplete: 'name', required: true }),
+    use(Input, { id: `${id}-address`, label: p.addressLabel, error: p.errors.address ?? '', name: 'address', autocomplete: 'street-address', required: true }),
+    p.shipping.length > 0 && use(ShippingOptions, { options: p.shipping, value: p.shipping[0]!.value }),
+    p.payments.length > 0 && use(PaymentMethods, { options: p.payments, value: p.payments[0]!.value }),
+    slot(),
+  ]),
+  { props: { id: 'checkout', shipping: [{ value: 'standard', label: 'Standard', text: '3 to 5 days' }, { value: 'express', label: 'Express', text: 'Tomorrow' }], payments: [{ value: 'card', label: 'Card' }, { value: 'transfer', label: 'Bank transfer' }] } },
+);
+
+export const SocialLogin = define(
+  'SocialLogin',
+  { title: 'Sign in', providers: [] as { id: string; label: string; icon?: string; href?: string }[], separator: 'or', error: '' },
+  (p) => h('div', {}, framed(p.title, '', p.error), use(Divider, { label: p.separator }), use(SocialButtons, { providers: p.providers })),
+  { props: { providers: [{ id: 'github', label: 'GitHub', icon: 'code' }] }, children: 'Form' },
+);
+
+export const OrderStatusCard = define(
+  'OrderStatusCard',
+  { ...states, title: 'Your order', current: 0, stages: [] as { label: string; time?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.stages.length, () => use(OrderTracker, { stages: p.stages, current: p.current, label: p.title }))),
+  { props: { current: 1, stages: [{ label: 'Paid' }, { label: 'Packed' }, { label: 'Sent' }] } },
+);
+
+export const ReviewsPanel = define(
+  'ReviewsPanel',
+  { ...states, title: 'Reviews', counts: [] as number[], reviews: [] as { author: string; rating: number; text: string; title?: string; date?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.reviews.length, () => [
+    p.counts.length > 0 && use(RatingBreakdown, { counts: p.counts }),
+    p.reviews.map(({ text, ...review }) => use(ReviewCard, { ...review }, text)),
+  ])),
+  { props: { counts: [0, 0, 1, 3, 9], reviews: [{ author: 'Ada', rating: 5, text: 'Great.' }] } },
+);
+
+export const WishlistPanel = define(
+  'WishlistPanel',
+  { ...states, title: 'Wishlist', items: [] as { title: string; price: string; image?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.items.length, () => p.items.map((i) => use(WishlistItem, { ...i })))),
+  { props: { items: [{ title: 'Notebook', price: '$9' }, { title: 'Pen', price: '$2' }] } },
+);
+
+export const PlayerCard = define(
+  'PlayerCard',
+  { ...states, title: 'Now playing', tracks: [] as Track[], value: 0, elapsed: '', playing: false },
+  (p) => {
+    const current = p.tracks.find((t) => t.current) ?? p.tracks[0];
+    return h('div', busy(p), panel(p, !current, () => [
+      use(NowPlaying, { title: current!.title, by: current!.by ?? '', image: current!.image ?? '', length: current!.length ?? '', value: p.value, elapsed: p.elapsed }),
+      use(MediaControls, { playing: p.playing }),
+      use(Playlist, { tracks: p.tracks }),
+    ]));
+  },
+  { props: { value: 40, elapsed: '1:16', tracks: [{ title: 'Arches', by: 'Sillar', length: '3:12', current: true }, { title: 'Quarry', by: 'Sillar', length: '2:48' }] } },
+);
+
+export const ForgotPasswordForm = define(
+  'ForgotPasswordForm',
+  { ...sending, label: 'Email', button: 'Send link' },
+  (p, id) => form(p, () => [use(EmailInput, { id: `${id}-email`, label: p.label, error: p.errors.email ?? '', name: 'email', autocomplete: 'email', required: true }), slot()]),
+  { props: { id: 'forgot' } },
+);
+
+export const OtpForm = define(
+  'OtpForm',
+  { ...sending, label: 'Code', button: 'Verify' },
+  // Un solo campo: se envía sin JavaScript y el navegador puede rellenarlo con el código del mensaje.
+  (p, id) => form(p, () => [use(Input, { id: `${id}-code`, label: p.label, error: p.errors.code ?? '', name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', required: true } as Record<string, unknown>), slot()]),
+  { props: { id: 'otp' } },
+);
+
+export const ProfileForm = define(
+  'ProfileForm',
+  { ...sending, button: 'Save changes', usernameLabel: 'Username', bioLabel: 'About you' },
+  (p, id) => form(p, () => [
+    use(NameFields, { id: `${id}-name` }),
+    use(UsernameInput, { id: `${id}-username`, label: p.usernameLabel, error: p.errors.username ?? '', name: 'username' }),
+    use(Textarea, { id: `${id}-bio`, label: p.bioLabel, error: p.errors.bio ?? '', name: 'bio' }),
+    slot(),
+  ]),
+  { props: { id: 'profile' } },
+);
+
+export const UsageCard = define(
+  'UsageCard',
+  { ...states, title: 'Usage', meters: [] as { label: string; used: number; limit: number; unit?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.meters.length, () => p.meters.map((m) => use(UsageBar, { ...m })))),
+  { props: { meters: [{ label: 'Storage', used: 6, limit: 10, unit: 'GB' }, { label: 'Seats', used: 3, limit: 5 }] } },
+);
+
+export const BillingCard = define(
+  'BillingCard',
+  { ...states, title: 'Plan', plan: '', amount: '', renews: '', renewsLabel: 'Renews', button: 'Change plan', href: '#' },
+  (p) => h('div', busy(p), panel(p, !p.plan, () => [h('p', { class: 'sl-plan' }, h('b', {}, p.plan), h('span', {}, p.amount)), p.renews && h('p', { class: 'sl-meta' }, `${p.renewsLabel} ${p.renews}`), use(Button, { href: p.href, variant: 'outline' }, p.button)])),
+  { props: { plan: 'Pro', amount: '$9 / month', renews: '2027-02-12' } },
+);
+
+export const InvoiceList = define(
+  'InvoiceList',
+  { ...states, title: 'Invoices', invoices: [] as { name: string; size?: string; href?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.invoices.length, () => use(FileList, { files: p.invoices }))),
+  { props: { invoices: [{ name: 'January 2027', size: '$9', href: '#' }] } },
+);
+
+const listed = <T>(name: string, title: string, sample: T[], row: (item: T) => Child) =>
+  define(name, { ...states, title, items: [] as T[] }, (p) => h('div', busy(p), panel(p, !p.items.length, () => p.items.map(row))), { props: { items: sample } });
+
+export const SessionsCard = listed('SessionsCard', 'Where you are signed in', [{ name: 'Windows · Chrome', text: 'Now', current: true }, { name: 'Android', text: '2 days ago' }], (item) => use(DeviceRow, { ...item }));
+export const ApiKeysCard = listed('ApiKeysCard', 'API keys', [{ label: 'Production', preview: 'sk_••••4f2a' }, { label: 'Testing', preview: 'sk_••••9c01' }], (item) => use(SecretValue, { ...item }));
+export const MembersCard = define(
+  'MembersCard',
+  { ...states, title: 'Members', members: [] as { name: string; text?: string; value?: string }[] },
+  (p) => h('div', busy(p), panel(p, !p.members.length, () => use(UserList, { items: p.members }))),
+  { props: { members: [{ name: 'Ada', text: 'ada@example.com', value: 'Owner' }, { name: 'Grace', text: 'grace@example.com', value: 'Editor' }] } },
+);
+export const AchievementsCard = listed('AchievementsCard', 'Achievements', [{ title: 'First release', unlocked: true }, { title: 'Ten themes' }], (item) => use(Achievement, { ...item }));
+export const PostFeed = listed('PostFeed', 'Latest', [{ author: 'Ada', time: '2 h', text: 'Charts are out.' }, { author: 'Grace', time: '5 h', text: 'Themes too.' }], ({ text, ...post }: { author: string; time?: string; text: string }) => use(Post, { ...post }, text));
+export const ResultsCard = listed('ResultsCard', 'Results', [{ title: 'Theming', path: '/docs/theming', text: 'Tokens.' }, { title: 'Charts', path: '/docs/charts', text: 'Bars.' }], ({ text, ...result }: { title: string; href?: string; path?: string; text?: string }) => use(SearchResult, { ...result }, text ?? ''));
+export const StatusBoard = listed('StatusBoard', 'System status', [{ name: 'API', uptime: '99.9%', days: ['up', 'up', 'slow', 'up'] as ('up' | 'slow' | 'down')[] }, { name: 'Site', uptime: '100%', days: ['up', 'up', 'up', 'up'] as ('up' | 'slow' | 'down')[] }], (item) => use(UptimeBar, { ...item }));
+export const EventsCard = listed('EventsCard', 'Coming up', [{ title: 'Community night', day: '14', month: 'Jan' }, { title: 'Release party', day: '30', month: 'Jan' }], (item) => use(EventCard, { ...item }));
+
+export const CommentsPanel = define(
+  'CommentsPanel',
+  { ...states, title: 'Comments', comments: [] as { author: string; text: string; time?: string }[], action: '' },
+  (p, id) => h('div', busy(p), use(Card, {}, {
+    header: [h('h2', {}, p.title), actions()],
+    default: [stateful(p, !p.comments.length, () => use(CommentThread, { comments: p.comments, label: p.title })), use(Composer, { id: `${id}-write`, action: p.action })],
+  })),
+  { props: { id: 'comments', comments: [{ author: 'Ada', text: 'Nice.' }] } },
+);
+
+export const PollCard = define(
+  'PollCard',
+  { question: '', options: [] as { id: string; label: string; votes: number }[], voted: '', button: 'Vote', action: '' },
+  (p) => use(Card, {}, h('form', { method: 'post', action: p.action || undefined, $rest: true }, use(Poll, { question: p.question, options: p.options, voted: p.voted }), !p.voted && use(SubmitButton, {}, p.button))),
+  { props: { question: 'Next component?', options: [{ id: 'maps', label: 'Maps', votes: 5 }, { id: 'tables', label: 'Tables', votes: 9 }] } },
 );

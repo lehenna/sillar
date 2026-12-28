@@ -9,6 +9,11 @@
 @import './parts/actions.css';
 @import './parts/forms.css';
 @import './parts/data.css';
+@import './parts/charts.css';
+@import './parts/commerce.css';
+@import './parts/media.css';
+@import './parts/social.css';
+@import './parts/docs.css';
 @import './parts/feedback.css';
 @import './parts/navigation.css';
 @import './parts/effects.css';

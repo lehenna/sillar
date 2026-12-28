@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { RankingSection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof RankingSection>;
+
+const html = await render(RankingSection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

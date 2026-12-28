@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { LoadMoreButton } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof LoadMoreButton>;
+
+const html = await render(LoadMoreButton, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

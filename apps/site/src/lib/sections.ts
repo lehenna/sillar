@@ -1,7 +1,7 @@
 import { categories } from '@sillarui/core';
 
 const icons: Record<string, string> = {
-  layout: 'grid', typography: 'edit', actions: 'bolt', buttons: 'play', forms: 'list', data: 'chart',
+  layout: 'grid', typography: 'edit', actions: 'bolt', buttons: 'play', forms: 'list', data: 'list', charts: 'chart', commerce: 'bolt', media: 'play', social: 'users', docs: 'file',
   feedback: 'bell', navigation: 'menu', blocks: 'folder', sections: 'image', effects: 'star',
 };
 

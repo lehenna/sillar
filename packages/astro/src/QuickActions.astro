@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { QuickActions } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof QuickActions>;
+
+const html = await render(QuickActions, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

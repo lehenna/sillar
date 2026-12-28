@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { MonthPicker } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof MonthPicker>;
+
+const html = await render(MonthPicker, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

@@ -22,7 +22,7 @@ test('forms can be walked with Tab', () => {
 
 test('static components ask for no behavior', () => {
   const client = readFileSync(new URL('../packages/react/src/client.ts', import.meta.url), 'utf8');
-  for (const [name, markup] of rendered) if (!client.includes(`export const ${name} =`)) assert.doesNotMatch(markup, /data-sl=/, name);
+  for (const [name, markup] of rendered) if (!client.includes(`export { ${name} }`)) assert.doesNotMatch(markup, /data-sl=/, name);
 });
 
 test('every component passes the accessibility checks', async () => {

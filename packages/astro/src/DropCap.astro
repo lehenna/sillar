@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { DropCap } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof DropCap>;
+
+const html = await render(DropCap, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

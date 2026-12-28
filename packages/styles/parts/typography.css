@@ -33,7 +33,27 @@
   .sl-prose pre { overflow-x: auto; padding: 1rem; border-radius: var(--sl-radius-sm); background: var(--sl-color-code-bg); color: var(--sl-color-code-text); }
   .sl-gradient-text, .sl-shimmer-text { background: linear-gradient(100deg, var(--sl-color-accent), var(--sl-color-primary)); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: 800; }
   .sl-shimmer-text { background-image: linear-gradient(100deg, var(--sl-color-text) 35%, var(--sl-color-primary) 50%, var(--sl-color-text) 65%); background-size: 200% 100%; animation: sl-shimmer 3s linear infinite; }
-  .sl-outline-text { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--sl-color-muted) 45%, transparent); font: 800 3rem var(--sl-font-display); }
+  .sl-outline-text { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--sl-color-muted) 90%, transparent); font: 800 3rem var(--sl-font-display); }
   .sl-signature { font-family: var(--sl-font-signature); font-size: 2rem; }
   .sl-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@layer sillarui.components {
+  .sl-display { margin: 0; font: 800 clamp(2.5rem, 8vw, 5rem) / 1.05 var(--sl-font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .sl-caption { display: block; color: var(--sl-color-muted); font-size: 0.8125rem; }
+  .sl-abbr { text-decoration: underline dotted; cursor: help; }
+  .sl-address { display: grid; gap: 0.125rem; font-size: 0.875rem; font-style: normal; }
+  .sl-address a { color: var(--sl-color-accent); }
+  .sl-numbered-heading { display: flex; align-items: baseline; gap: 0.75rem; margin: 0; font-family: var(--sl-font-display); }
+  .sl-numbered-heading > span { color: var(--sl-color-accent); font: 700 0.875rem var(--sl-font-mono); }
+  .sl-drop-cap::first-letter { float: left; margin-right: 0.5rem; color: var(--sl-color-accent); font: 800 3.25rem / 0.9 var(--sl-font-display); }
+  .sl-truncate { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--sl-lines, 2); line-clamp: var(--sl-lines, 2); }
+  .sl-underline { text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-decoration-thickness: 0.2em; text-underline-offset: 0.2em; }
+  .sl-diff { display: inline-flex; flex-wrap: wrap; gap: 0.375rem; }
+  .sl-diff del { border-radius: 0.25rem; padding: 0 0.25rem; background: color-mix(in srgb, var(--sl-color-danger) 14%, transparent); }
+  .sl-diff ins { border-radius: 0.25rem; padding: 0 0.25rem; background: color-mix(in srgb, var(--sl-color-success) 16%, transparent); text-decoration: none; }
+  .sl-footnote a { color: var(--sl-color-accent); font-weight: 700; text-decoration: none; }
+  .sl-glossary { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; margin: 0; font-size: 0.875rem; }
+  .sl-glossary dt { font-weight: 700; }
+  .sl-glossary dd { margin: 0; color: var(--sl-color-muted); }
 }

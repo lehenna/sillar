@@ -64,3 +64,44 @@
   .sl-command-palette li > * { display: block; box-sizing: border-box; width: 100%; padding: 0.625rem 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .sl-command-palette li > *:hover, .sl-command-palette li > *:focus { background: var(--sl-color-surface-2); }
 }
+
+@layer sillarui.components {
+  .sl-callout { display: flex; gap: 0.75rem; border: 1px solid color-mix(in srgb, var(--sl-tone) 40%, transparent); border-radius: var(--sl-radius); padding: 0.875rem 1rem; background: color-mix(in srgb, var(--sl-tone) 8%, transparent); font-size: 0.875rem; }
+  .sl-callout > svg { flex: none; color: var(--sl-tone); }
+  .sl-result { display: grid; justify-items: center; gap: 0.5rem; padding: 2rem 1rem; text-align: center; }
+  .sl-result > i { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: color-mix(in srgb, var(--sl-tone) 16%, transparent); color: var(--sl-tone); animation: sl-pop var(--sl-slow) var(--sl-ease); }
+  .sl-result h2 { margin: 0; font: 800 1.375rem var(--sl-font-display); }
+  .sl-result p { margin: 0; color: var(--sl-color-muted); }
+  .sl-upload-progress { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; }
+  .sl-upload-progress > div { display: grid; flex: 1; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; }
+  .sl-upload-progress .sl-bar { grid-column: 1; height: 0.375rem; overflow: hidden; border-radius: 999px; background: var(--sl-color-surface-2); }
+  .sl-upload-progress .sl-bar i { display: block; width: calc(var(--sl-value) * 1%); height: 100%; background: var(--sl-color-accent); transition: width var(--sl-slow) var(--sl-ease); }
+  .sl-upload-progress b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--sl-font-mono); }
+  .sl-typing-indicator { display: inline-flex; gap: 0.25rem; border-radius: 999px; padding: 0.625rem 0.75rem; background: var(--sl-color-surface-2); }
+  .sl-typing-indicator i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--sl-color-muted); animation: sl-typing 1.2s infinite; }
+  .sl-typing-indicator i:nth-child(2) { animation-delay: 0.2s; }
+  .sl-typing-indicator i:nth-child(3) { animation-delay: 0.4s; }
+  .sl-consent-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); padding: 1rem 1.25rem; background: var(--sl-color-surface); box-shadow: var(--sl-shadow); font-size: 0.875rem; }
+  .sl-consent-notice[hidden] { display: none; }
+  .sl-consent-notice p { margin: 0.25rem 0 0; color: var(--sl-color-muted); }
+}
+
+@layer sillarui.motion {
+  @keyframes sl-typing { 30% { transform: translateY(-0.25rem); opacity: 0.5; } }
+}
+
+@layer sillarui.components {
+  .sl-error-page { display: grid; justify-items: center; gap: 0.5rem; padding: 3rem 1rem; text-align: center; }
+  .sl-error-page > b { color: var(--sl-color-accent); font: 800 clamp(3.5rem, 14vw, 7rem) / 1 var(--sl-font-display); }
+  .sl-error-page h1 { margin: 0; font: 800 1.5rem var(--sl-font-display); }
+  .sl-error-page p { margin: 0; color: var(--sl-color-muted); }
+  .sl-save-status { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--sl-color-muted); font-size: 0.8125rem; }
+  .sl-save-status[data-state='failed'] { color: var(--sl-color-danger); }
+  .sl-save-status[data-state='saving'] svg { animation: sl-spin 1s linear infinite; }
+  .sl-undo-bar { display: flex; align-items: center; gap: 0.5rem; width: fit-content; max-width: 100%; border: 1px solid var(--sl-color-border); border-radius: 999px; padding: 0.375rem 0.375rem 0.375rem 1rem; background: var(--sl-color-surface); box-shadow: var(--sl-shadow); font-size: 0.875rem; }
+  .sl-undo-bar[hidden], .sl-permission-prompt[hidden] { display: none; }
+  .sl-undo-bar button { display: inline-flex; align-items: center; min-height: 2rem; border: 0; border-radius: 999px; padding: 0 0.625rem; background: none; color: var(--sl-color-accent); font: 700 0.8125rem var(--sl-font); cursor: pointer; }
+  .sl-permission-prompt { display: flex; gap: 0.875rem; border: 1px solid var(--sl-color-border); border-radius: var(--sl-radius); padding: 1rem; background: var(--sl-color-surface); box-shadow: var(--sl-shadow); font-size: 0.875rem; }
+  .sl-permission-prompt > i { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); color: var(--sl-color-accent); }
+  .sl-permission-prompt p { margin: 0.25rem 0 0.75rem; color: var(--sl-color-muted); }
+}

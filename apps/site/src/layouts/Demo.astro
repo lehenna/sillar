@@ -1,0 +1,66 @@
+---
+import { Container, Feedback, Footer, Header, Navbar, ThemeToggle, Toaster } from '@sillarui/astro';
+import '@sillarui/styles/styles.css';
+import '../site.css';
+import SavedTheme from '../components/SavedTheme.astro';
+import Specimen from '../components/Specimen.astro';
+import { screens } from '../lib/screens';
+import { root } from '../lib/sections';
+
+interface Props {
+  current: string;
+  text: string;
+}
+
+const { current, text } = Astro.props;
+const screen = screens.find((s) => s.id === current)!;
+const items = screens.map((s) => ({ label: s.label, href: s.href, current: s.id === current }));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${screen.label} demo · Sillar UI`}</title>
+    <SavedTheme />
+  </head>
+  <body>
+    <Navbar id="demo-menu" label="Demo screens" collapse="lg" items={items}>
+      <a slot="brand" href={root}>Sillar UI</a>
+      <ThemeToggle slot="actions" />
+    </Navbar>
+    <Container size="lg">
+      <main class="demo">
+        <Header title={screen.label} text={text} />
+        <div class="demo-lead"><slot /></div>
+        <h2>Every piece</h2>
+        {screen.sections.map((section) => (
+          <section aria-label={section.label}>
+            <h3><a href={section.href}>{section.label}</a></h3>
+            <div class:list={['demo-flow', section.id]}>
+              {section.components.map((component) => (
+                <figure data-piece={component.name}>
+                  <div class="stage"><Specimen component={component} section={section.id} /></div>
+                  <figcaption><a href={`${section.href}#${component.name}`}>{component.name}</a></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+      </main>
+    </Container>
+    <Footer items={items} note="Sillar UI" />
+    <Toaster />
+    <Feedback />
+    <script>
+      import { toast } from '@sillarui/core';
+      // La demo no tiene servidor: se avisa en vez de enviar. Los diálogos se cierran solos.
+      addEventListener('submit', (event) => {
+        if ((event.submitter?.closest('form') ?? (event.target as HTMLFormElement)).method === 'dialog') return;
+        event.preventDefault();
+        toast('Demo only: nothing was sent.');
+      });
+    </script>
+  </body>
+</html>

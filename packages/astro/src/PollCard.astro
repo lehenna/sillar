@@ -1,0 +1,13 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { PollCard } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+import Client from './Client.astro';
+
+type Props = PropsOf<typeof PollCard>;
+
+const html = await render(PollCard, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />
+<Client />

@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { Switcher } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof Switcher>;
+
+const html = await render(Switcher, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

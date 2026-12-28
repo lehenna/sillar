@@ -1,0 +1,19 @@
+---
+import { Breadcrumbs, Callout, CodeTabs, DocHeader, ParamTable, PrevNext, SideNav, Stack, TableOfContents } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="docs" text="A documentation page, start to finish.">
+  <div class="demo-docs">
+    <SideNav title="Guide" items={[{ label: 'Install', href: '#install' }, { label: 'Theming', href: '#theming', current: true }, { label: 'Components', href: '#components' }]} />
+    <Stack>
+      <Breadcrumbs items={[{ label: 'Docs', href: '#docs' }, { label: 'Theming', href: '#theming', current: true }]} />
+      <DocHeader title="Theming" text="Change the look with tokens." version="v1.3" updated="2027-01-12" />
+      <Callout title="Good to know">Themes travel as one file.</Callout>
+      <CodeTabs id="docs-code" tabs={[{ id: 'react', label: 'React', content: "import '@sillarui/styles/styles.css';" }, { id: 'astro', label: 'Astro', content: "import { Button } from '@sillarui/astro';" }]} />
+      <ParamTable params={[{ name: 'locale', type: 'string', text: 'Language of the built-in texts.' }, { name: 'id', type: 'string', required: true }]} />
+      <PrevNext previous={{ label: 'Install', href: '#install' }} next={{ label: 'Components', href: '#components' }} />
+    </Stack>
+    <TableOfContents items={[{ label: 'Tokens', href: '#tokens' }, { label: 'Dark mode', href: '#dark' }]} />
+  </div>
+</Demo>

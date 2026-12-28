@@ -1,0 +1,11 @@
+---
+// Generado por scripts/generate.mjs: no editar.
+import { ChangelogSection } from '@sillarui/core';
+import { render, type PropsOf } from './render.js';
+
+type Props = PropsOf<typeof ChangelogSection>;
+
+const html = await render(ChangelogSection, Astro.props, Astro.slots);
+---
+
+<Fragment set:html={html} />

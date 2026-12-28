@@ -17,6 +17,6 @@ export function monthView(month: string, value: string, locale: string) {
 export function dayButtons(month: string, value: string, locale: string): Element[] {
   const { offset, days, active } = monthView(month, value, locale);
   return days.map((date, i) =>
-    h('button', { type: 'button', 'data-date': date, 'aria-label': date, 'aria-pressed': date === value ? 'true' : 'false', tabindex: date === active ? '0' : '-1', style: i === 0 ? `grid-column-start:${offset + 1}` : undefined }, String(i + 1)),
+    h('button', { type: 'button', 'data-date': date, 'aria-label': `${i + 1}, ${date}`, 'aria-pressed': date === value ? 'true' : 'false', tabindex: date === active ? '0' : '-1', style: i === 0 ? `grid-column-start:${offset + 1}` : undefined }, String(i + 1)),
   );
 }

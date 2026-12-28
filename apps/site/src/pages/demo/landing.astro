@@ -1,0 +1,14 @@
+---
+import { Button, CallToAction, Cluster, FeatureGrid, Hero, PricingSection, StatsBand } from '@sillarui/astro';
+import Demo from '../../layouts/Demo.astro';
+---
+
+<Demo current="landing" text="The front page of a product.">
+  <Hero eyebrow="New" title="Build once, use everywhere" text="One component for React, Vue and Astro.">
+    <Cluster slot="actions"><Button>Get started</Button><Button variant="outline">Read the docs</Button></Cluster>
+  </Hero>
+  <FeatureGrid title="Features" features={[{ title: 'Fast', text: 'HTML from the server.', icon: 'bolt' }, { title: 'Safe', text: 'Checked on every change.', icon: 'shield' }]} />
+  <StatsBand title="In numbers" stats={[{ label: 'Components', value: '400+' }, { label: 'Frameworks', value: '3' }]} />
+  <PricingSection title="Pricing" plans={[{ plan: 'Free', amount: '$0', features: ['One project'], cta: 'Start' }, { plan: 'Pro', amount: '$9', features: ['Unlimited projects'], featured: true, cta: 'Upgrade' }]} />
+  <CallToAction title="Ready to start?" text="It takes a minute."><Button slot="actions">Create account</Button></CallToAction>
+</Demo>
