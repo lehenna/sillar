@@ -17,6 +17,16 @@ const selectorsOf = (css) =>
 
 test('every rule that reaches a component survives', () => {
   const all = selectorsOf(full).flatMap((list) => list.split(/,(?![^()]*\))/)).map((s) => s.trim());
+  // Las clases fuera de paréntesis son obligatorias: sin ellas en el marcado no hace falta preguntar al DOM.
+  const rules = all.map((selector) => {
+    let bare = selector;
+    while (/\([^()]*\)/.test(bare)) bare = bare.replace(/\([^()]*\)/g, '');
+    return {
+      selector,
+      needs: [...bare.matchAll(/\.([\w-]+)/g)].map((found) => found[1]),
+      query: selector.replace(/::?(before|after|backdrop|placeholder|marker|hover|focus-visible|focus-within|focus|active|popover-open|-webkit-[\w-]+)(\([^)]*\))?/g, ''),
+    };
+  });
   const lost = [];
   for (const component of registry) {
     const kept = new Set(selectorsOf(purge(full, [component.name])).flatMap((list) => list.split(/,(?![^()]*\))/)).map((s) => s.trim()));
@@ -24,10 +34,11 @@ test('every rule that reaches a component survives', () => {
     const variants = [{}, { loading: true }, { error: 'x' }, ...Object.entries(choicesOf(component)).flatMap(([prop, values]) => values.map((v) => ({ [prop]: v })))];
     const markup = variants.map((change) => html(component, { ...props, ...Object.fromEntries(Object.entries(change).filter(([k]) => k in component.defaults)) }, { ...slots, ...(children && { default: children }) }, 'x')).join('');
     const { document } = new JSDOM(`<!doctype html><body>${markup}</body>`).window;
-    for (const selector of all) {
-      if (kept.has(selector)) continue;
+    const present = new Set([...document.querySelectorAll('[class]')].flatMap((element) => [...element.classList]));
+    for (const { selector, needs, query } of rules) {
+      if (kept.has(selector) || !needs.every((name) => present.has(name))) continue;
       try {
-        if (document.querySelector(selector.replace(/::?(before|after|backdrop|placeholder|marker|hover|focus-visible|focus-within|focus|active|popover-open|-webkit-[\w-]+)(\([^)]*\))?/g, ''))) lost.push(`${component.name}: ${selector}`);
+        if (document.querySelector(query)) lost.push(`${component.name}: ${selector}`);
       } catch {
         // Un selector que jsdom no entiende no se puede comprobar aquí.
       }
