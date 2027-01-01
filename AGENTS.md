@@ -47,7 +47,7 @@ Every component follows [docs/ui-rules.md](docs/ui-rules.md). `tests/rules.test.
 
 ### Language
 
-Identifiers, documentation and interface texts are in English. Code comments are in Spanish and explain why, not what.
+Identifiers, comments, documentation and interface texts are in English. Comments explain why, not what.
 
 ## Adding a component
 
@@ -57,14 +57,22 @@ Identifiers, documentation and interface texts are in English. Code comments are
 4. A new prop name is described in `apps/site/src/lib/props.mjs`; a new event, in `events.mjs`.
 5. `pnpm check`.
 
+## Theme
+
+- **Concept and motif:** not defined yet; the owner decides them. Do not invent one in a change.
+- **Palette:** teal accent and saffron primary by default (`packages/tokens/tokens.css`), light and dark plus high
+  contrast. Projects restyle it with their own theme (`packages/styles/themes`).
+- The library stays neutral: a product's identity lives in its theme, never in a component.
+- A theme never changes the wording of errors, confirmations or security messages.
+
 ## Differences from the base
 
-- Identifiers, documentation and interface texts are in English; **code comments are in Spanish**.
 - Built-in texts are props with English defaults, not translation keys.
 - Effects and sounds are on by default at **medium** volume.
 
 ## Before committing
 
 ```sh
+node scripts/check-standards.mjs   # shared rules: commits, versions, language, styling, lint
 pnpm check   # generates, builds every package and the showcase, then tests
 ```

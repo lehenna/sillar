@@ -51,3 +51,8 @@ node scripts/release.mjs --dry-run
 - Generated files are committed: change `core` and run `pnpm generate`; `pnpm check` fails if they are stale.
 - `tests/rules.test.mjs` rejects native controls and `title` tooltips.
 - A push to `main` deploys the website; a `v*` tag publishes to npm.
+
+## Standards and releases
+
+`scripts/check-standards.mjs` (configured in `scripts/standards.json`) enforces [standards.md](standards.md): run by
+`.github/workflows/standards.yml` and the `.githooks/commit-msg` hook. Publishing: [releasing.md](releasing.md).
