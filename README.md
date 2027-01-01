@@ -108,7 +108,7 @@ Run it with `pnpm build` and then `pnpm --filter @sillarui/site dev`.
 
 ## Develop
 
-Needs Node 22.12 or later and pnpm 10.
+Needs the Node in [.node-version](.node-version) and the pnpm in `packageManager` of [package.json](package.json).
 
 ```sh
 pnpm install
