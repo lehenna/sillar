@@ -59,7 +59,9 @@ Identifiers, comments, documentation and interface texts are in English. Comment
 
 ## Theme
 
-- **Concept and motif:** not defined yet; the owner decides them. Do not invent one in a change.
+- **Concept:** the ashlar (*sillar*): one well-cut block that others build with. The library is the foundation, not the
+  building.
+- **Motif:** courses of blocks and their joints.
 - **Palette:** teal accent and saffron primary by default (`packages/tokens/tokens.css`), light and dark plus high
   contrast. Projects restyle it with their own theme (`packages/styles/themes`).
 - The library stays neutral: a product's identity lives in its theme, never in a component.
