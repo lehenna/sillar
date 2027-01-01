@@ -4,7 +4,7 @@ Every frontend and app follows these, not only this library.
 
 1. **Easier than a field.** Before an input or a select, look for a control that explains itself: segmented choice, option cards, stepper with unit, switch row, chips, date range. Show dependent fields only when they apply, keep the help behind "?", and show one save bar only while something changed.
 2. **No native control that cannot be fully styled.** Never `<select>`, date, time, color or number inputs, `<progress>`, `<meter>`, `title` tooltips or browser validation bubbles. Use the custom component.
-3. **Accessible.** Every control has a name, works with the keyboard and shows focus. Tab walks a form in order; arrows move inside a group.
+3. **Accessible.** Every control has a name, works with the keyboard and shows focus. Tab walks a form in order; arrows move inside a group. It works at 360 px wide.
 4. **Server rendering first.** What matters for reading and for search engines is in the HTML. Client code only where something truly needs it.
 5. **Icons help.** Use them to explain. When the icon says it all, drop the text and keep the accessible name.
 6. **Color.** Use accents on kickers, chips, markers, borders and hovers so a view never looks flat. Color never carries meaning alone.

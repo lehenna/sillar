@@ -2,6 +2,10 @@
 
 Sillar UI is the component library shared by several projects, for React, Vue and Astro. These rules apply to every change, by a person or an agent.
 
+Read [docs/standards.md](docs/standards.md) (shared base: code, architecture, design, experience, git and how
+Claude's agents work) and [docs/map.md](docs/map.md) (where things are). This file holds what is particular to this
+project and **wins over the base**.
+
 ## UI and UX
 
 Every component follows [docs/ui-rules.md](docs/ui-rules.md). `tests/rules.test.mjs` and `tests/contrast.test.mjs` check what a machine can.
@@ -13,9 +17,8 @@ Every component follows [docs/ui-rules.md](docs/ui-rules.md). `tests/rules.test.
 
 ## Code
 
-### SOLID, always
+### Library design
 
-- **Single responsibility:** one reason to change per file and package.
 - **Open/closed:** add a component or a behavior without editing lists. The registry, the framework files and the tests find it on their own.
 - **Liskov substitution:** a component accepts what the element it renders accepts.
 - **Interface segregation:** small props; no option that only one application needs.
@@ -27,10 +30,6 @@ Every component follows [docs/ui-rules.md](docs/ui-rules.md). `tests/rules.test.
 - Behavior is written once, in `packages/core/src/behaviors`, against the DOM.
 - Styles are written once, in `packages/styles/parts`.
 - A framework package only translates the node tree. Its component files are generated: never edit them by hand.
-
-### Early returns and negated guards
-
-Check what is wrong first, return, and leave the main path unindented. No `else` after `return`, no nested `if` when two guards do, no chained ternaries.
 
 ### Customization
 
@@ -58,14 +57,11 @@ Identifiers, documentation and interface texts are in English. Code comments are
 4. A new prop name is described in `apps/site/src/lib/props.mjs`; a new event, in `events.mjs`.
 5. `pnpm check`.
 
-## Commits
+## Differences from the base
 
-`type(scope): short description`, imperative, lowercase, in English: `feat`, `add`, `fix`, `refactor`, `delete`, `docs`, `test`, `chore`.
-
-- One logical change per commit.
-- A new version is committed as `chore(release): new version <version>`.
-- No `Co-Authored-By` lines and no session or tool links.
-- Author and committer are the person who owns the change, never a tool or an agent.
+- Identifiers, documentation and interface texts are in English; **code comments are in Spanish**.
+- Built-in texts are props with English defaults, not translation keys.
+- Effects and sounds are on by default at **medium** volume.
 
 ## Before committing
 
