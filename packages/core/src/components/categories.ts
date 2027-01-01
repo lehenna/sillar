@@ -1,4 +1,4 @@
-/* Cada módulo es una categoría. Una prueba revisa que ningún componente quede fuera. */
+/* Each module is a category. A test checks that no component is left out. */
 import type { Component } from '../component.js';
 import * as actions from './actions.js';
 import * as blocks from './blocks.js';

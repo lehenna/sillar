@@ -1,8 +1,8 @@
 name: Release
 
-# Publica en npm al crear la etiqueta vX.Y.Z (o la release de GitHub con ella).
-# A mano, desde Actions, solo ensaya salvo que se desmarque "dry-run".
-# Ver docs/releasing.md.
+# Publishes to npm when the vX.Y.Z tag is created (or the GitHub release for it).
+# Run by hand from Actions it only rehearses, unless "dry-run" is unchecked.
+# See docs/releasing.md.
 on:
   push:
     tags: ['v*']
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # publicación sin token (OIDC) y procedencia firmada
+      id-token: write # tokenless publishing (OIDC) and signed provenance
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -35,12 +35,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - name: npm con publicación de confianza
+      - name: npm with trusted publishing
         run: npm install --global npm@^11.15.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      # Solo hace falta el token mientras los paquetes no tengan "trusted publisher".
-      - name: Token de npm, si lo hay
+      # The token is only needed while the packages have no "trusted publisher".
+      - name: npm token, if there is one
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |

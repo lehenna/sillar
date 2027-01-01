@@ -1,5 +1,5 @@
 ---
-// Un componente pintado con su ejemplo, igual en el catálogo y en la demo.
+// A component painted with its example, the same in the catalog and in the demo.
 import * as sillar from '@sillarui/astro';
 import { html, type Component } from '@sillarui/core';
 import { sample } from '../lib/samples';
@@ -15,13 +15,13 @@ const views = sillar as unknown as Record<string, any>;
 const View = views[name];
 const { Button, DialogTrigger } = sillar;
 const modals = ['Dialog', 'Drawer', 'Sheet', 'ConfirmDialog', 'CommandPalette'];
-// Muestras con el mismo nombre de campo se desmarcarían entre sí: cada una lleva el suyo.
+// Samples with the same field name would uncheck each other: each gets its own.
 const given = { ...component.defaults, ...example.props } as { name?: unknown };
-// Solo si es de un campo: el nombre de una persona se queda como está.
+// Only for a field: a person's name stays as it is.
 const field = typeof given.name === 'string' && given.name !== '' && html(component, example.props).includes(`name="${given.name}"`);
 const own = field ? { name: `demo-${name}` } : {};
 const props = sample({ ...example.props, ...own, ...(usesId && { id: `demo-${name}` }) }) as object;
-// Los ejemplos de disposición traen solo "A · B · C": aquí se reparten en piezas para que se vea qué hacen.
+// Layout examples only carry "A · B · C": here they are split into pieces to show what they do.
 const pressed = ['ButtonGroup', 'Toolbar'].includes(name);
 const parts = (pressed || section === 'layout') && example.children?.includes(' · ') ? example.children.split(' · ') : [];
 ---

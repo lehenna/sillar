@@ -1,6 +1,6 @@
 /*
- * El archivo de tema (sillarui.theme.json) y su compilación a CSS. Puro: lo usan
- * igual el sitio en el navegador y la línea de comandos.
+ * The theme file (sillarui.theme.json) and its compilation to CSS. Pure: used
+ * alike by the site in the browser and by the command line.
  */
 import { extend, kebab, type Component } from './component.js';
 import { registry } from './registry.js';
@@ -13,14 +13,14 @@ export type Tokens = Record<string, string>;
 
 export interface ThemeFile {
   tokens?: { light?: Tokens; dark?: Tokens; shape?: Tokens };
-  /** Hover, pulsación y foco de todas las piezas. */
+  /** Hover, press and focus of all pieces. */
   effects?: Effects;
   components?: Record<string, { vars?: Tokens; effects?: Effects; defaults?: Record<string, string | number | boolean> }>;
   options?: { sounds?: boolean; ripple?: boolean; soundPack?: string };
 }
 
 const NAME = /^[a-z0-9-]+$/;
-// Un tema puede venir de una dirección ajena: nada que cierre la regla o cargue algo de fuera.
+// A theme may come from a foreign address: nothing that closes the rule or loads something from outside.
 const UNSAFE = /[;{}<>\\@]|\/\*|url\s*\(|image-set|expression\s*\(/i;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -37,7 +37,7 @@ function checkValues(where: string, values: unknown, allowed?: string[]): string
 
 const componentNamed = (name: string) => registry.find((component) => kebab(component.name) === name);
 
-/** Los valores por omisión solo valen para componentes y opciones que existen. */
+/** Defaults are only valid for components and options that exist. */
 function checkDefaults(name: string, values: unknown): string[] {
   if (values === undefined) return [];
   const component = componentNamed(name);
@@ -48,7 +48,7 @@ function checkDefaults(name: string, values: unknown): string[] {
   });
 }
 
-/** Lo que está mal en un tema; vacío si se puede compilar. */
+/** What is wrong in a theme; empty if it can be compiled. */
 export function checkTheme(theme: unknown): string[] {
   if (!isRecord(theme)) return ['the theme must be an object'];
   const { tokens = {}, components = {}, options = {}, effects, ...unknown } = theme as ThemeFile & Record<string, unknown>;
@@ -82,23 +82,23 @@ const rule = (selector: string, values: Tokens | undefined, prefix: string) => {
   return lines.length ? `${selector} {\n${lines.join('\n')}\n}\n` : '';
 };
 
-/** CSS sin capa: gana a la librería. Se importa después de sus estilos. */
+/** Unlayered CSS: beats the library. Import it after its styles. */
 export function compileTheme(theme: ThemeFile): string {
   assertValid(theme);
   const { tokens = {}, components = {}, effects } = theme;
   return [
     rule(':root', tokens.shape, '--sl-'),
-    // Lo claro no debe pisar lo oscuro que no se haya cambiado.
+    // Light values must not override dark ones that were not changed.
     rule(":root:not([data-theme='dark'])", tokens.light, '--sl-'),
     rule(":root[data-theme='dark']", tokens.dark, '--sl-'),
-    // Lo global va a cada pieza, para que los colores sigan a su "data-accent".
+    // Global values go on each piece, so colors follow its "data-accent".
     rule("[class*='sl-']", effectVars(effects), '--sl-all-'),
-    // Las variables escritas a mano mandan sobre las del efecto elegido.
+    // Hand-written variables override those of the chosen effect.
     ...Object.entries(components).map(([name, entry]) => rule(`.sl-${name}`, { ...effectVars(entry.effects), ...entry.vars }, '--sl-')),
   ].join('');
 }
 
-/** El código que pone las opciones; vacío si el tema no cambia ninguna. */
+/** The code that sets the options; empty if the theme changes none. */
 export function themeSetup(theme: ThemeFile): string {
   assertValid(theme);
   const { sounds, ripple, soundPack } = theme.options ?? {};
@@ -112,13 +112,13 @@ export function themeSetup(theme: ThemeFile): string {
 const withDefaults = (theme: ThemeFile) =>
   Object.entries(theme.components ?? {}).flatMap(([name, { defaults }]) => (defaults && Object.keys(defaults).length ? [{ base: componentNamed(name)!, defaults }] : []));
 
-/** Los componentes con los valores del tema, para usarlos en vez de los originales. */
+/** The components with the theme's values, to use instead of the originals. */
 export function themedComponents(theme: ThemeFile): Record<string, Component> {
   assertValid(theme);
   return Object.fromEntries(withDefaults(theme).map(({ base, defaults }) => [base.name, extend(base, base.name, defaults as object) as unknown as Component]));
 }
 
-/** El módulo que declara esos componentes; vacío si el tema no cambia ninguno. */
+/** The module that declares those components; empty if the theme changes none. */
 export function themeModule(theme: ThemeFile): string {
   assertValid(theme);
   const list = withDefaults(theme);
@@ -128,7 +128,7 @@ export function themeModule(theme: ThemeFile): string {
   return `import { extend, ${imports} } from '@sillarui/core';\n\n${lines.join('\n')}\n`;
 }
 
-/** El tema en una sola palabra, para una dirección o un comando. */
+/** The theme in a single word, for an address or a command. */
 export function encodeTheme(theme: ThemeFile): string {
   const bytes = new TextEncoder().encode(JSON.stringify(theme));
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -147,7 +147,7 @@ const luminance = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/** Contraste WCAG entre dos colores #rrggbb; undefined si no se puede saber. */
+/** WCAG contrast between two #rrggbb colors; undefined if it cannot be known. */
 export function contrast(first: string, second: string): number | undefined {
   if (![first, second].every((color) => /^#[0-9a-f]{6}$/i.test(color))) return undefined;
   const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a) as [number, number];

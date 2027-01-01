@@ -1,4 +1,4 @@
-// Cada aplicación carga solo los comportamientos que su página usa.
+// Each application loads only the behaviors its page uses.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';

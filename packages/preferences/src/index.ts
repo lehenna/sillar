@@ -1,12 +1,12 @@
 /*
- * Preferencias de quien usa la aplicación. Viven en una cookie para que el
- * servidor pinte la página ya con su tema: sin parpadeo y sin JavaScript.
+ * Preferences of whoever uses the application. They live in a cookie so the
+ * server paints the page already themed: no flicker and no JavaScript.
  */
 export interface Preferences {
   theme: 'system' | 'light' | 'dark';
   contrast: 'system' | 'normal' | 'more';
   motion: 'system' | 'full' | 'minimal';
-  /** Encendido; cada persona puede apagarlo. */
+  /** On; each person can turn it off. */
   sound: 'off' | 'on';
   volume: 'low' | 'medium' | 'high';
 }
@@ -26,18 +26,18 @@ export const COOKIE = 'prefs';
 const CHANGE = 'sl-preferences';
 const YEAR = 60 * 60 * 24 * 365;
 
-/** "theme.dark,sound.on": solo se guarda lo que difiere y es válido. */
+/** "theme.dark,sound.on": only what differs and is valid is saved. */
 export const serialize = (prefs: Preferences) =>
   keys.filter((key) => prefs[key] !== defaults[key]).map((key) => `${key}.${prefs[key]}`).join(',');
 
-/** Acepta la cabecera Cookie entera. Lo desconocido se ignora. */
+/** Accepts the whole Cookie header. Unknown entries are ignored. */
 export function parse(cookieHeader = '', name = COOKIE): Preferences {
   const raw = cookieHeader.split(';').map((c) => c.trim()).find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1) ?? '';
   const stored = Object.fromEntries(raw.split(',').map((pair) => pair.split('.')));
   return Object.fromEntries(keys.map((key) => [key, (allowed[key] as readonly string[]).includes(stored[key]) ? stored[key] : defaults[key]])) as unknown as Preferences;
 }
 
-/** Atributos de <html> para el servidor. Lo "system" lo resuelve el navegador. */
+/** <html> attributes for the server. "system" is resolved by the browser. */
 export function attributes(prefs: Preferences): Record<string, string> {
   const out: Record<string, string> = {};
   if (prefs.theme !== 'system') out['data-theme'] = prefs.theme;
@@ -52,12 +52,12 @@ const media = (query: string) => typeof matchMedia === 'function' && matchMedia(
 
 export const read = (name = COOKIE) => parse(document.cookie, name);
 
-/** Pone las preferencias ya resueltas en <html>. */
+/** Puts the resolved preferences on <html>. */
 export function apply(prefs: Preferences) {
   const root = document.documentElement;
   const dark = prefs.theme === 'dark' || (prefs.theme === 'system' && media('(prefers-color-scheme: dark)'));
   root.dataset.theme = dark ? 'dark' : 'light';
-  // Para Tailwind y CSS que esperan la clase.
+  // For Tailwind and CSS that expect the class.
   root.classList.toggle('dark', dark);
   root.toggleAttribute('data-contrast', false);
   if (prefs.contrast === 'more' || (prefs.contrast === 'system' && media('(prefers-contrast: more)'))) root.dataset.contrast = 'more';
@@ -80,7 +80,7 @@ export function watch(listener: () => void) {
   return () => removeEventListener(CHANGE, listener);
 }
 
-/** Script para el <head>: resuelve "system" antes del primer pintado. */
+/** Script for the <head>: resolves "system" before the first paint. */
 export function headScript(name = COOKIE) {
   return `(()=>{const n=${JSON.stringify(name + '=')},r=document.documentElement,
 c=document.cookie.split('; ').find(x=>x.startsWith(n)),p=Object.fromEntries((c?c.slice(n.length):'').split(',').map(x=>x.split('.'))),

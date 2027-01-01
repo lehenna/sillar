@@ -1,4 +1,4 @@
-// Contraste AA de los pares de color de cada estilo, en claro, oscuro y alto contraste.
+// AA contrast of the color pairs of each style, in light, dark and high contrast.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 
 const read = (path) => readFileSync(new URL(`../packages/${path}`, import.meta.url), 'utf8');
 
-/** Declaraciones de las reglas cuyo selector cumple la condición. */
+/** Declarations of the rules whose selector meets the condition. */
 function declarations(css, matches) {
   const out = {};
   for (const [, selector, body] of css.replace(/\/\*.*?\*\//gs, '').matchAll(/([^{}]+)\{([^{}]*)\}/g))

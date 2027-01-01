@@ -1,4 +1,4 @@
-// Ningún componente puede quedarse sin estilo.
+// No component may be left without style.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';

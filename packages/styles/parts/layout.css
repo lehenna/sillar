@@ -8,7 +8,7 @@
   .sl-stack { display: flex; flex-direction: column; }
   .sl-cluster { display: flex; flex-wrap: wrap; align-items: center; }
   .sl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--sl-grid-min), 100%), 1fr)); }
-  /* Cifras, ventajas y planes son un juego cerrado: llenan la fila en vez de dejar columnas vacías. */
+  /* Stats, features and plans are a closed set: they fill the row instead of leaving empty columns. */
   :is(.sl-stat-grid, .sl-feature-grid, .sl-pricing-section) .sl-grid { grid-template-columns: repeat(auto-fit, minmax(min(var(--sl-grid-min), 100%), 1fr)); }
   [data-gap='none'] { --sl-gap: 0; }
   [data-gap='xs'] { --sl-gap: 0.25rem; }
@@ -21,7 +21,7 @@
 
   .sl-split { display: grid; grid-template-columns: var(--sl-split); gap: var(--sl-gap, 1.5rem); }
   .sl-split > * { min-width: 0; }
-  /* En pantalla angosta dos columnas no caben: la principal va primero y el costado debajo. */
+  /* On a narrow screen two columns do not fit: the main one goes first and the side one below. */
   @media (max-width: 40rem) { .sl-split { grid-template-columns: minmax(0, 1fr); } }
   .sl-spacer { flex: none; }
   .sl-center { display: grid; place-items: center; min-height: var(--sl-center-height, 6rem); text-align: center; }

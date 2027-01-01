@@ -1,4 +1,4 @@
-// El generador para componentes propios: lo que escribe funciona con cada framework.
+// The generator for own components: what it writes works with each framework.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

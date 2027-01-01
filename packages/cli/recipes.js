@@ -1,19 +1,19 @@
-// Cómo se arma cada componente con sus piezas, escrito una sola vez.
-// compose.js lo traduce a React, Vue o Astro; las expresiones son JavaScript válido en los tres.
+// How each component is assembled from its pieces, written once.
+// compose.js translates it to React, Vue or Astro; the expressions are valid JavaScript in all three.
 
-// Lo comparten las recetas de blocks y sections.
-/** Una pieza con sus atributos y lo que lleva dentro. */
+// Shared by the block and section recipes.
+/** A piece with its attributes and what it holds. */
 export const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children });
-/** Uno por elemento de la lista; "key" lo distingue. */
+/** One per list item; "key" tells them apart. */
 export const each = (list, as, key, ...children) => ({ each: list, as, key, children });
 export const when = (test, ...children) => ({ when: test, children });
 export const text = (expression) => ({ text: expression });
 export const slot = () => ({ slot: true });
-/** Lo que va a un hueco con nombre de la pieza. */
+/** What goes into a named slot of the piece. */
 export const into = (name, ...children) => ({ into: name, children });
-/** Un hueco que el componente copiado ofrece igual a quien lo usa. */
+/** A slot the copied component offers in turn to whoever uses it. */
 export const forward = (name) => ({ forward: name });
-/** Los atributos que salen tal cual de un elemento de la lista. */
+/** The attributes taken as they are from a list item. */
 export const from = (item, ...keys) => Object.fromEntries(keys.map((key) => [key, `${item}.${key}`]));
 
 const list = (type) => `${type}[]`;
@@ -24,7 +24,7 @@ const menuItem = "type Item = { label?: string; href?: string; icon?: string; sh
 const navLinks = (items = 'items') => each(items, 'item', 'item.label', el('NavLink', from('item', 'href', 'current', 'icon', 'count', 'tooltip'), text('item.label')));
 const iconLinks = each('items', 'item', 'item.label', el('IconLink', from('item', 'href', 'current', 'icon', 'count', 'tooltip'), text('item.label')));
 
-/** Una barra de enlaces: su raíz y un NavLink por cada uno. */
+/** A link bar: its root and one NavLink for each. */
 const bar = (root) => ({ props: { items: list('Link') }, types: link, tree: el(root, {}, navLinks()) });
 
 const choiceGroup = (root, type) => ({
@@ -40,7 +40,7 @@ const menuEntries = each('items', 'item', 'at',
 
 export default {
   Accordion: {
-    // Con el mismo "name" solo queda uno abierto; sin decirlo, el grupo es esta lista.
+    // With the same "name" only one stays open; if unsaid, the group is this list.
     props: { items: list('Item'), name: 'string' },
     types: 'type Item = { id: string; label: string; content?: string; icon?: string; count?: string | number };',
     tree: el('AccordionRoot', {}, each('items', 'item', 'item.id', el('AccordionItem', { name: 'name ?? items[0]?.id' }, el('AccordionTrigger', from('item', 'icon', 'count'), text('item.label')), el('AccordionContent', {}, text('item.content'))))),
@@ -82,7 +82,7 @@ export default {
       each('tabs', 'tab', 'tab.id', el('CodeTabsContent', { value: 'tab.id', selected: 'tab.id === tabs[0].id' }, text('tab.content')))),
   },
   Combobox: {
-    // La raíz es un campo sin JavaScript: los avisos se escuchan en la pieza que los da.
+    // The root is a field without JavaScript: events are listened for on the piece that emits them.
     events: 'ComboboxRoot',
     props: { id: 'string', label: 'string', options: list('Option'), name: 'string', placeholder: 'string' },
     types: option,

@@ -1,6 +1,6 @@
 /*
- * Traducción sin estado global: cada petición crea la suya, así el servidor
- * puede atender varios idiomas a la vez.
+ * Translation without global state: each request creates its own, so the server
+ * can serve several languages at once.
  */
 export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 export type Messages = Record<string, string | Plural>;
@@ -9,8 +9,8 @@ export type Params = Record<string, string | number>;
 const fill = (text: string, params: Params) => text.replace(/\{(\w+)\}/g, (all, name: string) => String(params[name] ?? all));
 
 /**
- * El idioma de respaldo define las claves: a los demás les puede faltar alguna,
- * pero no inventarlas.
+ * The fallback language defines the keys: others may be missing some,
+ * but not invent them.
  */
 export function createI18n<M extends Messages>(dictionaries: Record<string, Partial<M>> & { [fallback: string]: Partial<M> }, locale: string, fallback: string, base = dictionaries[fallback] as M) {
   const messages = { ...base, ...dictionaries[locale] } as M;
@@ -29,7 +29,7 @@ export function createI18n<M extends Messages>(dictionaries: Record<string, Part
   };
 }
 
-/** "es-MX,es;q=0.9,en;q=0.8" en orden de preferencia. */
+/** "es-MX,es;q=0.9,en;q=0.8" in order of preference. */
 export const acceptedLocales = (header = '') =>
   header
     .split(',')
@@ -42,7 +42,7 @@ export const acceptedLocales = (header = '') =>
     .sort((a, b) => b.q - a.q)
     .map((item) => item.tag);
 
-/** El primer candidato disponible, también por idioma base (es-MX → es). */
+/** The first available candidate, also by base language (es-MX → es). */
 export function matchLocale(available: readonly string[], fallback: string, ...candidates: (string | undefined | null)[]) {
   const find = (tag: string) => available.find((l) => l.toLowerCase() === tag.toLowerCase());
   for (const candidate of candidates) {

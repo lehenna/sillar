@@ -38,7 +38,7 @@ function write(folder, output) {
   console.log(`${Object.keys(output).length} files written to ${folder}`);
 }
 
-/** Un tema llega como archivo o como el código que da el sitio. */
+/** A theme arrives as a file or as the code the site gives. */
 const read = (source) => (source && existsSync(source) ? readFileSync(source, 'utf8') : source);
 
 if (command === 'init') {
@@ -49,7 +49,7 @@ if (command === 'init') {
     for (const note of done.notes) console.log(note);
     for (const command of [done.install, done.devInstall].filter(Boolean)) {
       if (values['no-install']) console.log(`Install: ${command.join(' ')}`);
-      // Con shell: en Windows los gestores son archivos .cmd. Los argumentos son fijos.
+      // With a shell: on Windows package managers are .cmd files. The arguments are fixed.
       else if (spawnSync(command.join(' '), { stdio: 'inherit', shell: true }).status !== 0) fail(`Could not install with ${command.join(' ')}`);
     }
   } catch (error) {
@@ -106,7 +106,7 @@ if (command === 'audit') {
 
 if (!values.out) fail(usage);
 const chosen = frameworks.filter((name) => values[name]);
-// Cada framework vive en su carpeta: la ruta al módulo se mide desde ahí.
+// Each framework lives in its own folder: the module path is measured from there.
 const path = relative(join(resolve(values.out), 'framework'), resolve(entry)).split(sep).join('/').replace(/\.ts$/, '.js');
 const from = values.from ?? (path.startsWith('.') ? path : `./${path}`);
 const output = files(module, { from, targets: chosen.length ? chosen : frameworks });

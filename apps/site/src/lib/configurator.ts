@@ -1,4 +1,4 @@
-// Estado del tema en el navegador: se aplica al momento, se guarda y viaja en la dirección.
+// Theme state in the browser: applied at once, saved and carried in the address.
 import {
   applyTheme, compileTheme, themeModule, configureFeedback, contrast, copy, currentTheme, decodeTheme, encodeTheme, themeSetup, toast, useSoundPack, watchTheme, type StateName, type ThemeFile,
 } from '@sillarui/core';
@@ -23,7 +23,7 @@ function initial(): ThemeFile {
     if (code) return decodeTheme(code);
     return decodeTheme(localStorage.getItem('sl-site-theme') ?? encodeTheme({}));
   } catch {
-    // Un enlace roto no puede dejar la página sin configurador.
+    // A broken link must not leave the page without a configurator.
     return {};
   }
 }
@@ -42,7 +42,7 @@ function paint() {
   component.preview(theme);
 }
 
-/** Un valor como se ve ahora; los colores, en #rrggbb. */
+/** A value as it looks now; colors as #rrggbb. */
 function shown(token: string) {
   if (token.startsWith('color-')) return shownColor(document.documentElement, token);
   return getComputedStyle(document.documentElement).getPropertyValue(`--sl-${token}`).trim();
@@ -62,7 +62,7 @@ function ratios() {
   );
 }
 
-/** Pone en los controles lo que dice el tema (o lo que se ve, si no lo cambia). */
+/** Puts in the controls what the theme says (or what is shown, if it does not change it). */
 function fill() {
   const mode = currentTheme();
   for (const input of all('input[name=mode]')) input.checked = input.value === mode;
@@ -86,7 +86,7 @@ function fill() {
   ratios();
 }
 
-/** Guarda el estado anterior una vez por gesto, no por cada paso de un deslizador. */
+/** Saves the previous state once per gesture, not on every step of a slider. */
 function record() {
   if (recorded === JSON.stringify(theme)) return;
   history.push(recorded);
@@ -180,7 +180,7 @@ function files() {
   };
 }
 
-/** La pestaña de la exportación que se está mirando. */
+/** The export tab being viewed. */
 function openFile() {
   const tab = one('#export [role=tab][aria-selected=true]');
   return files()[tab.id.split('-')[1] as keyof ReturnType<typeof files>];
@@ -196,7 +196,7 @@ function download({ name, content }: { name: string; content: string }) {
   URL.revokeObjectURL(url);
 }
 
-// El diálogo se abre con su propio comportamiento: los archivos se escriben al abrirlo.
+// The dialog opens with its own behavior: the files are written when it opens.
 one('#export').addEventListener('sl-open', write);
 const refresh = () => {
   fill();

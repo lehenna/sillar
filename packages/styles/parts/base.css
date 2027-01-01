@@ -53,7 +53,7 @@
 
   @keyframes sl-press { from { --sl-ripple: 0%; --sl-ripple-alpha: 35%; } to { --sl-ripple: 160%; --sl-ripple-alpha: 0%; } }
 
-  /* Lo mínimo: por preferencia en la aplicación o, sin elegir, por el sistema. */
+  /* The minimum: by the application's preference or, if none chosen, by the system. */
   :root[data-motion='minimal'] :is([class*='sl-'], [class*='sl-']::before, [class*='sl-']::after, [class*='sl-'] *) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -78,7 +78,7 @@
     animation: sl-press 0.55s ease-out;
   }
 
-  /* Tooltip propio: el nativo no se puede estilar. */
+  /* Own tooltip: the native one cannot be styled. */
   .sl-count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3125rem; border-radius: 999px; background: var(--sl-color-surface-2); color: var(--sl-color-text); font: 700 0.6875rem var(--sl-font-mono); }
   [data-tip] { position: relative; }
   [data-tip]::after {
@@ -97,7 +97,7 @@
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    /* Oculto del todo: invisible seguiría ocupando sitio y desbordaría la página en los bordes. */
+    /* Fully hidden: merely invisible it would still take room and overflow the page at the edges. */
     display: none;
     transition: opacity var(--sl-fast), translate var(--sl-fast) var(--sl-ease), display var(--sl-fast) allow-discrete;
   }

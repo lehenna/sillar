@@ -4,7 +4,7 @@ import { flatten, isSlot, type Child, type Element } from './node.js';
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'source', 'track', 'wbr']);
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Contenido ya en HTML de cada hueco. */
+/** Content already in HTML for each slot. */
 export type Slots = Record<string, string | undefined>;
 
 function attributes(attrs: Element['attrs']) {
@@ -33,13 +33,13 @@ export function renderToString(node: Element, slots: Slots = {}): string {
   return `${open}${children(node.children, slots)}</${node.tag}>`;
 }
 
-/** Necesita navegador si con alguna combinación de sus opciones pide un comportamiento. */
+/** Needs a browser if with some combination of its options it asks for a behavior. */
 export function needsClient<P extends object>(component: Component<P>) {
   const flags = Object.fromEntries(Object.entries(component.defaults).filter(([, value]) => typeof value === 'boolean').map(([key]) => [key, true]));
   const { props = {}, slots } = component.example;
   return [{}, props, { ...props, ...flags }, { ...props, ...flags, loading: false }].some((input) => html(component, input, slots).includes('data-sl='));
 }
 
-/** HTML de un componente sin framework alguno. */
+/** HTML of a component with no framework at all. */
 export const html = <P extends object>(component: Component<P>, props: Record<string, unknown> = {}, slots: Slots = {}, id = 'sl') =>
   renderToString(resolve(component, props, id), slots);

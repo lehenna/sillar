@@ -1,6 +1,6 @@
 /*
- * Textos que traen los componentes, indexados por el original en inglés. Solo
- * se traducen los valores por omisión: lo que escribe la aplicación no se toca.
+ * Texts the components ship with, indexed by the English original. Only
+ * default values are translated: what the application writes is not touched.
  */
 const messages: Record<string, Record<string, string>> = {
   es: {
@@ -19,7 +19,7 @@ const messages: Record<string, Record<string, string>> = {
 
 let preferred: string | undefined;
 
-/** Para aplicaciones de un solo idioma. Con varios, pasa "locale" a cada componente. */
+/** For single-language applications. With several, pass "locale" to each component. */
 export const setLocale = (locale: string | undefined) => void (preferred = locale);
 export const addMessages = (locale: string, entries: Record<string, string>) => void (messages[locale] = { ...messages[locale], ...entries });
 export const defaultLocale = () => preferred;

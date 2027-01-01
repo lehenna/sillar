@@ -1,7 +1,7 @@
 /*
- * El estilo por omisión de Sillar UI: petróleo y azafrán de Blobgate, con las
- * curvas y el ritmo del portafolio y bbxlang. Cada aplicación reemplaza lo que
- * quiera fuera de la capa.
+ * The default style of Sillar UI: Blobgate's petrol and saffron, with the
+ * curves and rhythm of the portfolio and bbxlang. Each application replaces what
+ * it wants outside the layer.
  */
 @layer sillarui.tokens {
   :root {
@@ -55,7 +55,7 @@
     --sl-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
   }
 
-  /* Alto contraste: se suma al tema claro u oscuro. */
+  /* High contrast: added on top of the light or dark theme. */
   :root[data-contrast='more'] {
     --sl-color-bg: light-dark(#ffffff, #000000) !important;
     --sl-color-surface: light-dark(#ffffff, #000000) !important;
@@ -72,8 +72,8 @@
   }
 
   /*
-   * Acentos: data-accent en cualquier contenedor recolorea lo que hay dentro,
-   * para que una vista no sea de un solo color.
+   * Accents: data-accent on any container recolors what is inside,
+   * so a view is not a single color.
    */
   [data-accent] {
     --sl-color-accent: light-dark(var(--sl-hue-light), var(--sl-hue-dark));

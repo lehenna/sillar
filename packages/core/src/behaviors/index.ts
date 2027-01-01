@@ -5,11 +5,11 @@ import { catalog } from './catalog.js';
 export { emit, scope, type Behavior, type Cleanup } from './dom.js';
 export { openDialog, toast, type ToastOptions } from './overlay.js';
 
-/** Los ya cargados o registrados, por nombre de data-sl. */
+/** The ones already loaded or registered, by data-sl name. */
 const behaviors = new Map<string, Behavior>();
 const loading = new Map<() => Promise<object>, Promise<void>>();
 
-/** Trae el módulo de un comportamiento propio de la librería. */
+/** Brings in the module of one of the library's own behaviors. */
 function load(name: string): Promise<void> | undefined {
   const entry = catalog[name];
   if (!entry || behaviors.has(name)) return undefined;
@@ -18,7 +18,7 @@ function load(name: string): Promise<void> | undefined {
     loading.get(source) ??
     source().then((module) => {
       for (const [other, [from, key]] of Object.entries(catalog)) {
-        // Lo que la aplicación registró con el mismo nombre manda.
+        // What the application registered under the same name wins.
         if (from === source && !behaviors.has(other)) behaviors.set(other, (module as Record<string, Behavior>)[key]!);
       }
     });
@@ -26,24 +26,24 @@ function load(name: string): Promise<void> | undefined {
   return pending;
 }
 
-/** Carga por adelantado: para pruebas, o para no esperar al primer uso. */
+/** Loads ahead of time: for tests, or to avoid waiting on first use. */
 export const loadBehaviors = async (names: string[] = behaviorNames()) => void (await Promise.all(names.map(load)));
 
 let started = false;
 
 export function register(name: string, behavior: Behavior) {
   behaviors.set(name, behavior);
-  // La página ya arrancó: lo que esperaba este nombre se activa ahora.
+  // The page has already started: whatever was waiting for this name activates now.
   if (started) mountAll(document.body);
 }
 export const behaviorNames = () => [...new Set([...Object.keys(catalog), ...behaviors.keys()])];
 
 export interface BehaviorContext {
   root: HTMLElement;
-  /** Escucha en la raíz, o en otro destino, y suelta solo. */
+  /** Listens on the root, or another target, and releases by itself. */
   on: (type: string, listener: (event: any) => void, target?: EventTarget) => void;
   add: (cleanup: Cleanup) => void;
-  /** Devuelve cómo cancelarlo. */
+  /** Returns how to cancel it. */
   timeout: (run: () => void, ms: number) => Cleanup;
   emit: (name: string, detail?: unknown) => void;
   find: (selector: string) => HTMLElement | null;
@@ -51,7 +51,7 @@ export interface BehaviorContext {
   reducedMotion: () => boolean;
 }
 
-/** register() con la limpieza resuelta: todo lo pedido aquí se deshace solo. */
+/** register() with cleanup handled: everything requested here is undone by itself. */
 export function behavior(name: string, setup: (context: BehaviorContext) => void) {
   register(name, (root) => {
     const s = scope();
@@ -75,12 +75,12 @@ export function behavior(name: string, setup: (context: BehaviorContext) => void
   });
 }
 
-/** Por elemento, lo que deshace cada comportamiento ya activo. */
+/** Per element, what undoes each behavior already active. */
 const mounted = new WeakMap<Element, Map<string, Cleanup | void>>();
-/** Los que aún se están cargando: soltar el elemento los cancela. */
+/** The ones still loading: releasing the element cancels them. */
 const waiting = new WeakMap<Element, Set<string>>();
 
-/** Activa los comportamientos de un elemento. Montarlo dos veces no hace nada. */
+/** Activates an element's behaviors. Mounting it twice does nothing. */
 export function mount(element: HTMLElement): Cleanup {
   const active = mounted.get(element) ?? new Map<string, Cleanup | void>();
   mounted.set(element, active);
@@ -93,12 +93,12 @@ export function mount(element: HTMLElement): Cleanup {
   };
   const loads = wanted.map(load).filter(Boolean);
   if (!loads.length) wanted.forEach(activate);
-  // Se activan juntos y en su orden, cuando todos hayan llegado.
+  // They activate together and in order, once all have arrived.
   if (loads.length) {
     wanted.forEach((name) => queued.add(name));
     Promise.all(loads).then(
       () => wanted.filter((name) => queued.delete(name)).forEach(activate),
-      // Sin red el marcado sigue sirviendo; la próxima vez se vuelve a intentar.
+      // Without network the markup still works; it is retried next time.
       (error) => {
         loading.clear();
         wanted.forEach((name) => queued.delete(name));
@@ -119,7 +119,7 @@ function unmount(element: Element, names?: string[]) {
   }
 }
 
-/** Activa los de un árbol entero, incluida su raíz. */
+/** Activates those of a whole tree, root included. */
 export function mountAll(root: HTMLElement): Cleanup {
   const elements = [...(root.matches('[data-sl]') ? [root] : []), ...root.querySelectorAll<HTMLElement>('[data-sl]')];
   const cleanups = elements.map(mount);
@@ -129,8 +129,8 @@ export function mountAll(root: HTMLElement): Cleanup {
 const within = (node: Node) => (node instanceof HTMLElement ? [node, ...node.querySelectorAll<HTMLElement>('[data-sl]')] : []);
 
 /**
- * Activa un árbol y lo que aparezca después en él (una tabla tras cargar), y
- * suelta lo que desaparezca. Devuelve cómo deshacerlo todo.
+ * Activates a tree and whatever appears in it later (a table after loading), and
+ * releases what disappears. Returns how to undo it all.
  */
 export function mountLive(root: HTMLElement): Cleanup {
   mountAll(root);
@@ -148,7 +148,7 @@ export function mountLive(root: HTMLElement): Cleanup {
   };
 }
 
-/** Para páginas sin framework: activa lo que hay y lo que llegue después. */
+/** For pages without a framework: activates what is there and what arrives later. */
 export function start() {
   if (started || typeof document === 'undefined') return;
   started = true;

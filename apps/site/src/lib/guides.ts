@@ -1,4 +1,4 @@
-// Las guías son los Markdown del repositorio: se escriben una vez y aquí solo se pintan.
+// The guides are the repository's Markdown: written once and only rendered here.
 import { root } from './sections';
 
 interface Markdown {
@@ -8,10 +8,10 @@ interface Markdown {
 const files = import.meta.glob<Markdown>(['../../../../docs/guide/*.md', '../../../../packages/cli/README.md'], { eager: true });
 const repository = 'https://github.com/lehenna/sillarui/blob/main/';
 
-/** La guía del CLI es su README; las demás se ordenan por el número del nombre. */
+/** The CLI guide is its README; the others are ordered by the number in the name. */
 const slugOf = (path: string) => (path.endsWith('cli/README.md') ? 'cli' : path.split('/').pop()!.replace(/^\d+-|\.md$/g, ''));
 
-/** Los enlaces entre guías quedan dentro del sitio; los demás, en el repositorio. */
+/** Links between guides stay inside the site; the rest go to the repository. */
 function link(href: string, from: string): string {
   if (/^([a-z]+:|#|\/)/.test(href)) return href;
   const target = new URL(href, `https://repo/${from}`);

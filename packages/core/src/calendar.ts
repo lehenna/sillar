@@ -1,12 +1,12 @@
 import { h, type Element } from './node.js';
 
-/** "AAAA-MM" de hoy. */
+/** Today's "YYYY-MM". */
 export const thisMonth = (today = new Date()) => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
-/** Todo lo que se ve de un mes: lo usan el servidor y el navegador. */
+/** Everything visible in a month: used by the server and the browser. */
 export function monthView(month: string, value: string, locale: string) {
   const [year, number] = month.split('-').map(Number) as [number, number];
-  const offset = (new Date(year, number - 1, 1).getDay() + 6) % 7; // semana desde el lunes
+  const offset = (new Date(year, number - 1, 1).getDay() + 6) % 7; // week starting on Monday
   const length = new Date(year, number, 0).getDate();
   const days = Array.from({ length }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`);
   const active = days.includes(value) ? value : days[0]!;

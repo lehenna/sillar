@@ -6,7 +6,7 @@ import { bindings, element, type SillarProps } from './tree.js';
 
 export type { SillarProps } from './tree.js';
 
-/** Componentes con comportamiento: se pintan en el servidor y despiertan en el navegador. */
+/** Components with behavior: painted on the server and awakened in the browser. */
 export function create<P extends object>(component: Component<P>) {
   const Sillar = forwardRef<HTMLElement, SillarProps<P>>((input, ref) => {
     const { children: content, slots, ...rest } = input as Record<string, unknown> & { slots?: Record<string, ReactNode> };

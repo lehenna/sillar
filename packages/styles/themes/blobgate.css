@@ -1,2 +1,2 @@
-/* Blobgate es el estilo por omisión; aquí para poder volver a él. */
+/* Blobgate is the default style; here so one can return to it. */
 [data-style='blobgate'] { --sl-radius-control: 999px; --sl-radius: 1rem; }

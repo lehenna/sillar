@@ -4,7 +4,7 @@ import { defineComponent, onMounted } from 'vue';
 export * from './components.js';
 export { create, createStatic } from './create.js';
 
-/** Ripple y sonidos en toda la aplicación. Se pone una vez, en el layout. */
+/** Ripple and sounds across the whole application. Add it once, in the layout. */
 export const Feedback = defineComponent({
   name: 'Feedback',
   setup() {

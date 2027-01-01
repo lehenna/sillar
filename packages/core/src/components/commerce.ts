@@ -1,6 +1,6 @@
 /*
- * Piezas de tienda. Solo pintan: precios, existencias y reglas los pone la
- * aplicación, que escucha los botones por su "value".
+ * Shop pieces. They only paint: prices, stock and rules come from the
+ * application, which listens to the buttons by their "value".
  */
 import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';
@@ -16,8 +16,13 @@ export const PriceTag = define('PriceTag', { amount: '', original: '', note: '',
   h('span', {}, h('strong', {}, p.amount), p.original && h('s', { 'aria-label': `${p.originalLabel} ${p.original}` }, p.original), p.note && h('small', {}, p.note)),
   { props: { amount: '$9', original: '$12', note: '-25%' } });
 
+const stockLevel = (stock: number, low: number) => {
+  if (stock <= 0) return 'out';
+  return stock <= low ? 'low' : 'in';
+};
+
 export const StockStatus = define('StockStatus', { stock: 0, low: 5, inLabel: 'In stock', lowLabel: 'Only a few left', outLabel: 'Out of stock' }, (p) => {
-  const level = p.stock <= 0 ? 'out' : p.stock <= p.low ? 'low' : 'in';
+  const level = stockLevel(p.stock, p.low);
   return h('span', { 'data-level': level }, h('i', { 'aria-hidden': 'true' }), { out: p.outLabel, low: p.lowLabel, in: p.inLabel }[level]);
 }, { props: { stock: 3 } });
 
@@ -56,7 +61,7 @@ export const WishlistItem = define('WishlistItem', { title: '', price: '', image
   { props: { title: 'Notebook', price: '$9' } });
 
 export const RatingBreakdown = define('RatingBreakdown', { counts: [] as number[], label: 'Ratings' }, (p) => {
-  // Las cuentas van de una estrella a cinco.
+  // Counts go from one star to five.
   const all = p.counts.reduce((a, b) => a + b, 0) || 1;
   const average = p.counts.reduce((sum, n, at) => sum + n * (at + 1), 0) / all;
   return h('div', { role: 'group', 'aria-label': p.label }, h('p', {}, h('strong', {}, average.toFixed(1)), use(Stars, { value: average })),

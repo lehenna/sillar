@@ -3,7 +3,7 @@
 import { enableFeedback } from '@sillarui/core';
 import { useEffect } from 'react';
 
-/** Ripple y sonidos en toda la aplicación. Se pone una vez, en el layout. */
+/** Ripple and sounds across the whole application. Add it once, in the layout. */
 export function Feedback() {
   useEffect(enableFeedback, []);
   return null;

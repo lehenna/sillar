@@ -1,6 +1,6 @@
 name: Site
 
-# Publica apps/site en GitHub Pages con cada cambio de main.
+# Publishes apps/site to GitHub Pages on every change to main.
 on:
   push:
     branches: [main]

@@ -12,7 +12,7 @@ const claims = [
 
 const claimed = claims.flatMap((screen) => screen.claims);
 
-/** Una categoría que ninguna pantalla pide cae en la última: ningún componente se queda fuera de la demo. */
+/** A category no screen asks for falls into the last one: no component is left out of the demo. */
 export const screens = claims.map((screen, index) => ({
   id: screen.id,
   label: screen.label,

@@ -125,7 +125,7 @@
   .sl-gallery dialog { padding: 0; border: 0; background: none; cursor: zoom-out; }
   .sl-gallery dialog img { max-width: 90vw; max-height: 90vh; }
 
-  /* El acento se nota: rótulos, bordes y marcas. */
+  /* The accent shows: labels, borders and marks. */
   .sl-card[data-accent], .sl-feature-card[data-accent] { border-top: 3px solid var(--sl-color-accent); }
   .sl-stat[data-accent] { padding-left: 0.875rem; border-left: 3px solid var(--sl-color-accent); }
 }

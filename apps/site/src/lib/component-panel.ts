@@ -1,4 +1,4 @@
-/* El panel del componente elegido: sus opciones y las variables que usa. */
+/* The panel of the chosen component: its options and the variables it uses. */
 import { Button, choicesOf, ColorInput, html, Input, kebab, registry, Segmented, stateEffects, Switch, type Component, type StateName, type ThemeFile } from '@sillarui/core';
 import { withEffect } from './effects';
 import { shownColor } from './shown';
@@ -6,7 +6,7 @@ import { variablesOf } from './variables';
 
 type Entry = NonNullable<ThemeFile['components']>[string];
 
-/** Propiedades que son el contenido o el estado de un uso, no una preferencia del tema. */
+/** Properties that are the content or state of one use, not a theme preference. */
 const state = ['busy', 'disabled', 'type', 'checked', 'open', 'value', 'current', 'active', 'loading', 'pressed', 'selected'];
 const colorName = /(^color-|-(bg|text|color|border)$)/;
 const words = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('-', ' ').toLowerCase();
@@ -18,7 +18,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
   const entryOf = (name: string): Entry => theme().components?.[kebab(name)] ?? {};
   const rootOf = (preview: HTMLElement) => preview.querySelector<HTMLElement>(`.stage .sl-${kebab(preview.id)}`);
 
-  /** Vuelve a dibujar, en el navegador, los ejemplos cuyas opciones cambiaron. */
+  /** Redraws, in the browser, the examples whose options changed. */
   function preview(next: ThemeFile) {
     for (const article of document.querySelectorAll<HTMLElement>('.preview')) {
       const component = find(article.id);
@@ -42,7 +42,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
       .flatMap((prop) => {
         const value = chosen[prop] ?? component.example.props?.[prop as never] ?? defaults[prop];
         const field = (markup: string) => [`<div data-prop="${prop}">${markup}</div>`];
-        // La leyenda del control solo la oye quien usa lector: aquí se repite a la vista.
+        // Only screen reader users hear the control's legend: repeated here on screen.
         if (choices[prop]) return field(`<h4 aria-hidden="true">${words(prop)}</h4>` + html(Segmented, { legend: words(prop), name: `o-${prop}`, value: String(value), options: choices[prop].map((v) => ({ value: String(v), label: String(v) })) }));
         if (typeof defaults[prop] === 'boolean') return field(html(Switch, { label: words(prop), name: `o-${prop}`, checked: value === true }, {}, `o-${prop}`));
         return [];
@@ -100,7 +100,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     if (!value) delete vars[name];
     else if (!colorName.test(name)) vars[name] = value;
     else if (/^#[0-9a-f]{6}$/i.test(value)) {
-      // Cada modo guarda su color; el otro lado se conserva si ya se eligió.
+      // Each mode keeps its color; the other side is preserved if already chosen.
       const [light, dark] = /^light-dark\((#\w+), (#\w+)\)$/.exec(vars[name] ?? '')?.slice(1) ?? [value, value];
       const isDark = document.documentElement.dataset.theme === 'dark';
       vars[name] = `light-dark(${isDark ? light : value}, ${isDark ? value : dark})`;
@@ -113,7 +113,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     const values = choicesOf(component)[prop];
     const value = input.type === 'checkbox' ? input.checked : (values?.find((v) => String(v) === input.value) ?? input.value);
     const defaults = { ...entry.defaults, [prop]: value };
-    // Lo que coincide con el original no se guarda: el tema solo dice lo que cambia.
+    // What matches the original is not saved: the theme only states what changes.
     if ((component.defaults as Record<string, unknown>)[prop] === value) delete defaults[prop];
     save(component.name, { ...entry, defaults }, true);
   }
@@ -138,7 +138,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
     const article = target.closest<HTMLElement>('.preview');
     if (!article) return;
     select(article);
-    // En pantallas chicas el panel es un cajón: solo se abre si se pide.
+    // On small screens the panel is a drawer: it only opens on request.
     const drawer = document.querySelector<HTMLElement>('.sl-app-shell > .sl-app-panel')!;
     if (target.closest('[data-configure]') && matchMedia('(max-width: 63.99rem)').matches) drawer.showPopover();
   });
@@ -158,7 +158,7 @@ export function componentPanel(panel: HTMLElement, theme: () => ThemeFile, chang
       const component = selected && find(selected.id);
       if (!component) return;
       const variable = input.closest<HTMLElement>('[data-var]')?.dataset.var;
-      // Los colores de la paleta son radios aparte: su valor llega por el campo de texto.
+      // Palette colors are separate radios: their value arrives through the text field.
       if (variable) return input.type === 'radio' ? undefined : setVariable(component, variable, input.value.trim(), settled);
       const interaction = input.closest<HTMLElement>('[data-state]')?.dataset.state as StateName | undefined;
       if (interaction) return settled ? setEffect(component, interaction, input.value) : undefined;

@@ -1,4 +1,4 @@
-// Los estilos de Sillar UI, con solo las reglas de lo que la aplicación usa.
+// Sillar UI styles, with only the rules for what the application uses.
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve } from 'node:path';
@@ -13,17 +13,17 @@ function filesIn(path, skip = skipped) {
 }
 
 /**
- * Los componentes que un código importa, y las clases "sl-" que escribe a mano.
- * "libraries": paquetes propios que reexportan Sillar UI; "library": el código es de uno.
+ * The components some code imports, and the "sl-" classes it writes by hand.
+ * "libraries": own packages that re-export Sillar UI; "library": the code belongs to one.
  */
 export function used(code, { libraries = [], library = false } = {}) {
   const names = new Set();
   let everything = false;
   const from = ['@sillarui/(?:react|react/static|vue|astro|core)', ...libraries.map((name) => `${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/[^'"]*)?`)].join('|');
   for (const [, verb, clause, source] of code.matchAll(new RegExp(`(import|export)\\s+(?:type\\s+)?([^;'"]*?)\\s*from\\s*['"](${from})['"]`, 'g'))) {
-    // Un paquete propio que lo pasa todo (export *) no usa nada: cuenta lo que se le pida a él.
+    // An own package that passes everything through (export *) uses nothing: what counts is what is asked of it.
     const passes = library && verb === 'export' && clause.trim() === '*';
-    // Con "* as" no se sabe cuáles se usan: entran todos.
+    // With "* as" it is unknown which are used: all of them go in.
     if (clause.includes('*') && source !== '@sillarui/core' && !passes) everything = true;
     for (const part of clause.match(/\{([^}]*)\}/)?.[1]?.split(',') ?? []) {
       const name = part.trim().split(/\s+as\s+/)[0];
@@ -33,7 +33,7 @@ export function used(code, { libraries = [], library = false } = {}) {
   return { names, everything, written: code.match(/(?<![\w-])sl-[a-z0-9-]+/g) ?? [] };
 }
 
-/** Trozos de primer nivel de una hoja: reglas "preludio { cuerpo }" y sentencias. */
+/** Top-level chunks of a sheet: "prelude { body }" rules and statements. */
 function blocks(css) {
   const list = [];
   let start = 0;
@@ -61,7 +61,7 @@ function blocks(css) {
   return list;
 }
 
-/** Corta por comas que no estén dentro de paréntesis. */
+/** Splits on commas that are not inside parentheses. */
 export function split(selector) {
   const parts = [];
   let depth = 0;
@@ -77,7 +77,9 @@ export function split(selector) {
   return [...parts, selector.slice(from)].map((part) => part.trim());
 }
 
-/** ¿Puede este selector alcanzar algo, si solo existen estas clases? */
+const DEPTH = { '(': 1, ')': -1 };
+
+/** Can this selector reach something, if only these classes exist? */
 export function reachable(selector, present) {
   let plain = '';
   for (let i = 0; i < selector.length; i++) {
@@ -88,9 +90,9 @@ export function reachable(selector, present) {
     }
     let depth = 1;
     let end = i + group[0].length;
-    for (; depth && end < selector.length; end++) depth += selector[end] === '(' ? 1 : selector[end] === ')' ? -1 : 0;
+    for (; depth && end < selector.length; end++) depth += DEPTH[selector[end]] ?? 0;
     const inside = selector.slice(i + group[0].length, end - 1);
-    // Lo negado no exige nada; de una lista basta con que un caso sea posible.
+    // A negation requires nothing; for a list one possible case is enough.
     if (group[1] !== 'not' && !split(inside).some((option) => reachable(option, present))) return false;
     i = end - 1;
   }
@@ -107,7 +109,7 @@ function filter(css, present) {
         const inner = filter(body, present);
         return inner && `${prelude} {\n${inner}\n}`;
       }
-      // @keyframes, @font-face y @property se quedan.
+      // @keyframes, @font-face and @property stay.
       if (prelude.startsWith('@')) return `${prelude} {${body}}`;
       const kept = split(prelude).filter((selector) => reachable(selector, present));
       return kept.length ? `${kept.join(', ')} {${body}}` : '';
@@ -116,7 +118,7 @@ function filter(css, present) {
     .join('\n');
 }
 
-/** La hoja completa, siguiendo los @import de styles.css desde el proyecto. */
+/** The full sheet, following the @import of styles.css from the project. */
 export function fullStyles(folder = process.cwd()) {
   let entry;
   try {
@@ -128,19 +130,19 @@ export function fullStyles(folder = process.cwd()) {
   return load(entry);
 }
 
-/** Las clases que pueden existir con esos componentes. */
+/** The classes that can exist with those components. */
 export function classesOf(names, extra = []) {
   const unknown = [...names].filter((name) => !Object.hasOwn(classes.components, name));
   if (unknown.length) throw new Error(`Unknown component: ${unknown.join(', ')}.`);
   return new Set([...classes.shared, ...extra, ...[...names].flatMap((name) => classes.components[name])]);
 }
 
-/** Las reglas que necesitan esos componentes y esas clases. */
+/** The rules those components and classes need. */
 export function purge(css, names, extra = []) {
   return `${filter(css, classesOf(names, extra))}\n`;
 }
 
-/** Lo que usan esos archivos, juntos. */
+/** What those files use, together. */
 function usedIn(files, options = () => ({})) {
   const found = files.map((file) => used(readFileSync(file, 'utf8'), options(file)));
   const names = new Set(found.some((f) => f.everything) ? Object.keys(classes.components) : found.flatMap((f) => [...f.names]));
@@ -155,13 +157,13 @@ const readManifest = (folder) => {
   }
 };
 
-/** Las dependencias que a su vez usan Sillar UI (un paquete de interfaz propio). */
+/** The dependencies that in turn use Sillar UI (an own interface package). */
 function librariesUsingIt(folder) {
   const { dependencies = {}, devDependencies = {} } = readManifest(folder);
   return Object.keys({ ...dependencies, ...devDependencies })
     .filter((name) => !name.startsWith('@sillarui/'))
     .flatMap((name) => {
-      // Se busca hacia arriba como Node, sin exigir que el paquete exporte su package.json.
+      // Searches upward like Node, without requiring the package to export its package.json.
       for (let at = resolve(folder); ; at = dirname(at)) {
         const candidate = join(at, 'node_modules', name);
         if (existsSync(candidate)) {
@@ -174,19 +176,19 @@ function librariesUsingIt(folder) {
 }
 
 /**
- * Lo que usa una aplicación entera: su carpeta, sus dependencias que usan Sillar UI
- * y las carpetas de "include". Sin componentes devuelve null: no se recorta a ciegas.
+ * What a whole application uses: its folder, its dependencies that use Sillar UI
+ * and the "include" folders. With no components it returns null: nothing is trimmed blindly.
  */
 export function appUsage(folder = process.cwd(), include = []) {
   const libraries = librariesUsingIt(folder);
-  // En un paquete publicado el código está en "dist".
+  // In a published package the code is in "dist".
   const theirs = new Set(libraries.flatMap(({ path }) => filesIn(path, ['node_modules', '.git'])));
   const files = [...filesIn(resolve(folder)), ...include.flatMap((path) => filesIn(resolve(folder, path))), ...theirs];
   const { names, written } = usedIn(files, (file) => ({ libraries: libraries.map(({ name }) => name), library: theirs.has(file) }));
   return names.size ? { names, written, files } : null;
 }
 
-/** Mira el código que se le indica y arma su hoja de estilos. */
+/** Looks at the given code and builds its stylesheet. */
 export function stylesFor(paths, { folder = process.cwd() } = {}) {
   const missing = paths.filter((path) => !existsSync(path));
   if (missing.length) throw new Error(`Not found: ${missing.join(', ')}.`);

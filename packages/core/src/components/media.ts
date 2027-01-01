@@ -1,6 +1,6 @@
 /*
- * Imagen, vídeo y sonido. La reproducción es de la aplicación: los botones
- * solo dicen cuál se pulsó con su "value".
+ * Image, video and sound. Playback belongs to the application: the buttons
+ * only say which was pressed with their "value".
  */
 import { define, part, use } from '../component.js';
 import { icon } from '../icons.js';

@@ -1,6 +1,6 @@
 /*
- * Lo que recibe un componente de servidor (condición "react-server"). Fuera de
- * ahí rige index.ts: en el cliente, cambiar de versión entre pintados remontaría.
+ * What a server component receives ("react-server" condition). Outside
+ * it index.ts applies: on the client, switching versions between paints would remount.
  */
 export * from './components.js';
 export * from './server-components.js';

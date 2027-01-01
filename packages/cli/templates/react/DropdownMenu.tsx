@@ -1,4 +1,4 @@
-// Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el teclado, la posición y el sonido.
+// Yours: change it as you like. Sillar UI pieces handle keyboard, position and sound.
 import type { ComponentProps, ReactNode } from 'react';
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from '@sillarui/react';
 

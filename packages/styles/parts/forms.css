@@ -89,7 +89,7 @@
   .sl-hint { display: block; }
   .sl-form { display: grid; gap: 1rem; }
 
-  /* Casillas y radios dibujados por completo. */
+  /* Checkboxes and radios drawn entirely. */
   :is(.sl-checkbox, .sl-radio, .sl-radio-group, .sl-checkbox-group, .sl-choice-cards, .sl-options) input:is([type='checkbox'], [type='radio']):not([role='switch']) {
     appearance: none;
     display: grid;
@@ -111,7 +111,7 @@
   :is(.sl-checkbox, .sl-radio, .sl-radio-group, .sl-checkbox-group, .sl-choice-cards) input:not([role='switch']):checked { border-color: var(--sl-color-accent); background: var(--sl-color-accent); }
   :is(.sl-checkbox, .sl-radio, .sl-radio-group, .sl-checkbox-group, .sl-choice-cards) input:checked::before { scale: 1; }
 
-  /* Selector propio */
+  /* Own selector */
   .sl-trigger { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; text-align: left; cursor: pointer; }
   .sl-trigger svg { transition: rotate var(--sl-fast) var(--sl-ease); }
   :has(> [popover]:popover-open) > :is(.sl-trigger) svg { rotate: 180deg; }

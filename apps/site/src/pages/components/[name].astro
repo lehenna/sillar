@@ -1,5 +1,5 @@
 ---
-// La página de un componente: todo sale del registro, así que uno nuevo la tiene sin tocar nada.
+// A component's page: everything comes from the registry, so a new one gets it without touching anything.
 import { Snippet, TableBody, TableCell, TableHead, TableHeader, TableRoot, TableRow, Tabs } from '@sillarui/astro';
 import PropsTable from '../../components/PropsTable.astro';
 import { choicesOf, registry, type Component } from '@sillarui/core';
@@ -29,7 +29,7 @@ const file = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   <p class="crumb"><a href={section.href}>{section.label}</a></p>
   <h1>{name}</h1>
   <div class="component-page">
-    <!-- El configurador escucha en "previews". -->
+    <!-- The configurator listens on "previews". -->
     <div class="previews"><Preview component={component} section={section.id} /></div>
 
     <h2 id="usage">Usage</h2>

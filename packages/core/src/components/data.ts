@@ -20,7 +20,7 @@ export const Tag = define('Tag', { tone, removable: false, removeLabel: 'Remove'
   children: 'design',
 });
 export const StatusDot = define('StatusDot', { tone: 'success' as Tone, label: '', pulse: false }, (p) => h('span', { 'data-tone': p.tone, 'data-pulse': p.pulse ? 'true' : undefined }, h('i', {}), p.label), { props: { label: 'Online', pulse: true } });
-/* Piezas de una tarjeta, para ir dentro de Card. */
+/* Pieces of a card, to go inside Card. */
 export const CardHeader = part('Card', 'CardHeader', {}, () => h('header', {}, slot()));
 export const CardTitle = part('Card', 'CardTitle', { icon: '' }, (p) => h('h3', {}, p.icon && icon(p.icon, 18), slot()));
 export const CardDescription = part('Card', 'CardDescription', {}, () => h('p', {}, slot()));
@@ -60,7 +60,11 @@ export const ListRow = define('ListRow', { title: '', text: '' }, (p) => h('li',
 export const SettingRow = define('SettingRow', { title: '', text: '' }, (p) => h('div', {}, h('div', {}, h('h3', {}, p.title), p.text && h('p', {}, p.text)), slot()), { props: { title: 'CDN', text: 'Serve published folders.' }, children: 'Control' });
 export const Stat = define('Stat', { label: '', value: '', change: '', tone: 'success' as Tone }, (p) => h('div', {}, h('span', {}, p.label), h('strong', {}, p.value), p.change && h('em', { 'data-tone': p.tone }, p.change)), { props: { label: 'Downloads', value: '12,430', change: '+8%' } });
 export const Progress = define('Progress', { value: 0, max: 100, label: 'Progress' }, (p) => h('div', { role: 'progressbar', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': p.max, 'aria-valuenow': p.value, style: { '--sl-value': (p.value / p.max) * 100 } }, h('i', {})), { props: { value: 60 } });
-export const Meter = define('Meter', { value: 0, max: 100, label: 'Usage' }, (p) => h('div', { role: 'meter', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': p.max, 'aria-valuenow': p.value, 'data-tone': p.value >= p.max * 0.8 ? 'danger' : p.value >= p.max * 0.5 ? 'warning' : 'success', style: { '--sl-value': (p.value / p.max) * 100 } }, h('i', {})), { props: { value: 30 } });
+const meterTone = (value: number, max: number) => {
+  if (value >= max * 0.8) return 'danger';
+  return value >= max * 0.5 ? 'warning' : 'success';
+};
+export const Meter = define('Meter', { value: 0, max: 100, label: 'Usage' }, (p) => h('div', { role: 'meter', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': p.max, 'aria-valuenow': p.value, 'data-tone': meterTone(p.value, p.max), style: { '--sl-value': (p.value / p.max) * 100 } }, h('i', {})), { props: { value: 30 } });
 export const ProgressRing = define('ProgressRing', { value: 0, label: 'Progress' }, (p) => h('div', { role: 'progressbar', 'aria-label': p.label, 'aria-valuenow': p.value, style: { '--sl-value': p.value } }, h('span', {}, `${p.value}%`)), { props: { value: 72 } });
 export const TimelineRoot = part('Timeline', 'TimelineRoot', {}, () => h('ol', { class: 'sl-timeline' }, slot()));
 export const TimelineItem = part('Timeline', 'TimelineItem', { time: '', title: '' }, (p) => h('li', {}, h('time', {}, p.time), h('b', {}, p.title), slot()), { props: { time: '1', title: 'One' } });
@@ -68,7 +72,11 @@ export const Timeline = define('Timeline', { items: entries }, (p) => use(Timeli
 export const StepsRoot = part('Steps', 'StepsRoot', {}, () => h('ol', { class: 'sl-steps' }, slot()));
 export const StepsItem = part('Steps', 'StepsItem', { state: 'next' as 'done' | 'current' | 'next', number: '' as string | number }, (p) =>
   h('li', { 'data-state': p.state, 'aria-current': p.state === 'current' ? 'step' : undefined }, h('span', {}, p.state === 'done' ? icon('check', 14) : p.number), slot()), { props: { number: 1 }, choices: { state: ['done', 'current', 'next'] } });
-export const Steps = define('Steps', { items: entries, current: 0 }, (p) => use(StepsRoot, {}, p.items.map((i, n) => use(StepsItem, { state: n < p.current ? 'done' : n === p.current ? 'current' : 'next', number: n + 1 }, i.label))), { props: { items: sample, current: 1 } });
+const stepState = (index: number, current: number) => {
+  if (index < current) return 'done';
+  return index === current ? 'current' : 'next';
+};
+export const Steps = define('Steps', { items: entries, current: 0 }, (p) => use(StepsRoot, {}, p.items.map((i, n) => use(StepsItem, { state: stepState(n, p.current), number: n + 1 }, i.label))), { props: { items: sample, current: 1 } });
 export const Empty = define('Empty', { title: '', icon: 'folder' }, (p) => h('div', {}, icon(p.icon, 32), h('p', { class: 'sl-empty-title' }, p.title), slot()), { props: { title: 'Nothing yet' }, children: 'Add one.' });
 export const Skeleton = define('Skeleton', { width: '100%', height: '1rem' }, (p) => h('span', { 'aria-hidden': 'true', style: { width: p.width, height: p.height } }));
 export const Figure = define('Figure', { src: '', alt: '', caption: '' }, (p) => h('figure', {}, h('img', { src: p.src, alt: p.alt, loading: 'lazy' }), p.caption && h('figcaption', {}, p.caption)), { props: { src: 'a.png', alt: 'A', caption: 'Figure 1' } });

@@ -1,4 +1,4 @@
-// Poner Sillar UI en un proyecto: paquetes, tema e imports.
+// Add Sillar UI to a project: packages, theme and imports.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -20,27 +20,27 @@ const managers = [
 
 export function detectFramework({ dependencies = {}, devDependencies = {} }) {
   const all = { ...dependencies, ...devDependencies };
-  // Astro va primero: un proyecto suyo puede tener además React o Vue.
+  // Astro goes first: one of its projects may also have React or Vue.
   if (all.astro) return 'astro';
   if (all.next || all.react) return 'react';
   if (all.nuxt || all.vue) return 'vue';
   return undefined;
 }
 
-/** En un monorepo el archivo de bloqueo está más arriba. */
+/** In a monorepo the lockfile is higher up. */
 export function detectManager(folder) {
   let current = resolve(folder);
   for (;;) {
     const found = managers.find(([file]) => existsSync(join(current, file)));
     if (found) return found.slice(1);
-    // Más allá del repositorio, o en la carpeta personal, un archivo de bloqueo es de otra cosa.
+    // Beyond the repository, or in the home folder, a lockfile belongs to something else.
     const parent = dirname(current);
     if (existsSync(join(current, '.git')) || parent === current || parent === homedir()) return ['npm', 'install'];
     current = parent;
   }
 }
 
-/** Añade los imports que falten, después de los que ya hay. */
+/** Adds the missing imports, after the existing ones. */
 export function withImports(content, specifiers, astro = false) {
   const lines = content.split('\n');
   const missing = specifiers.filter((s) => !content.includes(`'${s}'`) && !content.includes(`"${s}"`)).map((s) => `import '${s}';`);
@@ -55,11 +55,11 @@ export function withImports(content, specifiers, astro = false) {
 
 const configs = (name) => ['mjs', 'ts', 'js', 'mts', 'cjs'].map((extension) => `${name}.${extension}`);
 
-/** Mete el plugin en la configuración; lo que no se reconoce no se toca: se explica. */
+/** Puts the plugin in the config; what is not recognized is not touched: it is explained. */
 export function withPlugin(content, kind) {
   if (content.includes('@sillarui/cli/')) return content;
   if (kind === 'next') {
-    // Se envuelve lo que se exporta, si es un nombre o una llamada: un objeto suelto no se adivina.
+    // It wraps what is exported, if it is a name or a call: a bare object is not guessed.
     const esm = /^export default ([\w.]+(?:\([^;{}]*\))?);?[ \t]*$/m;
     const cjs = /^module\.exports\s*=\s*([\w.]+(?:\([^;{}]*\))?);?[ \t]*$/m;
     if (esm.test(content)) return `import withSillarui from '@sillarui/cli/next';\n${content.replace(esm, 'export default withSillarui($1);')}`;
@@ -69,17 +69,25 @@ export function withPlugin(content, kind) {
   const key = kind === 'astro' ? 'integrations' : 'plugins';
   const list = new RegExp(`(\\b${key}\\s*:\\s*\\[)`);
   const object = /(defineConfig\(\s*\{)/;
-  const changed = list.test(content)
-    ? content.replace(list, '$1sillarui(), ').replace('sillarui(), ]', 'sillarui()]')
-    : object.test(content) ? content.replace(object, `$1\n  ${key}: [sillarui()],`) : undefined;
+  const register = () => {
+    if (list.test(content)) return content.replace(list, '$1sillarui(), ').replace('sillarui(), ]', 'sillarui()]');
+    if (object.test(content)) return content.replace(object, `$1\n  ${key}: [sillarui()],`);
+    return undefined;
+  };
+  const changed = register();
   return changed && `import sillarui from '@sillarui/cli/${kind}';\n${changed}`;
 }
 
-/** "next start" también lee next.config: allí el paquete no puede ser solo de desarrollo. */
+/** "next start" also reads next.config: there the package cannot be development-only. */
 const next = ({ dependencies, devDependencies }) => Boolean({ ...dependencies, ...devDependencies }.next);
 
+function pluginKind(target, manifest) {
+  if (target === 'astro') return 'astro';
+  return next(manifest) ? 'next' : 'vite';
+}
+
 function addPlugin(folder, target, manifest) {
-  const kind = target === 'astro' ? 'astro' : next(manifest) ? 'next' : 'vite';
+  const kind = pluginKind(target, manifest);
   const name = `${kind}.config`;
   const found = configs(name).find((file) => existsSync(join(folder, file)));
   if (!found && kind === 'next') {
@@ -105,7 +113,7 @@ export function init(folder, { theme, framework, out, force = false, plugin = tr
 
   const themeFolder = join(folder, out ?? (existsSync(join(folder, 'src')) ? 'src/theme' : 'theme'));
   const saved = join(themeFolder, 'sillarui.theme.json');
-  // Sin un tema nuevo se respeta el que ya tiene el proyecto.
+  // Without a new theme, the project's current one is kept.
   const source = theme ?? (existsSync(saved) && !force ? readFileSync(saved, 'utf8') : '{}');
   const output = themeFiles(source, { targets: [target] });
   for (const [file, content] of Object.entries(output)) {
@@ -118,7 +126,7 @@ export function init(folder, { theme, framework, out, force = false, plugin = tr
     const path = relative(dirname(join(folder, entry ?? 'index')), join(themeFolder, file)).replaceAll('\\', '/');
     return path.startsWith('.') ? path : `./${path}`;
   };
-  // En el servidor (Astro, layouts de Next) un import no llega al navegador.
+  // On the server (Astro, Next layouts) an import does not reach the browser.
   const runsInBrowser = entry && target !== 'astro' && !entry.includes('layout.');
   const styles = ['@sillarui/styles/styles.css', from('theme.css')];
   const imports = [...styles, ...(output['theme.js'] && runsInBrowser ? [from('theme.js')] : [])];

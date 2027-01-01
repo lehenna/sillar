@@ -1,9 +1,9 @@
-// Fallos ya corregidos, para que no vuelvan. Requiere "pnpm build".
+// Bugs already fixed, so they do not return. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+// Behaviors load on use; here they are brought in beforehand to test them at once.
 await (await import('@sillarui/core')).loadBehaviors();
 
 const core = await import('@sillarui/core');
@@ -36,7 +36,7 @@ test('the custom cursor shows that it is pressed', () => {
   globalThis.matchMedia = (query) => ({ matches: query === '(pointer: fine)' });
   document.body.innerHTML = '<div data-sl="cursor"><i></i><b></b></div>';
   const cursor = document.body.firstElementChild;
-  // Hay que desmontarlo: su bucle de fotogramas no dejaría acabar la prueba.
+  // It must be unmounted: its frame loop would not let the test finish.
   const unmount = core.mountAll(cursor);
   const fire = (type) => window.dispatchEvent(new dom.window.MouseEvent(type));
   fire('pointerdown');

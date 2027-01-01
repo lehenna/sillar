@@ -1,9 +1,9 @@
 /*
- * Sonidos sintetizados: sin archivos que descargar y todos reemplazables. El
- * navegador solo los deja sonar después de que la persona toca la página.
+ * Synthesized sounds: no files to download and all replaceable. The
+ * browser only lets them play after the person touches the page.
  */
 
-/** Una nota. "to" desliza el tono; "noise" es un soplo en vez de un tono. */
+/** A note. "to" glides the pitch; "noise" is a puff instead of a tone. */
 export interface Note {
   freq: number;
   at?: number;
@@ -40,7 +40,7 @@ const base = {
   swoosh: [{ freq: 1, length: 0.22, wave: 'noise', gain: 0.6 }],
   tick: [{ freq: 1500, length: 0.012, gain: 0.5 }],
   drop: [{ freq: 200, to: 80, length: 0.14 }],
-  // Cada superficie tiene su voz: se reconoce sin mirar.
+  // Each surface has its voice: recognizable without looking.
   'dialog-open': chord([392, 587], 0.05, 0.1),
   'dialog-close': chord([587, 392], 0.04, 0.07),
   'drawer-open': [{ freq: 260, to: 520, length: 0.16 }, { freq: 1, length: 0.14, wave: 'noise', gain: 0.25 }],
@@ -65,7 +65,7 @@ const base = {
 
 export type Sound = keyof typeof base | (string & {});
 
-/** Un paquete cambia el timbre de todos los sonidos a la vez. */
+/** A pack changes the timbre of all sounds at once. */
 export interface SoundPack {
   wave?: OscillatorType;
   pitch?: number;
@@ -85,7 +85,7 @@ let pack: SoundPack = {};
 let master = 1;
 
 export const soundNames = () => [...tunes.keys()];
-/** Añade un sonido o reemplaza uno de los incluidos; [] lo silencia. */
+/** Adds a sound or replaces a built-in one; [] silences it. */
 export const registerSound = (name: string, tune: Tune) => void tunes.set(name, tune);
 export const useSoundPack = (next: string | SoundPack) => void (pack = typeof next === 'string' ? (soundPacks[next] ?? {}) : next);
 export const setVolume = (value: number) => void (master = Math.min(Math.max(value, 0), 4));
@@ -120,7 +120,7 @@ export function playSound(name: Sound, volume = 0.06) {
   const { sound, volume: level = 'medium' } = document.documentElement.dataset;
   const tune = tunes.get(name);
   if (sound === 'off' || !tune) return;
-  // Antes del primer gesto el navegador avisa y no suena: mejor no intentarlo.
+  // Before the first gesture the browser warns and stays silent: better not try.
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   context ??= new AudioContext();
   for (const note of tune) {

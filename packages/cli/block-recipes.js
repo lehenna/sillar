@@ -1,10 +1,10 @@
-// Cómo se arma cada block y section, para copiarlas en el framework de la aplicación.
-// Sus props y valores salen de la definición; las pruebas comparan lo que pinta cada copia con su original.
+// How each block and section is assembled, to copy them in the application's framework.
+// Their props and values come from the definition; the tests compare what each copy paints with its original.
 import { each, el, forward, from, into, slot, text, when } from './recipes.js';
 
-/** Un hueco con nombre, tal cual. */
+/** A named slot, as is. */
 const outlet = (name) => ({ named: name });
-/** El envoltorio solo existe si alguien llena el hueco. */
+/** The wrapper only exists if someone fills the slot. */
 const area = (name, classes) => when(name, el('div', { class: `'${classes}'` }, outlet(name)));
 const actions = area('actions', 'sl-actions');
 const failure = el('Alert', { tone: "'danger'" }, text('error'));
@@ -13,7 +13,7 @@ const skeleton = (width) => el('Skeleton', { width: `'${width}'`, height: "'1.25
 const loading = el('div', { class: "'sl-loading'", role: "'status'", 'aria-label': 'loadingLabel' }, skeleton('100%'), skeleton('100%'), skeleton('60%'));
 const busy = "loading ? 'true' : undefined";
 
-/** Error, carga y vacío, en ese orden; si no toca ninguno, el contenido. */
+/** Error, loading and empty, in that order; if none applies, the content. */
 const states = (empty, ...content) => [
   when('error', failure),
   when('!error && loading', loading),
@@ -24,7 +24,7 @@ const states = (empty, ...content) => [
 const heading = el('h2', {}, text('title'));
 const blockTitle = el('div', { class: "'sl-block-title'" }, heading, when('text', el('p', {}, text('text'))));
 
-/** Tarjeta con título, acciones y un cuerpo con sus estados. */
+/** Card with title, actions and a body with its states. */
 const panel = (empty, ...content) => el('div', { 'aria-busy': busy }, el('Card', {}, into('header', heading, actions), ...states(empty, ...content), slot()));
 
 const form = (...fields) =>
@@ -32,7 +32,7 @@ const form = (...fields) =>
     when('success', el('Alert', { tone: "'success'" }, text('success'))),
     when('!success', notice, ...fields, el('SubmitButton', { busy: 'busy' }, text('button'))));
 
-/** Un campo del formulario: su id, su error y su nombre salen de la clave. */
+/** A form field: its id, error and name come from the key. */
 const field = (tag, key, label, attrs = {}) => el(tag, { id: `\`\${id}-${key}\``, ...(label && { label }), error: `errors.${key} ?? ''`, name: `'${key}'`, ...attrs });
 const required = 'true';
 const email = (label, attrs = { autocomplete: "'email'", required }) => field('EmailInput', 'email', label, attrs);
@@ -42,14 +42,14 @@ const textarea = (key, label, attrs) => field('Textarea', key, label, attrs);
 
 const intro = (level) =>
   el('div', { class: "'sl-intro'" }, when('eyebrow', el('Kicker', {}, text('eyebrow'))), when('title', el(level, {}, text('title'))), when('text', el('Lead', {}, text('text'))));
-/** Todas las sections comparten encabezado, alineación y hueco de acciones. */
+/** All sections share heading, alignment and an actions slot. */
 const section = (...body) => el('section', { 'data-align': 'align' }, intro('h2'), ...body, actions);
-/** Las que muestran una lista suman carga, error y vacío. */
+/** The ones that show a list add loading, error and empty. */
 const listing = (empty, ...content) => section(el('div', { class: "'sl-section-body'", 'aria-busy': busy }, ...states(empty, ...content)));
 const grid = (min, ...children) => el('Grid', min ? { min: `'${min}'` } : {}, ...children);
 const fields = (...children) => el('div', { class: "'sl-fields'" }, ...children);
 
-/** Una tarjeta o section que repite un componente por cada elemento. */
+/** A card or section that repeats a component for each item. */
 const listed = (type, row) => ({ types: { items: type }, tree: panel('!items.length', row) });
 const tiles = (type, min, row) => ({ types: { items: type }, tree: listing('!items.length', grid(min, row)) });
 const stacked = (type, row) => ({ types: { items: type }, tree: listing('!items.length', fields(row)) });

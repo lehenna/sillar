@@ -1,16 +1,16 @@
-// Traduce una receta a un componente de React, Vue o Astro.
+// Translates a recipe into a React, Vue or Astro component.
 import { kebab } from '@sillarui/core';
 
-const banner = 'Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el teclado, la accesibilidad y el sonido.';
+const banner = 'Yours: change it as you like. Sillar UI pieces handle keyboard, accessibility and sound.';
 const pad = (depth) => '  '.repeat(depth);
 const isLiteral = (expression) => /^'[^']*'$/.test(expression);
-/** Las etiquetas en minúscula son HTML, no piezas. */
+/** Lowercase tags are HTML, not pieces. */
 const isPart = (tag) => /^[A-Z]/.test(tag);
-/** En React algunos atributos de HTML se escriben de otra forma. */
+/** In React some HTML attributes are written differently. */
 const fields = { autocomplete: 'autoComplete', inputmode: 'inputMode' };
 const renamed = { ...fields, class: 'className', for: 'htmlFor', tabindex: 'tabIndex', popovertarget: 'popoverTarget', inputmode: 'inputMode' };
 
-/** Los nodos de un árbol que cumplen algo. */
+/** The nodes of a tree that match something. */
 const every = (node, match) => [...(match(node) ? [node] : []), ...(node.children ?? []).flatMap((child) => every(child, match))];
 
 const imports = (recipe, from) => {
@@ -18,14 +18,14 @@ const imports = (recipe, from) => {
   return `import { ${tags.map((tag) => (recipe.aliases?.[tag] ? `${recipe.aliases[tag]} as ${tag}` : tag)).join(', ')} } from '${from}';`;
 };
 
-/** El índice solo se declara si algo lo pide. */
+/** The index is only declared if something asks for it. */
 const indexed = (node) => node.key === 'at';
 const loop = (node) => (indexed(node) ? `(${node.as}, at)` : node.as);
 
-/** Las piezas solo cambian "class": lo demás lo reciben con su nombre. */
+/** Pieces only change "class": the rest they receive under its name. */
 const reactName = (attribute, tag) => {
   if (attribute === 'class') return 'className';
-  // Los campos heredan los atributos de React, que escribe estos en camello.
+  // Fields inherit React's attributes, which writes these in camelCase.
   if (isPart(tag)) return fields[attribute] ?? attribute;
   return renamed[attribute] ?? attribute;
 };
@@ -42,7 +42,7 @@ const open = (tag, attrs, children, depth) => {
   return `${head}>\n${children.join('\n')}\n${pad(depth)}</${tag}>`;
 };
 
-/** React y Astro comparten la sintaxis; cambian las claves y los huecos. */
+/** React and Astro share the syntax; keys and slots differ. */
 function jsx(node, depth, target, { key, spread } = {}) {
   const react = target === 'react';
   const each = (list) => list.map((child) => jsx(child, depth + 1, target)).filter(Boolean);
@@ -53,7 +53,7 @@ function jsx(node, depth, target, { key, spread } = {}) {
   if (node.into) return react ? '' : open('Fragment', [`slot="${node.into}"`], each(node.children), depth);
   if (node.when) {
     const [only, ...rest] = node.children;
-    // Un solo elemento va tal cual; texto, huecos o varios necesitan un fragmento.
+    // A single element goes as is; text, slots or several need a fragment.
     const inside = !rest.length && only.tag ? jsx(only, depth + 1, target, { key }) : `${pad(depth + 1)}<${key ? `Fragment ${jsxAttr('key', key)}` : ''}>\n${node.children.map((child) => jsx(child, depth + 2, target)).join('\n')}\n${pad(depth + 1)}</${key ? 'Fragment' : ''}>`;
     return `${pad(depth)}{${node.when} && (\n${inside}\n${pad(depth)})}`;
   }
@@ -66,7 +66,7 @@ function jsx(node, depth, target, { key, spread } = {}) {
   }
   const attrs = [...(key ? [jsxAttr('key', key)] : []), ...Object.entries(node.attrs).map(([name, value]) => jsxAttr(name, value, target, node.tag))];
   if (spread) attrs.push('{...props}');
-  // En React los huecos con nombre viajan en la prop "slots".
+  // In React named slots travel in the "slots" prop.
   const slots = react ? node.children.filter((child) => child.into || child.forward) : [];
   if (slots.length) {
     const entries = slots.map((child) => {
@@ -105,8 +105,12 @@ function vue(node, depth, extra = []) {
 
 function react(name, recipe) {
   const root = recipe.tree.tag;
-  // En Vue el aviso llega solo a la raíz y sube; en React hay que ponerlo donde hay navegador.
-  const listen = (node) => (node.tag === recipe.events ? { ...node, attrs: { ...node.attrs, onSlChange: 'onSlChange' } } : node.children ? { ...node, children: node.children.map(listen) } : node);
+  // In Vue the event reaches only the root and bubbles; in React it must go where there is a browser.
+  const listen = (node) => {
+    if (node.tag === recipe.events) return { ...node, attrs: { ...node.attrs, onSlChange: 'onSlChange' } };
+    if (!node.children) return node;
+    return { ...node, children: node.children.map(listen) };
+  };
   const declared = { ...recipe.props, ...(recipe.events && { onSlChange: '(event: CustomEvent) => void' }) };
   const props = Object.keys(declared);
   const uses = (match) => every(recipe.tree, match).length > 0;
@@ -144,11 +148,11 @@ function vueFile(name, recipe) {
     const fallback = recipe.defaults?.[prop];
     if (type.endsWith('[]')) return `${prop}: { type: Array, default: () => [] }`;
     if (fallback !== undefined) return `${prop}: { ${vueTypes[type] ? `type: ${vueTypes[type]}, ` : ''}default: ${fallback.startsWith('{') ? `() => (${fallback})` : fallback} }`;
-    // Sin declararlo, un <Componente busy /> llegaría como texto vacío.
+    // Without declaring it, a <Component busy /> would arrive as empty text.
     return `${prop}: ${type === 'boolean' ? 'Boolean' : 'null'}`;
   });
   const script = `const { ${names.join(', ')} } = defineProps({ ${declared.join(', ')} });`;
-  // Un hueco no es una prop: la condición pregunta por el hueco.
+  // A slot is not a prop: the condition asks about the slot.
   const template = (recipe.slots ?? []).reduce((out, slot) => out.replaceAll(`v-if="${slot}"`, `v-if="$slots.${slot}"`), vue(recipe.tree, 1));
   return `<!-- ${banner} -->
 <script setup>
@@ -181,14 +185,14 @@ ${template}
 `;
 }
 
-/** Las expresiones que escribe un árbol: de ahí se sabe qué props usa. */
+/** The expressions a tree writes: that tells which props it uses. */
 const expressions = (tree) => every(tree, () => true).flatMap((node) => [node.text, node.when, node.each, node.key, ...Object.values(node.attrs ?? {})].filter(Boolean)).filter((value) => !isLiteral(value)).join('\n');
 const mentions = (code, prop) => new RegExp(`(?<![\\w.'$-])${prop}(?![\\w'-]|\\s*:(?!:))`).test(code);
 const quoted = (value) => `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 
 /**
- * Las props de un block salen de su definición (nombres, tipos y valores), solo las
- * que su árbol usa; a eso se suman los huecos y el "id" del que cuelgan los demás.
+ * A block's props come from its definition (names, types and values), only those
+ * its tree uses; to that are added the slots and the "id" the others hang from.
  */
 function described(name, recipe, defaults) {
   const code = expressions(recipe.tree);
@@ -205,12 +209,12 @@ function described(name, recipe, defaults) {
   }
   if (mentions(code, 'id')) Object.assign(props, { id: 'string' }), (values.id = quoted(kebab(name)));
   for (const slot of slots) props[slot] = 'ReactNode';
-  // La clase del block, para que sus estilos lo alcancen.
+  // The block's class, so its styles reach it.
   const tree = { ...recipe.tree, attrs: { class: quoted(`sl-${kebab(name)}`), ...recipe.tree.attrs } };
   return { tree, props, slots, defaults: values };
 }
 
 const targets = { react, vue: vueFile, astro };
 
-/** "defaults": solo para blocks y sections, que toman sus props de la definición. */
+/** "defaults": only for blocks and sections, which take their props from the definition. */
 export const compose = (name, recipe, framework, defaults) => targets[framework](name, defaults ? described(name, recipe, defaults) : recipe);

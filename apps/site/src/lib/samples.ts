@@ -1,7 +1,7 @@
 const pictures = ['src', 'image', 'cover', 'poster', 'avatar'];
 const missing = /^[\w-]+\.(png|jpe?g)$/;
 
-/** Los ejemplos nombran imágenes que no existen; en el sitio se ven con una de muestra. */
+/** Examples name images that do not exist; the site shows a sample one instead. */
 export const sample = (value: unknown, key = ''): unknown => {
   if (Array.isArray(value)) return value.map((item) => sample(item, key));
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, sample(item, name)]));

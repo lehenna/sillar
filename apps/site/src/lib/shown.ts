@@ -1,6 +1,6 @@
 const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
 
-/** Un color como se ve dentro de un elemento, en #rrggbb: el tema puede escribirlo de cualquier forma. */
+/** A color as it looks inside an element, as #rrggbb: the theme may write it in any form. */
 export function shownColor(scope: Element, name: string): string {
   if (!getComputedStyle(scope).getPropertyValue(`--sl-${name}`).trim()) return '';
   const probe = scope.appendChild(document.createElement('i'));

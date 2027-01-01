@@ -16,7 +16,7 @@ function element(node: Element, slots: Slots, extra: Record<string, unknown> = {
   return h(node.tag, { ...node.attrs, ...extra }, children(node.children, slots));
 }
 
-/** v-model: el valor entra como value o checked y sale con cada cambio. */
+/** v-model: the value goes in as value or checked and comes out on every change. */
 function model(component: Component<never>, attrs: Record<string, unknown>, emit: (value: unknown) => void) {
   if (!('modelValue' in attrs)) return {};
   const { modelValue } = attrs;
@@ -25,7 +25,7 @@ function model(component: Component<never>, attrs: Record<string, unknown>, emit
   return { value: modelValue, onInput: (e: Event) => emit(read(e).value) };
 }
 
-/** Componentes que son solo marcado: no activan ni vigilan nada en el navegador. */
+/** Components that are markup only: they activate and watch nothing in the browser. */
 export const createStatic = <P extends object>(component: Component<P>) => adapt(component, false);
 
 export const create = <P extends object>(component: Component<P>) => adapt(component, true);
@@ -35,7 +35,7 @@ function adapt<P extends object>(component: Component<P>, live: boolean) {
   return defineComponent({
     name: component.name,
     inheritAttrs: false,
-    // Declaradas para que <Button busy /> llegue como true.
+    // Declared so <Button busy /> arrives as true.
     props: Object.fromEntries(own.map(([key, value]) => [key, { type: typeof value === 'boolean' ? Boolean : null, default: undefined }])),
     emits: ['update:modelValue'],
     setup(props, { attrs, slots, emit }) {

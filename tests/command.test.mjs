@@ -1,10 +1,10 @@
-// El buscador de órdenes se maneja entero con el teclado.
+// The command finder is handled entirely with the keyboard.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { CommandPalette, html, mountAll } from '@sillarui/core';
 
-// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+// Behaviors load on use; here they are brought in beforehand to test them at once.
 await (await import('@sillarui/core')).loadBehaviors();
 
 test('enter opens the first match and arrows walk the list', () => {

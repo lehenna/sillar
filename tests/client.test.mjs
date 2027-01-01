@@ -1,4 +1,4 @@
-// Monta todo en el navegador con React y Vue: ningún aviso ni error.
+// Mounts everything in the browser with React and Vue: no warning or error.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
@@ -14,7 +14,7 @@ const { createRoot } = await import('react-dom/client');
 const { createApp, h, nextTick } = await import('vue');
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-// Una pieza suelta (una fila sin tabla) no es HTML válido: se monta dentro de su conjunto.
+// A loose piece (a row without a table) is not valid HTML: it is mounted inside its set.
 const wholes = registry.filter((c) => !c.example.part);
 const propsOf = ({ name, example, usesId }) => (usesId ? { ...example.props, id: `demo-${name}` } : { ...example.props });
 const host = () => {

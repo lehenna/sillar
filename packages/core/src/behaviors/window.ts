@@ -1,9 +1,9 @@
 import { $, closest, emit, scope, type Behavior } from './dom.js';
 
 /*
- * Mover, redimensionar y maximizar un diálogo, con puntero o teclado. Se mueve
- * con "translate" y se pinta una vez por fotograma: arrastrar no recalcula la
- * página.
+ * Move, resize and maximize a dialog, by pointer or keyboard. It moves
+ * with "translate" and paints once per frame: dragging does not recompute the
+ * page.
  */
 interface Box {
   x: number;
@@ -16,7 +16,7 @@ const MIN_WIDTH = 240;
 const MIN_HEIGHT = 160;
 const STEPS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const between = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
-/** En pantallas estrechas el diálogo ya ocupa todo: no hay a dónde moverlo. */
+/** On narrow screens the dialog already fills everything: there is nowhere to move it. */
 const roomy = () => typeof matchMedia !== 'function' || !matchMedia('(max-width: 640px)').matches;
 
 export const movable: Behavior = (root) => {
@@ -44,11 +44,11 @@ export const movable: Behavior = (root) => {
     try {
       localStorage.setItem(key, JSON.stringify(box));
     } catch {
-      // Almacenamiento lleno o bloqueado: solo no se recuerda.
+      // Storage full or blocked: it is just not remembered.
     }
   };
 
-  /** Desplaza sin que el diálogo salga de la pantalla: sus botones siempre a mano. */
+  /** Moves without the dialog leaving the screen: its buttons are always at hand. */
   const moveTo = (x: number, y: number) => {
     const rect = el.getBoundingClientRect();
     const left = rect.left - box.x;
@@ -57,13 +57,13 @@ export const movable: Behavior = (root) => {
   };
 
   const resize = (from: Box & { width: number; height: number }, dx: number, dy: number) => {
-    // Anclado a un borde solo crece hacia el otro lado.
+    // Anchored to an edge it only grows toward the other side.
     const aside = side === 'left' || side === 'right';
     const stacked = side === 'top' || side === 'bottom';
     const width = stacked ? from.width : between(from.width + (side === 'right' ? -dx : dx), MIN_WIDTH, innerWidth);
     const height = aside ? from.height : between(from.height + (side === 'bottom' ? -dy : dy), MIN_HEIGHT, innerHeight);
     if (side) return set(aside ? { width } : { height });
-    // Centrado, crece hacia los dos lados: se compensa para que la esquina siga al puntero.
+    // Centered, it grows toward both sides: compensated so the corner follows the pointer.
     set({ width, height, x: from.x + (width - from.width) / 2, y: from.y + (height - from.height) / 2 });
   };
 
@@ -134,7 +134,7 @@ export const movable: Behavior = (root) => {
   });
 
   s.on(el, 'sl-open', () => {
-    // El primer foco no debe caer en las herramientas de la ventana.
+    // The first focus must not land on the window tools.
     if ((document.activeElement as Element | null)?.matches('[data-move], [data-maximize]')) $(el, '.sl-close')?.focus();
     if (!key) return;
     try {

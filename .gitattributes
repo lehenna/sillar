@@ -1,2 +1,2 @@
-# El generador escribe LF: así Windows no ve cambios falsos.
+# The generator writes LF, so Windows does not see false changes.
 * text=auto eol=lf

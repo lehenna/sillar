@@ -2,14 +2,14 @@ import { animate, burst } from './animate.js';
 import { playSound, type Sound } from './sound.js';
 
 export interface FeedbackOptions {
-  /** A qué se le pone ripple y sonido de pulsación. */
+  /** What gets a ripple and press sound. */
   pressable: string;
-  /** Controles que suenan al pulsarlos aunque no lleven ripple. */
+  /** Controls that sound when pressed even without ripple. */
   clickable: string;
   ripple: boolean;
-  /** Lo que pasa donde nadie dice nada; "data-sl-sounds" lo cambia por zonas. */
+  /** What happens where nobody says anything; "data-sl-sounds" changes it by area. */
   sounds: boolean;
-  /** Sonido de cada suceso; "" lo calla. */
+  /** Sound of each event; "" silences it. */
   events: Partial<Record<'click' | 'toggleOn' | 'toggleOff' | 'select' | 'invalid' | 'close' | 'copy' | 'files' | 'menu' | 'popover' | 'tab' | 'expand' | 'collapse' | 'nudge' | 'grab' | 'release' | 'maximize' | 'restore' | 'confirm' | 'share' | 'celebrate' | 'download' | 'slide', Sound>>;
 }
 
@@ -25,7 +25,7 @@ const options: FeedbackOptions = {
   },
 };
 
-/** Se puede llamar antes o después de activar. */
+/** Can be called before or after activating. */
 export function configureFeedback(change: Partial<FeedbackOptions>) {
   Object.assign(options, change, { events: { ...options.events, ...change.events } });
 }
@@ -37,8 +37,8 @@ const surfaceKind = (el: Element) => {
 };
 
 /**
- * Manda la marca más cercana, "on" u "off". Lo que la persona apagó no suena de
- * ninguna manera: eso lo decide playSound.
+ * The closest mark wins, "on" or "off". What the person turned off never sounds
+ * anyway: playSound decides that.
  */
 export function audible(from: EventTarget | null | undefined, fallback = options.sounds) {
   const mark = (from as Element | null | undefined)?.closest?.('[data-sl-sounds]')?.getAttribute('data-sl-sounds');
@@ -59,15 +59,15 @@ function ripple(target: HTMLElement, event: MouseEvent) {
   target.setAttribute('data-rippling', '');
 }
 
-/** Lo que ya tiene voz propia: el clic sonaría encima. */
+/** What already has its own voice: the click would sound on top. */
 const VOICED = '[popovertarget], [data-sl~="open"], [data-sl~="toggle"], [data-sl~="fullscreen"], [data-dismiss], [data-move], [data-resize], [data-maximize], [role=menuitem]';
 
 let enabled = false;
 
 /**
- * Un solo juego de oyentes por página: los botones siguen siendo HTML de
- * servidor. Cualquier elemento puede pedir lo suyo con atributos:
- * data-sl-sound, data-sl-hover-sound, data-sl-click (animación) y data-sl-burst.
+ * A single set of listeners per page: buttons remain server HTML.
+ * Any element can ask for its own with attributes:
+ * data-sl-sound, data-sl-hover-sound, data-sl-click (animation) and data-sl-burst.
  */
 export function enableFeedback(change: Partial<FeedbackOptions> = {}) {
   configureFeedback(change);
@@ -105,7 +105,7 @@ export function enableFeedback(change: Partial<FeedbackOptions> = {}) {
     play(options.events.invalid, e.target);
     (e.target as Element).querySelectorAll('[data-invalid]').forEach((box) => animate(box, 'shake'));
   });
-  // Diálogos y paneles: su voz sale del tipo, y cada uno puede cambiarla.
+  // Dialogs and panels: their voice comes from the kind, and each can change it.
   const surface = (e: Event, moment: 'open' | 'close') => {
     const el = e.target as HTMLElement;
     if (el.tagName !== 'DIALOG') return moment === 'close' ? play(options.events.close, el) : undefined;
@@ -113,7 +113,7 @@ export function enableFeedback(change: Partial<FeedbackOptions> = {}) {
   };
   document.addEventListener('sl-open', (e) => surface(e, 'open'));
   document.addEventListener('sl-close', (e) => surface(e, 'close'));
-  // "toggle" no burbujea: se oye en captura. Solo tras un gesto, no al pintar la página.
+  // "toggle" does not bubble: heard in capture. Only after a gesture, not when painting the page.
   document.addEventListener(
     'toggle',
     (e) => {
@@ -131,12 +131,12 @@ export function enableFeedback(change: Partial<FeedbackOptions> = {}) {
   document.addEventListener('sl-share', (e) => play(options.events.share, e.target));
   document.addEventListener('sl-celebrate', (e) => play(options.events.celebrate, e.target));
   document.addEventListener('sl-select', (e) => play(options.events.select, e.target));
-  // Un "sl-change" de sí o no es un interruptor hecho con un botón.
+  // A yes-or-no "sl-change" is a switch made with a button.
   document.addEventListener('sl-change', (e) => {
     const { detail } = e as CustomEvent;
     if (typeof detail === 'boolean') play(detail ? options.events.toggleOn : options.events.toggleOff, e.target);
   });
-  // Un deslizador avisa en cada píxel: se espacia.
+  // A slider reports on every pixel: it is spaced out.
   let slid = 0;
   document.addEventListener('input', (e) => {
     if ((e.target as HTMLInputElement).type !== 'range' || e.timeStamp - slid < 60) return;

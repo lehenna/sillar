@@ -1,8 +1,8 @@
-// El código de uso de cada componente, escrito a partir de su ejemplo.
+// The usage code of each component, written from its example.
 const name = /^[A-Za-z_$][\w$]*$/;
 const quoted = (text) => `'${text.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n')}'`;
 
-/** Un valor como se escribe en JavaScript; lo largo se parte en líneas. */
+/** A value as written in JavaScript; long ones are split into lines. */
 export function literal(value, depth = 0) {
   if (typeof value === 'string') return quoted(value);
   if (value === null || typeof value !== 'object') return String(value);
@@ -18,7 +18,7 @@ export function literal(value, depth = 0) {
   return `${open.trim()}\n${entries.map((entry) => `${pad}${entry}`).join(',\n')},\n${'  '.repeat(depth)}${close.trim()}`;
 }
 
-/** Los textos van como atributo; el resto, con su nombre en el código. */
+/** Texts go as attributes; the rest, by their name in the code. */
 const plain = (value) => typeof value === 'string' && !/["\n{}]/.test(value);
 
 const parts = (component) => {
@@ -48,7 +48,7 @@ const element = (tag, attributes, inner, depth = 0) => {
   return `${pad}<${head}>\n${inner.map((child) => `${pad}  ${child}`).join('\n')}\n${pad}</${tag}>`;
 };
 
-/** Los datos van aparte de las importaciones, con una línea en blanco. */
+/** Data goes apart from the imports, after a blank line. */
 const declarations = (data) => (data.length ? ['', ...data.map(([key, value]) => `const ${key} = ${literal(value)};`)] : []);
 const importing = (component, framework) => `import { ${component.name} } from '@sillarui/${framework}';`;
 

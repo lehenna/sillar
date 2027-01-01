@@ -1,4 +1,4 @@
-<!-- Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el teclado, la accesibilidad y el sonido. -->
+<!-- Yours: change it as you like. Sillar UI pieces handle keyboard, accessibility and sound. -->
 <script setup>
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from '@sillarui/vue';
 import { computed } from 'vue';

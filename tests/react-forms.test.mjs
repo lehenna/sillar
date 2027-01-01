@@ -1,4 +1,4 @@
-// Los controles de Sillar UI dentro de un formulario de React. Requiere "pnpm build".
+// Sillar UI controls inside a React form. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';

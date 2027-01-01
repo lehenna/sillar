@@ -1,4 +1,4 @@
-// Efectos y sonidos: encendidos, reemplazables y apagables. Requiere "pnpm build".
+// Effects and sounds: on, replaceable and can be turned off. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';

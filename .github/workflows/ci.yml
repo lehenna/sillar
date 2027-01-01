@@ -21,5 +21,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - name: Los paquetes se pueden publicar
+      - name: The packages can be published
         run: node scripts/release.mjs --dry-run

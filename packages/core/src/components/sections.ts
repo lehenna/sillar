@@ -1,4 +1,4 @@
-/* Secciones de página: un encabezado común y un cuerpo hecho con otros componentes. */
+/* Page sections: a common heading and a body made of other components. */
 import { define, use, type Example } from '../component.js';
 import { h, region, slot, type Child } from '../node.js';
 import { Button } from './actions.js';
@@ -19,14 +19,14 @@ type Intro = typeof intro;
 const header = (p: Intro, level: 'h1' | 'h2' = 'h2') =>
   h('div', { class: 'sl-intro' }, p.eyebrow && use(Kicker, {}, p.eyebrow), p.title && h(level, {}, p.title), p.text && use(Lead, {}, p.text));
 
-/** Las que muestran una lista suman carga, error y vacío. */
+/** The ones that show a list add loading, error and empty. */
 const listing = <P extends object>(name: string, own: P, list: (props: P) => unknown[], body: (props: P & Intro & States, id: string) => Child, example: Example) =>
   section(name, { ...states, ...own }, (p, id) => {
     const props = p as unknown as P & Intro & States;
     return h('div', { class: 'sl-section-body', 'aria-busy': props.loading ? 'true' : undefined }, stateful(props, !list(props).length, () => body(props, id)));
   }, example);
 
-/** Todas comparten encabezado, alineación y hueco de acciones. */
+/** All share heading, alignment and an actions slot. */
 const section = <P extends object>(name: string, own: P, body: (props: P & Intro, id: string) => Child, example: Example) =>
   define(name, { ...intro, ...own }, (p, id) => h('section', { 'data-align': p.align }, header(p), body(p, id), region('actions', 'div', { class: 'sl-actions' })), example);
 

@@ -4,12 +4,12 @@ import { isSlot, type Child, type Element } from './node.js';
 
 export interface Example {
   props?: Record<string, unknown>;
-  /** Texto del hueco principal. */
+  /** Text of the main slot. */
   children?: string;
   slots?: Record<string, string>;
-  /** Valores de una opción, cuando difieren de los habituales. */
+  /** Values of an option, when they differ from the usual ones. */
   choices?: Record<string, readonly (string | number)[]>;
-  /** Pieza de otro componente, su nombre: solo tiene sentido dentro de él. */
+  /** Piece of another component, its name: it only makes sense inside it. */
   part?: string;
 }
 
@@ -18,16 +18,16 @@ export interface Component<P extends object = object> {
   defaults: P;
   render: (props: P, id: string) => Element;
   example: Example;
-  /** El componente usa "id" para enlazar sus piezas. */
+  /** The component uses "id" to link its pieces. */
   usesId: boolean;
 }
 
-/** Un valor por omisión por cada propiedad propia: así se sabe cuáles son. */
+/** A default value for every own property: that is how they are known. */
 export function define<P extends object>(name: string, defaults: P, render: (props: P, id: string) => Element, example: Example = {}): Component<P> {
   return { name, defaults, render, example, usesId: render.length > 1 };
 }
 
-/** Una pieza de otro componente: se usa dentro de él y no es una entrada del catálogo. */
+/** A piece of another component: used inside it and not a catalog entry. */
 export const part = <P extends object>(whole: string, name: string, defaults: P, render: (props: P, id: string) => Element, example: Example = {}) =>
   define(name, defaults, render, { children: name, ...example, part: whole });
 
@@ -35,7 +35,7 @@ export const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2
 
 export const className = (component: Component<never>) => `sl-${kebab(component.name)}`;
 
-/** El elemento marcado con "$rest" recibe los atributos sueltos (name, onClick…). */
+/** The element marked with "$rest" receives the loose attributes (name, onClick…). */
 function findTarget(node: Child): Element | undefined {
   if (Array.isArray(node)) return node.map(findTarget).find(Boolean);
   if (!node || typeof node !== 'object') return undefined;
@@ -47,7 +47,7 @@ function findTarget(node: Child): Element | undefined {
 const styleText = (style: unknown) =>
   typeof style === 'object' && style ? Object.entries(style).map(([k, v]) => `${k}:${v}`).join(';') : String(style ?? '');
 
-/** Deja cada elemento listo para pintar: sin marcas internas ni vacíos. */
+/** Leaves each element ready to paint: no internal marks or empties. */
 function tidy(node: Child): void {
   if (Array.isArray(node)) return node.forEach(tidy);
   if (!node || typeof node !== 'object') return;
@@ -61,10 +61,10 @@ function tidy(node: Child): void {
   tidy(node.children);
 }
 
-/** Idioma de lo que se está pintando: lo heredan los componentes anidados. */
+/** Language of what is being painted: nested components inherit it. */
 let rendering: string | undefined;
 
-/** De las propiedades que llegan al árbol final. Lo usan todos los frameworks. */
+/** Of the properties that reach the final tree. Used by all frameworks. */
 export function resolve<P extends object>(component: Component<P>, input: Record<string, unknown>, generatedId: string): Element {
   const own: Record<string, unknown> = { ...(component.defaults as Record<string, unknown>) };
   const rest: Record<string, unknown> = {};
@@ -82,7 +82,7 @@ export function resolve<P extends object>(component: Component<P>, input: Record
     if (key === 'class' || key === 'className') extraClass = cx(extraClass, value as string);
     else if (key === 'style') extraStyle = value;
     else if (key === 'id' && component.usesId) id = String(value);
-    else if (/^onSl[A-Z]/.test(key)) events[key] = value; // se emiten en la raíz
+    else if (/^onSl[A-Z]/.test(key)) events[key] = value; // emitted on the root
     else if (key in own) own[key] = value;
     else rest[key] = value;
   }
@@ -94,7 +94,7 @@ export function resolve<P extends object>(component: Component<P>, input: Record
   } finally {
     rendering = outer;
   }
-  // Una pieza puede llevar ya la clase del conjunto: no se repite.
+  // A piece may already carry the set's class: it is not repeated.
   root.attrs.class = [...new Set(cx(className(component as unknown as Component<never>), root.attrs.class as string, extraClass).split(' '))].join(' ');
   const style = [styleText(root.attrs.style), styleText(extraStyle)].filter(Boolean).join(';');
   if (style) root.attrs.style = style;
@@ -105,13 +105,13 @@ export function resolve<P extends object>(component: Component<P>, input: Record
   return root;
 }
 
-/** Contenido para un componente anidado: el hueco principal, o uno por nombre. */
+/** Content for a nested component: the main slot, or one per name. */
 export type Content = Child | Record<string, Child>;
 
 const isByName = (content: Content): content is Record<string, Child> => typeof content === 'object' && content !== null && !Array.isArray(content) && !('tag' in content) && !('slot' in content);
 const isEmpty = (child: Child) => child === undefined || child === null || child === false || child === '';
 
-/** Cierra los huecos de un árbol anidado: si no, se llenarían con lo del de fuera. */
+/** Closes the slots of a nested tree: otherwise they would be filled with the outer one's. */
 function fill(node: Child, content: Record<string, Child>): Child {
   if (Array.isArray(node)) return node.map((child) => fill(child, content));
   if (!node || typeof node !== 'object') return node;
@@ -122,14 +122,14 @@ function fill(node: Child, content: Record<string, Child>): Child {
   const given = content[node.slot];
   if (isEmpty(given)) return fill(node.fallback, content);
   if (!node.wrap) return given;
-  // Un hueco reenviado conserva la regla de su envoltorio: sin contenido, nada.
+  // A forwarded slot keeps its wrapper's rule: no content, nothing.
   if (given && typeof given === 'object' && !Array.isArray(given) && isSlot(given) && !given.fallback.length) return { ...given, wrap: node.wrap };
   return { ...node.wrap, children: [given] };
 }
 
 /**
- * Un componente dentro de otro, con su clase, sus atributos y su comportamiento.
- * El contenido puede traer huecos propios: así se reenvían a quien usa el de fuera.
+ * A component inside another, with its class, attributes and behavior.
+ * The content may bring its own slots: that is how they are forwarded to the user of the outer one.
  */
 export function use<P extends object>(component: Component<P>, props: Partial<P> & Record<string, unknown> = {}, content: Content = {}): Element {
   const given = props as Record<string, unknown>;
@@ -137,7 +137,7 @@ export function use<P extends object>(component: Component<P>, props: Partial<P>
   return fill(root, isByName(content) ? content : { default: content }) as Element;
 }
 
-/** Suma un comportamiento sin quitar los que ya tenga el elemento. */
+/** Adds a behavior without removing the ones the element already has. */
 export function enhance(element: Element, name: string): Element {
   element.attrs['data-sl'] = cx(element.attrs['data-sl'] as string | undefined, name);
   return element;
@@ -146,8 +146,8 @@ export function enhance(element: Element, name: string): Element {
 export type Parent<P> = (change?: Partial<P>) => Element;
 
 /**
- * Un componente a partir de otro: hereda sus opciones, su clase y su marcado.
- * "render" recibe al padre ya listo para retocarlo.
+ * A component made from another: inherits its options, class and markup.
+ * "render" receives the parent ready to be adjusted.
  */
 export function extend<P extends object, D extends object = object>(
   base: Component<P>,
@@ -173,7 +173,7 @@ export function extend<P extends object, D extends object = object>(
   return { ...component, usesId: base.usesId || render.length > 2 };
 }
 
-/** Nombres de los huecos que tiene un árbol ya resuelto. */
+/** Names of the slots an already resolved tree has. */
 export function slotNames(node: Child): string[] {
   if (Array.isArray(node)) return node.flatMap(slotNames);
   if (!node || typeof node !== 'object') return [];

@@ -1,4 +1,4 @@
-// La demo del sitio usa todos los componentes. Requiere "pnpm build".
+// The site demo uses every component. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -20,7 +20,7 @@ test('no demo screen repeats an id', () => {
   }
 });
 
-// Dos grupos de opciones con el mismo nombre fuera de un formulario se desmarcan entre sí.
+// Two option groups with the same name outside a form uncheck each other.
 test('no demo screen lets one group of options uncheck another', () => {
   for (const page of pages) {
     const { document } = new JSDOM(page).window;

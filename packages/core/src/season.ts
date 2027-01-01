@@ -1,13 +1,13 @@
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter' | 'halloween' | 'christmas' | (string & {});
 
-/** Tramo del año, con [mes, día] incluidos. Puede cruzar el año nuevo. */
+/** Stretch of the year, with [month, day] inclusive. It may cross new year. */
 export interface SeasonRule {
   season: Season;
   from: [month: number, day: number];
   to: [month: number, day: number];
 }
 
-/** Hemisferio norte. Gana la primera que coincide: las festividades van antes. */
+/** Northern hemisphere. The first match wins: holidays go first. */
 export const defaultRules: SeasonRule[] = [
   { season: 'halloween', from: [10, 20], to: [11, 1] },
   { season: 'christmas', from: [12, 1], to: [1, 6] },
@@ -30,7 +30,7 @@ export function detectSeason(date = new Date(), rules = defaultRules): Season | 
   return rules.find((rule) => covers(rule, today))?.season;
 }
 
-/** Reparto sin azar, para que servidor y navegador dibujen lo mismo. */
+/** Distribution without randomness, so server and browser draw the same. */
 export function particles(count = 24) {
   return Array.from({ length: count }, (_, i) => {
     const duration = 11 + (i % 9) * 1.4;

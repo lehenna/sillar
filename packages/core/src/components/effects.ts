@@ -4,7 +4,7 @@ import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';
 import { particles, type Season } from '../season.js';
 
-/** La puerta de Blobgate: arcos concéntricos que respiran. */
+/** The Blobgate door: concentric arches that breathe. */
 export const Arches = define('Arches', { count: 9 }, (p) =>
   h('div', { 'aria-hidden': 'true' }, h('svg', { viewBox: '0 0 2000 2000' }, Array.from({ length: p.count }, (_, i) => {
     const r = 960 - i * (774 / p.count);

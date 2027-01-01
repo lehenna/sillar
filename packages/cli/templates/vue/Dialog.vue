@@ -1,4 +1,4 @@
-<!-- Tuyo: cámbialo como quieras. Las piezas de Sillar UI ponen el foco, el cierre y el sonido. -->
+<!-- Yours: change it as you like. Sillar UI pieces handle focus, closing and sound. -->
 <script setup>
 import { DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTool } from '@sillarui/vue';
 

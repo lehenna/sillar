@@ -1,9 +1,9 @@
-// Componer y extender: lo anidado conserva lo suyo y no se queda con huecos ajenos.
+// Compose and extend: nested parts keep their own and do not take over foreign slots.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+// Behaviors load on use; here they are brought in beforehand to test them at once.
 await (await import('@sillarui/core')).loadBehaviors();
 
 const core = await import('@sillarui/core');
@@ -67,7 +67,7 @@ test('a submit button is busy only while the browser sends the form', async () =
     mountAll(form);
     form.addEventListener('submit', (e) => cancel && e.preventDefault());
     const sent = new dom.window.Event('submit', { bubbles: true, cancelable: true });
-    // jsdom no envía formularios: se evita su aviso sin contar como cancelado por la aplicación.
+    // jsdom does not submit forms: its warning is avoided without counting as cancelled by the application.
     form.dispatchEvent(sent);
     await new Promise((done) => setTimeout(done, 5));
     return form.firstElementChild.getAttribute('aria-busy');

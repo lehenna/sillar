@@ -9,12 +9,12 @@ export const tabs: Behavior = (root) => {
   const group = `sl-tabs-${++groups}`;
   const list = $(root, '[role=tablist]');
   if (!list) return;
-  // Unas pestañas dentro de otras llevan sus propias piezas.
+  // Tabs nested inside others have their own pieces.
   const own = (element: HTMLElement) => element.closest('[data-sl~="tabs"]') === root;
   const all = () => $$(list, '[role=tab]').filter((tab) => !(tab as HTMLButtonElement).disabled);
   const panelOf = (tab: HTMLElement) =>
     document.getElementById(tab.getAttribute('aria-controls') ?? '') ?? $$(root, '[role=tabpanel]').find((panel) => own(panel) && panel.dataset.value === tab.dataset.value) ?? null;
-  /** Las piezas sueltas llegan sin ids: aquí se les dan para que se anuncien juntas. */
+  /** Loose pieces arrive without ids: they get them here so they are announced together. */
   const link = () =>
     $$(list, '[role=tab]').forEach((tab, at) => {
       const panel = panelOf(tab);
@@ -36,7 +36,7 @@ export const tabs: Behavior = (root) => {
   const select = (tab: HTMLElement) => {
     link();
     show(tab);
-    // El contador no forma parte del nombre.
+    // The counter is not part of the name.
     emit(root, 'sl-change', [...tab.childNodes].filter((node) => !(node as Element).classList?.contains('sl-count')).map((node) => node.textContent).join(''));
   };
   link();
@@ -76,7 +76,7 @@ export const navbar: Behavior = (root) => {
 
 export const toc: Behavior = (root) => {
   const links = $$<HTMLAnchorElement>(root, 'a[href^="#"]');
-  // Un aria-current vacío vale como "false" para los lectores de pantalla.
+  // An empty aria-current counts as "false" for screen readers.
   const mark = (id: string) =>
     links.forEach((a) => {
       if (a.hash !== `#${id}`) return a.removeAttribute('aria-current');
@@ -90,7 +90,7 @@ export const toc: Behavior = (root) => {
   return () => observer.disconnect();
 };
 
-/** Fracción recorrida de la página. */
+/** Fraction of the page scrolled. */
 const progress = () => {
   const height = document.documentElement.scrollHeight - innerHeight;
   return height > 0 ? Math.min(Math.max(scrollY / height, 0), 1) : 0;

@@ -1,8 +1,8 @@
-/* Comportamientos de los botones compuestos. */
+/* Behaviors of the composite buttons. */
 import { copy as copyText } from '../clipboard.js';
 import { $, $$, closest, emit, scope, type Behavior } from './dom.js';
 
-/** La primera pulsación avisa; la segunda confirma. Vale igual con teclado. */
+/** The first press warns; the second confirms. Works the same with the keyboard. */
 export const confirm: Behavior = (root) => {
   const s = scope();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -18,7 +18,7 @@ export const confirm: Behavior = (root) => {
       arm(false);
       return void emit(root, 'sl-confirm');
     }
-    // Un botón de envío no envía hasta confirmar.
+    // A submit button does not submit until confirmed.
     e.preventDefault();
     arm(true);
   });
@@ -30,7 +30,7 @@ export const confirm: Behavior = (root) => {
   return s.done();
 };
 
-/** Ocupado mientras el navegador envía su formulario. */
+/** Busy while the browser submits its form. */
 export const submitting: Behavior = (root) => {
   const s = scope();
   const form = root.closest('form');
@@ -38,20 +38,20 @@ export const submitting: Behavior = (root) => {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const rest = () => {
     clearTimeout(timer);
-    // Solo deshace lo suyo: el "busy" de la aplicación no se toca.
+    // It only undoes its own: the application's "busy" is not touched.
     if (!root.hasAttribute('data-submitting')) return;
     root.removeAttribute('aria-busy');
     root.removeAttribute('data-submitting');
   };
   s.on(form, 'submit', (e: SubmitEvent) => {
-    // Se espera a los demás oyentes: si la aplicación cancela, manda ella con "busy".
+    // Waits for the other listeners: if the application cancels, it decides with "busy".
     timer = setTimeout(() => {
       if (e.defaultPrevented) return;
       root.setAttribute('aria-busy', 'true');
       root.setAttribute('data-submitting', '');
     });
   });
-  // Al volver con el botón "atrás" la página revive tal como quedó.
+  // Returning with the "back" button, the page revives just as it was left.
   s.on(window, 'pageshow', rest);
   s.add(rest);
   return s.done();
@@ -64,7 +64,7 @@ export const share: Behavior = (root) => {
     const url = root.dataset.url || location.href;
     const data = { url, title: root.dataset.title, text: root.dataset.text };
     if (navigator.share) {
-      // Cerrar el panel del sistema no es un error.
+      // Closing the system panel is not an error.
       const sent = await navigator.share(data).then(() => true, () => false);
       return void emit(root, 'sl-share', sent);
     }
@@ -77,7 +77,7 @@ export const share: Behavior = (root) => {
   return s.done();
 };
 
-/** Sin historial, el enlace lleva a su destino. */
+/** Without history, the link goes to its destination. */
 export const back: Behavior = (root) => {
   const s = scope();
   s.on(root, 'click', (e) => {
@@ -99,7 +99,7 @@ export const fullscreen: Behavior = (root) => {
   s.on(root, 'click', () => {
     if (document.fullscreenElement) return void document.exitFullscreen();
     const target = (root.dataset.target && document.getElementById(root.dataset.target)) || document.documentElement;
-    // El navegador puede negarlo (un marco sin permiso): el botón se queda como estaba.
+    // The browser may refuse (a frame without permission): the button stays as it was.
     target.requestFullscreen?.().catch(() => {});
   });
   s.on(document, 'fullscreenchange', () => {
@@ -110,7 +110,7 @@ export const fullscreen: Behavior = (root) => {
   return s.done();
 };
 
-/** Una sola opción pulsada dentro del grupo. */
+/** Only one option pressed within the group. */
 export const choose: Behavior = (root) => {
   const s = scope();
   s.on(root, 'click', (e) => {

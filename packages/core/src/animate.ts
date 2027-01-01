@@ -1,4 +1,4 @@
-/** Lanza una animación con nombre sobre cualquier elemento, sin tocar el árbol. */
+/** Runs a named animation on any element, without touching the tree. */
 export type Animation = 'shake' | 'bounce' | 'pulse' | 'wiggle' | 'tada' | 'heartbeat' | 'flash' | 'jelly' | 'swing' | 'rubber' | (string & {});
 
 const still = () => document.documentElement.dataset.motion === 'minimal';
@@ -6,25 +6,25 @@ const still = () => document.documentElement.dataset.motion === 'minimal';
 export function animate(element: Element, name: Animation) {
   if (still()) return;
   element.removeAttribute('data-animating');
-  void (element as HTMLElement).offsetWidth; // reinicia la animación
+  void (element as HTMLElement).offsetWidth; // restarts the animation
   element.setAttribute('data-animating', name);
   element.addEventListener('animationend', () => element.removeAttribute('data-animating'), { once: true });
 }
 
 export interface BurstOptions {
   count?: number;
-  /** Distancia en píxeles. */
+  /** Distance in pixels. */
   spread?: number;
-  /** Cada partícula toma uno al azar. */
+  /** Each particle picks one at random. */
   colors?: string[];
-  /** Un emoji o texto en vez de papelitos. */
+  /** An emoji or text instead of confetti. */
   shape?: string;
 }
 
-/** Partículas desde un punto de la pantalla. Viven en <body> y se borran solas. */
+/** Particles from a point on the screen. They live in <body> and remove themselves. */
 export function burst(x: number, y: number, { count = 18, spread = 90, colors, shape }: BurstOptions = {}) {
   if (still()) return;
-  // Tope: más partículas no se ven mejor y sí cuestan.
+  // Cap: more particles do not look better and they do cost.
   count = Math.min(count, 80);
   for (let i = 0; i < count; i++) {
     const bit = document.createElement('i');

@@ -1,4 +1,4 @@
-// Copiar a la aplicación un componente, un block o una section, para cambiarlo.
+// Copy a component, block or section into the application, to change it.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,10 +10,10 @@ import recipes from './recipes.js';
 const templates = fileURLToPath(new URL('./templates/', import.meta.url));
 export const blocks = Object.keys(blockRecipes).sort();
 const written = readdirSync(join(templates, 'react')).map((file) => file.split('.')[0]);
-/** Los que se copian armados con sus piezas: los escritos a mano y los de una receta. */
+/** The ones copied assembled with their pieces: the handwritten ones and the recipe ones. */
 export const components = [...written, ...Object.keys(recipes)].sort();
 
-/** En un proyecto de React sin TypeScript sobran los tipos: se quitan los "type" y sus anotaciones. */
+/** A React project without TypeScript has no use for types: "type"s and their annotations are removed. */
 const untyped = (source) => source.replace(/^import type .*\n/gm, '').replace(/^type [\s\S]*?\n\n/gm, '').replace(/\}: \w+Props\)/g, '})');
 
 function source(name, framework) {
@@ -28,7 +28,7 @@ function componentFile(name, { framework, typescript }) {
   return typescript ? [`${kebab(name)}.tsx`, source(name, framework)] : [`${kebab(name)}.jsx`, untyped(source(name, framework))];
 }
 
-/** Los archivos que escribiría; falla si un nombre no existe. Vale "DropdownMenu" o "dropdown-menu". */
+/** The files it would write; fails if a name does not exist. "DropdownMenu" or "dropdown-menu" both work. */
 export function blockFiles(names, options = {}) {
   const all = [...components, ...blocks];
   const find = (name) => all.find((item) => item === name || kebab(item) === name);
@@ -39,7 +39,7 @@ export function blockFiles(names, options = {}) {
 
 export function add(names, out, { force = false, ...options } = {}) {
   const output = blockFiles(names, options);
-  // La copia puede tener cambios de la aplicación: no se pisa sin pedirlo.
+  // The copy may contain changes by the application: it is not overwritten without asking.
   const taken = Object.keys(output).filter((file) => existsSync(join(out, file)));
   if (taken.length && !force) throw new Error(`Already there: ${taken.join(', ')}. Use --force to replace.`);
   mkdirSync(out, { recursive: true });

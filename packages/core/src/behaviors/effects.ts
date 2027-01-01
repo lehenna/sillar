@@ -1,7 +1,7 @@
 import { detectSeason } from '../season.js';
 import { closest, emit, finePointer, reducedMotion, scope, type Behavior } from './dom.js';
 
-/** Ejecuta fn en cada fotograma hasta limpiar. */
+/** Runs fn on every frame until cleaned up. */
 function loop(fn: (time: number) => void) {
   let frame = requestAnimationFrame(function tick(time) {
     fn(time);
@@ -10,7 +10,7 @@ function loop(fn: (time: number) => void) {
   return () => cancelAnimationFrame(frame);
 }
 
-/** Llama a fn la primera vez que el elemento se ve. */
+/** Calls fn the first time the element is seen. */
 function onceVisible(root: HTMLElement, fn: () => void) {
   if (typeof IntersectionObserver !== 'function') return void fn();
   const observer = new IntersectionObserver(([entry]) => {
@@ -23,9 +23,9 @@ function onceVisible(root: HTMLElement, fn: () => void) {
 }
 
 export const reveal: Behavior = (root) => {
-  // Con movimiento reducido no se oculta: aparecer ya es el estado final.
+  // With reduced motion it is not hidden: appearing is already the final state.
   if (reducedMotion()) return;
-  // Oculto solo si hay JavaScript para mostrarlo después.
+  // Hidden only if there is JavaScript to show it later.
   root.setAttribute('data-hidden', '');
   return onceVisible(root, () => root.removeAttribute('data-hidden'));
 };
@@ -56,6 +56,11 @@ export const typewriter: Behavior = (root) => {
   let length = words[0]!.length;
   let step = -1;
   let timer: ReturnType<typeof setTimeout>;
+  // A finished word rests; typing is slower than erasing.
+  const delay = () => {
+    if (length === words[word]!.length) return 1600;
+    return step > 0 ? 90 : 45;
+  };
   const tick = () => {
     length += step;
     if (length === 0) {
@@ -64,13 +69,13 @@ export const typewriter: Behavior = (root) => {
     }
     if (length === words[word]!.length) step = -1;
     root.textContent = words[word]!.slice(0, length) || '\u200b';
-    timer = setTimeout(tick, length === words[word]!.length ? 1600 : step > 0 ? 90 : 45);
+    timer = setTimeout(tick, delay());
   };
   timer = setTimeout(tick, 1600);
   return () => clearTimeout(timer);
 };
 
-/** Posición del puntero dentro del elemento, de 0 a 1. */
+/** Pointer position within the element, from 0 to 1. */
 function pointer(root: HTMLElement, move: (x: number, y: number, e: PointerEvent) => void, leave: () => void = () => {}) {
   const s = scope();
   s.on(root, 'pointermove', (e: PointerEvent) => {
@@ -105,7 +110,7 @@ export const magnetic: Behavior = (root) => {
   );
 };
 
-/** Una mancha que nace donde se pulsa y se borra sola. */
+/** A spot born where pressed that removes itself. */
 function burst(parent: HTMLElement, className: string, style: Record<string, string>) {
   const dot = document.createElement('i');
   dot.className = className;
@@ -152,8 +157,8 @@ export const cursor: Behavior = (root) => {
   const at = { x: -100, y: -100 };
   const lag = { x: -100, y: -100 };
   const move = (el: HTMLElement, x: number, y: number) => (el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(var(--sl-cursor-scale, 1))`);
-  // Dentro de una caja con "contain" o "transform", lo fijo se mide desde ella y se recorta:
-  // entonces el cursor solo manda sobre esa caja y fuera sigue el del sistema.
+  // Inside a box with "contain" or "transform", fixed is measured from it and gets clipped:
+  // so the cursor only rules over that box and outside it the system one remains.
   let host: Element | undefined;
   const leave = () => {
     host?.classList.remove('sl-has-cursor');
@@ -171,7 +176,7 @@ export const cursor: Behavior = (root) => {
     root.toggleAttribute('data-active', Boolean(closest(e, 'a, button, label, summary, [role=button]')));
   });
   s.on(document.documentElement, 'pointerleave', leave);
-  // La escala la decide el estilo; va dentro del transform para no desplazar el punto.
+  // The style decides the scale; it goes inside the transform so the point does not shift.
   const press = (on: boolean) => root.toggleAttribute('data-pressed', on);
   s.on(window, 'pointerdown', () => press(true));
   s.on(window, 'pointerup', () => press(false));

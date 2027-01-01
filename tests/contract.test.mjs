@@ -1,4 +1,4 @@
-// Cada componente debe dar el mismo marcado en React, Vue y Astro. Requiere "pnpm build".
+// Every component must give the same markup in React, Vue and Astro. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -14,7 +14,7 @@ import { createSSRApp, h } from 'vue';
 const page = readFileSync(new URL('../examples/showcase/dist/index.html', import.meta.url), 'utf8');
 const { document } = new JSDOM('').window;
 
-/** Árbol canónico: sin comentarios, atributos ordenados y sin lo que añade cada framework. */
+/** Canonical tree: no comments, sorted attributes and without what each framework adds. */
 function canonical(html) {
   const box = document.createElement('template');
   box.innerHTML = html.replace(/<!--.*?-->/gs, '');

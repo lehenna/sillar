@@ -1,5 +1,5 @@
-// Se ejecuta con --conditions=react-server. Sin empaquetador, los módulos
-// "use client" se cambian por marcas, como haría uno con sus referencias.
+// Run with --conditions=react-server. Without a bundler, "use client" modules
+// are swapped for marks, as a bundler would do with its references.
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 

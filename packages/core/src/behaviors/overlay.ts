@@ -9,14 +9,14 @@ export interface ToastOptions {
   text: string;
   tone?: 'accent' | 'success' | 'danger' | (string & {});
   duration?: number;
-  /** Otro sonido, o "" para ninguno. */
+  /** Another sound, or "" for none. */
   sound?: string;
 }
 
 const TOAST = 'sl-toast';
 const TONE_SOUNDS: Record<string, string> = { danger: 'error', success: 'success', warning: 'warning' };
 
-/** Avisa desde cualquier sitio; lo pinta el <Toaster> de la página. */
+/** Notifies from anywhere; the page's <Toaster> paints it. */
 export const toast = (text: string, options: Omit<ToastOptions, 'text'> = {}) => dispatchEvent(new CustomEvent(TOAST, { detail: { text, ...options } }));
 
 export const toaster: Behavior = (root) => {
@@ -48,26 +48,26 @@ let named = 0;
 export const dialog: Behavior = (root) => {
   const s = scope();
   const el = root as HTMLDialogElement;
-  // Con piezas sueltas nadie puso el nombre de la ventana: sale de su título.
+  // With loose pieces nobody set the window's name: it comes from its title.
   for (const [attribute, selector, suffix] of [['aria-labelledby', 'h2', 'title'], ['aria-describedby', '.sl-dialog-description', 'description']] as const) {
     const part = el.hasAttribute(attribute) || el.hasAttribute('aria-label') ? null : $(el, selector);
     if (!part) continue;
     part.id ||= `sl-dialog-${++named}-${suffix}`;
     el.setAttribute(attribute, part.id);
   }
-  // Solo cuenta como clic en el fondo si empezó allí: seleccionar texto y soltar fuera no cierra.
+  // It only counts as a backdrop click if it started there: selecting text and releasing outside does not close.
   let outside = false;
   s.on(el, 'pointerdown', (e) => (outside = e.target === el));
   s.on(el, 'click', (e) => {
     if (closest(e, '[data-dismiss]')) return el.close();
     if (e.target !== el || !outside) return;
-    // Lo que no tiene vuelta atrás no se descarta sin querer: se sacude.
+    // What cannot be undone is not discarded by accident: it shakes.
     if (!el.classList.contains('sl-confirm-dialog')) return el.close();
     animate(el, 'shake');
     emit(el, 'sl-nudge');
   });
   s.on(el, 'close', () => emit(el, 'sl-close', el.returnValue));
-  // Se avisa de la apertura venga de donde venga: botón, atajo o código.
+  // Opening is reported wherever it comes from: button, shortcut or code.
   const watcher = new MutationObserver(() => el.open && emit(el, 'sl-open'));
   watcher.observe(el, { attributes: true, attributeFilter: ['open'] });
   s.add(() => watcher.disconnect());
@@ -90,7 +90,7 @@ export const command: Behavior = (root) => {
     const query = field.value.toLowerCase();
     $$(el, 'li').forEach((li) => (li.hidden = !li.textContent!.toLowerCase().includes(query)));
   });
-  // Enter abre el primer resultado y las flechas recorren la lista, sin salir del teclado.
+  // Enter opens the first result and arrows walk the list, without leaving the keyboard.
   s.on(el, 'keydown', (e: KeyboardEvent) => {
     const found = $$(el, 'li:not([hidden]) [data-item]');
     if (e.key === 'Enter' && e.target === field) {
@@ -113,7 +113,7 @@ export const command: Behavior = (root) => {
   return s.done();
 };
 
-/** Coloca el panel en un punto, sin que se salga de la pantalla. */
+/** Places the panel at a point, without going off screen. */
 function place(panel: HTMLElement, x: number, y: number) {
   Object.assign(panel.style, { inset: 'auto', margin: '0' });
   panel.style.left = `${Math.max(8, Math.min(x, innerWidth - panel.offsetWidth - 8))}px`;
@@ -123,7 +123,7 @@ function place(panel: HTMLElement, x: number, y: number) {
 const GAP = 6;
 const OPPOSITE: Record<string, string> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
-/** Junto al disparador, del lado pedido; si allí no cabe y enfrente sí, se da la vuelta. */
+/** Next to the trigger, on the requested side; if it does not fit there and does opposite, it flips. */
 function beside(panel: HTMLElement, trigger: DOMRect, wanted = 'bottom') {
   const { offsetWidth: width, offsetHeight: height } = panel;
   const room: Record<string, boolean> = {
@@ -145,7 +145,7 @@ export const popover: Behavior = (root) => {
   const s = scope();
   const panel = $(root, '[popover]');
   if (!panel) return;
-  // Con piezas sueltas, el primer botón abre el panel.
+  // With loose pieces, the first button opens the panel.
   panel.id ||= `sl-popover-${++popovers}`;
   if (!$(root, `[popovertarget="${panel.id}"]`)) $(root, 'button')?.setAttribute('popovertarget', panel.id);
   s.on(panel, 'toggle', (e: ToggleEvent) => {
@@ -197,9 +197,9 @@ export const dismiss: Behavior = (root) => {
   s.on(root, 'click', (e) => {
     const button = closest(e, '[data-dismiss]');
     if (!button) return;
-    // El valor del botón dice qué se eligió, como en un aviso de cookies.
+    // The button's value says what was chosen, as in a cookie notice.
     emit(root, 'sl-close', button.getAttribute('value') ?? undefined);
-    // Se oculta en vez de quitarlo: el framework sigue siendo dueño del nodo.
+    // Hidden instead of removed: the framework still owns the node.
     root.hidden = true;
   });
   return s.done();
@@ -247,7 +247,7 @@ export const preferences: Behavior = (root) => {
     if (!key) return;
     const value = field.type === 'radio' || field.checked ? field.value : field.dataset.off!;
     emit(root, 'sl-change', update({ [key]: value }));
-    // Que se oiga lo que se acaba de elegir.
+    // So that what was just chosen is heard.
     if (key === 'sound' || key === 'volume') playSound('success');
   });
   return s.done();

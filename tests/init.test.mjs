@@ -1,4 +1,4 @@
-// "sillarui init" y "sillarui add", sobre proyectos de mentira.
+// "sillarui init" and "sillarui add", on fake projects.
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,7 +33,7 @@ test('init writes the theme and imports it once', (t) => {
   const first = read(folder, 'src/main.tsx');
   init(folder);
   assert.equal(read(folder, 'src/main.tsx'), first);
-  // Volver a correrlo no borra el tema del proyecto.
+  // Running it again does not erase the project's theme.
   assert.match(read(folder, 'src/theme/sillarui.theme.json'), /"sounds": false/);
 });
 
@@ -121,15 +121,15 @@ test('add copies a component built from its pieces, in the framework of the app'
   for (const name of components) {
     for (const framework of ['react', 'vue', 'astro']) {
       const [source] = Object.values(blockFiles([name], { framework, typescript: true }));
-      // Solo piezas que existen.
+      // Only pieces that exist.
       for (const piece of source.match(/import \{([^}]*)\} from '@sillarui\/\w+'/)[1].split(',')) assert.ok(registry.some((c) => c.name === piece.trim().split(' as ')[0]), `${framework} ${name}: ${piece}`);
-      // Y que compila en su framework.
+      // And that compiles in its framework.
       if (framework === 'react') for (const code of [source, blockFiles([name], { framework }) && Object.values(blockFiles([name], { framework }))[0]]) assert.deepEqual(ts.transpileModule(code, { reportDiagnostics: true, fileName: 'c.tsx', compilerOptions: { jsx: ts.JsxEmit.ReactJSX } }).diagnostics, [], `${name}\n${code}`);
     }
     const [plain] = Object.values(blockFiles([name], { framework: 'react' }));
     assert.doesNotMatch(plain, /^type |import type|Props\)/m, name);
   }
-  // Un campo no tiene JavaScript: el aviso se escucha en la pieza que lo da.
+  // A field has no JavaScript: the event is listened for on the piece that emits it.
   assert.match(Object.values(blockFiles(['Select'], { framework: 'react' }))[0], /<SelectRoot onSlChange=\{onSlChange\}>/);
   assert.throws(() => add(['Tabs'], folder, {}), /--framework/);
 });

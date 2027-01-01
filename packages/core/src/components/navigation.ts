@@ -18,7 +18,7 @@ const counter = (count: string | number) => count !== '' && h('span', { class: '
 const linkDefaults = { href: '', current: false, icon: '', count: '' as string | number, tooltip: '' };
 const linkExample = { props: { href: '/', icon: 'folder' }, children: 'Home' };
 
-/* Los enlaces que comparten las barras de navegación. */
+/* The links the navigation bars share. */
 export const NavLink = part('Navbar', 'NavLink', linkDefaults, (p) =>
   h('li', {}, h('a', { href: p.href || undefined, 'aria-current': p.current ? 'page' : undefined, 'data-tip': p.tooltip || undefined, $rest: true }, p.icon && icon(p.icon, 16), slot(), counter(p.count))), linkExample);
 export const IconLink = part('BottomNav', 'IconLink', linkDefaults, (p) =>
@@ -27,7 +27,7 @@ export const IconLink = part('BottomNav', 'IconLink', linkDefaults, (p) =>
 const links = (list: Marks[]) => list.map((i) => use(NavLink, { href: i.href ?? '', current: i.current ?? false, icon: i.icon ?? '', count: i.count ?? '', tooltip: i.tooltip ?? '' }, i.label));
 const iconLinksOf = (list: Marks[]) => list.map((i) => use(IconLink, { href: i.href ?? '', current: i.current ?? false, icon: i.icon ?? '', count: i.count ?? '', tooltip: i.tooltip ?? '' }, i.label));
 
-/* La raíz de cada barra: lleva la clase del componente para verse igual por piezas. */
+/* The root of each bar: carries the component's class to look the same when built from pieces. */
 export const NavbarRoot = part('Navbar', 'NavbarRoot', { label: 'Main', menuLabel: 'Menu', collapse: 'sm' as 'sm' | 'md' | 'lg' }, (p, id) =>
   h('header', { class: 'sl-navbar', 'data-sl': 'navbar', 'data-collapse': p.collapse }, region('brand', 'div', { class: 'sl-brand' }), h('button', { type: 'button', class: 'sl-navbar-toggle', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': p.menuLabel }, icon('menu')), h('nav', { id, 'aria-label': p.label }, h('ul', {}, slot())), region('actions', 'div', { class: 'sl-actions' })), { props: { id: 'nav-parts' } });
 export const NavPillsRoot = part('NavPills', 'NavPillsRoot', { label: 'Sections' }, (p) => h('nav', { class: 'sl-nav-pills', 'aria-label': p.label }, h('ul', {}, slot())));
@@ -53,7 +53,7 @@ export const MegaMenuGroup = part('MegaMenu', 'MegaMenuGroup', { title: '' }, (p
 export const LanguageMenuRoot = part('LanguageMenu', 'LanguageMenuRoot', { label: 'Language', current: '' }, (p) =>
   h('details', { class: 'sl-language-menu' }, h('summary', { 'aria-label': `${p.current} ${p.label}`.trim() }, icon('globe', 16), p.current || p.label), h('ul', {}, slot())));
 export const AccordionRoot = part('Accordion', 'AccordionRoot', {}, () => h('div', { class: 'sl-accordion' }, slot()));
-/* Con el mismo "name" solo queda abierto uno. */
+/* With the same "name" only one stays open. */
 export const AccordionItem = part('Accordion', 'AccordionItem', { name: '', open: false }, (p) => h('details', { name: p.name || undefined, open: p.open || undefined }, slot()));
 export const AccordionTrigger = part('Accordion', 'AccordionTrigger', { icon: '', count: '' as string | number }, (p) =>
   h('summary', {}, p.icon && icon(p.icon, 16), slot(), counter(p.count), icon('chevronDown', 16)));
@@ -62,7 +62,7 @@ export const CodeTabsRoot = part('CodeTabs', 'CodeTabsRoot', {}, () => h('div', 
 export const CodeTabsContent = part('CodeTabs', 'CodeTabsContent', { value: '', selected: false }, (p) =>
   h('pre', { role: 'tabpanel', 'data-value': p.value || undefined, hidden: !p.selected || undefined }, h('code', {}, slot())), { props: { value: 'one', selected: true } });
 
-/** Las marcas y el pie de una barra que llegan de quien la usa. */
+/** The brand marks and footer of a bar that come from whoever uses it. */
 const around = (items: Element[]) => ({ default: items, brand: slot('brand'), actions: slot('actions') }) as Record<string, Child>;
 
 export const Navbar = define('Navbar', { items, label: 'Main', menuLabel: 'Menu', collapse: 'sm' as 'sm' | 'md' | 'lg' }, (p, id) =>
@@ -81,7 +81,7 @@ type Orientation = 'horizontal' | 'vertical';
 const tabsLook = { variant: 'line' as TabsVariant, orientation: 'horizontal' as Orientation };
 const tabsChoices = { variant: ['line', 'pills'], orientation: ['horizontal', 'vertical'] };
 
-/* Las piezas de las pestañas. Se enlazan por "value"; "selected" dice cuál se ve desde el servidor. */
+/* The pieces of the tabs. Linked by "value"; "selected" says which shows from the server. */
 export const TabsRoot = define('TabsRoot', { ...tabsLook }, (p) => h('div', { class: 'sl-tabs', 'data-sl': 'tabs', 'data-variant': p.variant, 'data-orientation': p.orientation }, slot()), { part: 'Tabs', children: 'Tabs', choices: tabsChoices });
 export const TabsList = define('TabsList', { label: 'Tabs', orientation: 'horizontal' as Orientation }, (p) => h('div', { role: 'tablist', 'aria-label': p.label, 'aria-orientation': p.orientation === 'vertical' ? 'vertical' : undefined }, slot()), { part: 'Tabs', children: 'List', choices: { orientation: ['horizontal', 'vertical'] } });
 export const TabsTrigger = define('TabsTrigger', { value: '', selected: false, icon: '', count: '' as string | number, tooltip: '', disabled: false }, (p) =>

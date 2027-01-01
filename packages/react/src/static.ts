@@ -2,7 +2,7 @@ import { resolve, type Component } from '@sillarui/core';
 import { forwardRef, useId, type ReactNode } from 'react';
 import { bindings, element, type SillarProps } from './tree.js';
 
-/** Componentes que son solo marcado: se pintan en el servidor y no envían JavaScript. */
+/** Components that are markup only: painted on the server and send no JavaScript. */
 export function create<P extends object>(component: Component<P>) {
   const Sillar = forwardRef<HTMLElement, SillarProps<P>>((input, ref) => {
     const { children, slots, ...rest } = input as Record<string, unknown> & { slots?: Record<string, ReactNode> };

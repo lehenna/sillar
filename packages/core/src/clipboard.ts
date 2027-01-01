@@ -1,4 +1,4 @@
-/** Devuelve false si el navegador no deja copiar (sin HTTPS, sin permiso). */
+/** Returns false if the browser does not allow copying (no HTTPS, no permission). */
 export async function copy(text: string) {
   try {
     await navigator.clipboard.writeText(text);

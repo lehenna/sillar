@@ -1,4 +1,4 @@
-// "sillarui styles": la hoja recortada no puede perder una regla que hacía falta.
+// "sillarui styles": the trimmed sheet cannot lose a rule that was needed.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -9,7 +9,7 @@ import { fullStyles, purge, split, used } from '../packages/cli/styles.js';
 
 const full = fullStyles(new URL('../examples/showcase', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'));
 
-/** Los selectores de una hoja, sin estados ni pseudo elementos, que jsdom no sabe evaluar. */
+/** The selectors of a sheet, without states or pseudo-elements, which jsdom cannot evaluate. */
 const selectorsOf = (css) =>
   [...css.matchAll(/(?:^|[{}])\s*([^{}@;]+?)\s*\{/gm)]
     .map((found) => found[1])
@@ -17,7 +17,7 @@ const selectorsOf = (css) =>
 
 test('every rule that reaches a component survives', () => {
   const all = selectorsOf(full).flatMap(split).map((s) => s.trim());
-  // Las clases fuera de paréntesis son obligatorias: sin ellas en el marcado no hace falta preguntar al DOM.
+  // Classes outside parentheses are mandatory: without them in the markup there is no need to ask the DOM.
   const rules = all.map((selector) => {
     let bare = selector;
     while (/\([^()]*\)/.test(bare)) bare = bare.replace(/\([^()]*\)/g, '');
@@ -40,7 +40,7 @@ test('every rule that reaches a component survives', () => {
       try {
         if (document.querySelector(query)) lost.push(`${component.name}: ${selector}`);
       } catch {
-        // Un selector que jsdom no entiende no se puede comprobar aquí.
+        // A selector jsdom does not understand cannot be checked here.
       }
     }
   }

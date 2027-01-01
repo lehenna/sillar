@@ -1,14 +1,14 @@
 /*
- * Las variables de un componente se leen de los estilos que lo alcanzan:
- * así no hay ninguna lista que mantener a mano.
+ * A component's variables are read from the styles that reach it:
+ * so there is no list to maintain by hand.
  */
 import { colorTokens, shapeTokens } from '@sillarui/core';
 
-/** Las pone un comportamiento mientras se usa: no son del tema. */
+/** Set by a behavior while in use: they are not part of the theme. */
 const runtime = /^(i|x|y|mx|my|rx|ry|dx|dy|angle|enter|value|progress|delay|step|hue|tone|swatch|particle.*)$/;
 const motion = ['ease', 'fast', 'slow', 'duration'];
 
-/** Un estado o un pseudo elemento no se puede comprobar: se da por cumplido. */
+/** A state or pseudo-element cannot be checked: assumed to match. */
 const matchable = (selector: string) => selector.replace(/::?(before|after|backdrop|placeholder|marker|hover|focus-visible|focus-within|focus|active|popover-open|-webkit-[\w-]+)(\([^)]*\))?/g, ':not(.sl-none)');
 
 function reaches(selector: string, elements: Element[]) {
@@ -29,7 +29,7 @@ function collect(rules: CSSRuleList, elements: Element[], found: Set<string>) {
   }
 }
 
-/** Primero las propias del componente, luego los tokens globales que usa. */
+/** First the component's own, then the global tokens it uses. */
 export function variablesOf(root: Element): { own: string[]; tokens: string[] } {
   const found = new Set<string>();
   const elements = [root, ...root.querySelectorAll('*')];

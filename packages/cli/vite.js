@@ -1,10 +1,10 @@
-// Al compilar, styles.css de Sillar UI sale solo con las reglas de lo que la aplicación usa.
+// On build, Sillar UI's styles.css comes out with only the rules for what the application uses.
 import { realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { appUsage, fullStyles, purge } from './styles.js';
 
-/** En desarrollo va la hoja completa: un componente nuevo se ve al instante. */
+/** In development the full sheet is used: a new component shows instantly. */
 export default function sillarui({ include = [] } = {}) {
   let root;
   let entry;

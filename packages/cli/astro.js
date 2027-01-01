@@ -1,4 +1,4 @@
-// La integración de Astro: el mismo recorte de estilos que en Vite.
+// The Astro integration: the same style trimming as in Vite.
 import vite from './vite.js';
 
 export default function sillarui(options) {

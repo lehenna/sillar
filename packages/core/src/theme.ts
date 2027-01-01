@@ -12,5 +12,5 @@ export const toggleTheme = (): Theme => {
 };
 export const watchTheme = watch;
 export const initTheme = () => apply(read());
-/** Script para el <head>: pone las preferencias antes del primer pintado. */
+/** Script for the <head>: sets the preferences before the first paint. */
 export const themeScript = headScript;

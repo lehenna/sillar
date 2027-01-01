@@ -1,6 +1,6 @@
 /*
- * Lo que la gente publica y comenta. Los botones avisan con su "value"; quién
- * puede qué y qué se guarda es de la aplicación.
+ * What people post and comment. The buttons report with their "value"; who
+ * may do what and what is saved belongs to the application.
  */
 import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';

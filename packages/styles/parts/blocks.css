@@ -56,9 +56,9 @@
   @media (min-width: 64rem) {
     .sl-app-shell { grid-template-columns: var(--sl-app-nav-width, 13rem) minmax(0, 1fr) var(--sl-app-panel-width, 20rem); }
     .sl-app-bar > button { display: none; }
-    /* Un cajón que quedó abierto al agrandar la ventana no oscurece la página. */
+    /* A drawer left open when the window grows does not darken the page. */
     .sl-app-nav::backdrop, .sl-app-panel::backdrop { display: none; }
-    /* Aquí los paneles dejan de ser cajones: se ven siempre. */
+    /* Here the panels stop being drawers: always visible. */
     .sl-app-nav, .sl-app-panel { display: block; position: sticky; top: var(--sl-app-bar-height, 3.5rem); width: auto; height: calc(100vh - var(--sl-app-bar-height, 3.5rem)); }
     .sl-app-nav { border-right: 1px solid var(--sl-color-border); }
     .sl-app-panel { border-left: 1px solid var(--sl-color-border); }

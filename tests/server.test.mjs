@@ -1,4 +1,4 @@
-// La entrada para componentes de servidor: cada uso pide cliente solo si le hace falta.
+// The entry for server components: each use asks for a client only if it needs it.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';

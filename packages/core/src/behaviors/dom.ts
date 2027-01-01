@@ -1,4 +1,4 @@
-/** Lo que comparten los comportamientos: escuchar y soltar sin olvidos. */
+/** What behaviors share: listen and release without forgetting. */
 export type Cleanup = () => void;
 export type Behavior = (root: HTMLElement) => Cleanup | void;
 
@@ -18,6 +18,6 @@ export const $ = <T extends Element = HTMLElement>(root: ParentNode, selector: s
 export const $$ = <T extends Element = HTMLElement>(root: ParentNode, selector: string) => [...root.querySelectorAll<T & HTMLElement>(selector)];
 export const closest = <T extends Element = HTMLElement>(event: Event, selector: string) => (event.target as Element).closest<T & HTMLElement>(selector);
 export const emit = (element: Element, name: string, detail?: unknown) => element.dispatchEvent(new CustomEvent(name, { detail, bubbles: true }));
-/** La preferencia ya viene resuelta en <html>; sin ella, lo que diga el sistema. */
+/** The preference is already resolved on <html>; without it, whatever the system says. */
 export const reducedMotion = () => document.documentElement.dataset.motion === 'minimal' || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 export const finePointer = () => typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches;

@@ -1,7 +1,7 @@
-// Publica en npm los paquetes cuya versión aún no está allí; todos llevan la misma.
-//   node scripts/release.mjs               publica
-//   node scripts/release.mjs --dry-run     empaqueta y comprueba sin publicar
-//   node scripts/release.mjs --set 1.1.0   cambia la versión de todos
+// Publishes to npm the packages whose version is not there yet; all carry the same one.
+//   node scripts/release.mjs               publish
+//   node scripts/release.mjs --dry-run     pack and check without publishing
+//   node scripts/release.mjs --set 1.1.0   change the version of all
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,7 @@ const packages = readdirSync(join(root, 'packages')).map((folder) => {
   return { dir, file, manifest: JSON.parse(readFileSync(file, 'utf8')) };
 });
 
-/** Primero los paquetes de los que dependen los demás. */
+/** First the packages the others depend on. */
 function inOrder(list) {
   const byName = new Map(list.map((p) => [p.manifest.name, p]));
   const sorted = new Set();
@@ -46,7 +46,7 @@ function publish() {
   const versions = new Set(packages.map((p) => p.manifest.version));
   if (versions.size !== 1) throw new Error(`The packages must share one version, found ${[...versions].join(', ')}.`);
   const [version] = versions;
-  // En una etiqueta, lo publicado debe ser lo que dice la etiqueta.
+  // On a tag, what is published must be what the tag says.
   const tag = process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : undefined;
   if (tag && tag !== `v${version}`) throw new Error(`The tag ${tag} does not match version ${version}.`);
 
@@ -58,7 +58,7 @@ function publish() {
         console.log(`skip     ${manifest.name}@${version}, already published`);
         continue;
       }
-      // pnpm convierte "workspace:^" en la versión real; npm publica y sabe de OIDC.
+      // pnpm turns "workspace:^" into the real version; npm publishes and knows OIDC.
       const report = JSON.parse(execFileSync('pnpm', ['pack', '--json', '--pack-destination', out], { cwd: dir, encoding: 'utf8' }));
       execFileSync('npm', ['publish', report.filename, ...flags], { cwd: out, stdio: 'inherit' });
       console.log(`${dryRun ? 'checked ' : 'published'} ${manifest.name}@${version}`);

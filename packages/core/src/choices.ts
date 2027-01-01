@@ -1,6 +1,6 @@
 /*
- * Los valores que admite cada opción. Van por nombre de propiedad, porque se
- * repiten entre componentes; el que difiera lo declara en su ejemplo.
+ * The values each option accepts. They are keyed by property name, because they
+ * repeat across components; one that differs declares it in its example.
  */
 import type { Component } from './component.js';
 
@@ -19,12 +19,12 @@ const shared: Record<string, readonly (string | number)[]> = {
   type: ['button', 'submit', 'reset'],
 };
 
-/** Las opciones con lista cerrada de un componente, con sus valores. */
+/** The closed-list options of a component, with their values. */
 export function choicesOf<P extends object>(component: Component<P>): Record<string, readonly (string | number)[]> {
   return Object.fromEntries(
     Object.keys(component.defaults).flatMap((prop) => {
       const values = component.example.choices?.[prop] ?? shared[prop];
-      // Una lista vacía dice que aquí el valor es libre.
+      // An empty list says the value is free here.
       return values?.length ? [[prop, values]] : [];
     }),
   );

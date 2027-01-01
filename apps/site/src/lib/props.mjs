@@ -1,4 +1,4 @@
-// Qué hace cada prop. Un nombre significa lo mismo en toda la librería; donde no, va su excepción.
+// What each prop does. A name means the same across the library; where it does not, its exception is listed.
 const shared = {
   acceptLabel: "Text of the accept button.",
   action: "Address the form is sent to; empty sends it to the current page.",

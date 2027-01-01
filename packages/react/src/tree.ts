@@ -1,17 +1,17 @@
-/* Del árbol neutro a React. Sin hooks: vale en el servidor. */
+/* From the neutral tree to React. No hooks: works on the server. */
 import { flatten, isSlot, type Child, type Element } from '@sillarui/core';
 import { createElement, Fragment, type AnchorHTMLAttributes, type ChangeEventHandler, type FormEventHandler, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 
 type Native = Omit<HTMLAttributes<HTMLElement> & InputHTMLAttributes<HTMLElement>, 'onChange' | 'onSubmit'> &
   Pick<AnchorHTMLAttributes<HTMLElement>, 'download' | 'target' | 'rel' | 'hrefLang'> & {
-    /** Los cambios vienen de un campo y los envíos de un formulario. */
+    /** Changes come from a field and submissions from a form. */
     onChange?: ChangeEventHandler<HTMLInputElement>;
     onSubmit?: FormEventHandler<HTMLFormElement>;
   };
 
 export type SillarProps<P> = Partial<P> &
   Omit<Native, keyof P> & {
-    /** Contenido de los huecos con nombre. */
+    /** Content of the named slots. */
     slots?: Record<string, ReactNode>;
     [event: `onSl${string}`]: ((event: CustomEvent) => void) | undefined;
   };
@@ -49,22 +49,24 @@ const styleObject = (style: string) =>
 
 export type Context = { slots: Record<string, ReactNode>; controlled: Set<string>; bound?: Record<string, unknown> };
 
-/** Lo que quien usa el componente quiere controlar. */
+/** What whoever uses the component wants to control. */
 export const bindings = (props: Record<string, unknown>) => Object.fromEntries(['value', 'checked'].filter((key) => props[key] !== undefined).map((key) => [key, props[key]]));
 
 const selected = (node: Element) => flatten(node.children).find((c): c is Element => typeof c === 'object' && !isSlot(c) && Boolean(c.attrs.selected))?.attrs.value;
+
+const INITIAL_NAMES: Record<string, string> = { value: 'defaultValue', checked: 'defaultChecked' };
 
 function attributes(node: Element, { controlled, bound = {} }: Context) {
   const out: Record<string, unknown> = {};
   const form = ['input', 'textarea', 'select'].includes(node.tag);
   for (const [key, value] of Object.entries(node.attrs)) {
     if (value === undefined || key === 'selected') continue;
-    // Lo que no controla quien usa el componente es solo el valor inicial.
-    const initial = form && (key === 'value' || key === 'checked') && !controlled.has(key);
-    const name = initial ? (key === 'value' ? 'defaultValue' : 'defaultChecked') : (NAMES[key] ?? key);
+    // What the user of the component does not control is only the initial value.
+    const initial = form && !controlled.has(key) ? INITIAL_NAMES[key] : undefined;
+    const name = initial ?? NAMES[key] ?? key;
     out[name] = key === 'style' && typeof value === 'string' ? styleObject(value) : value;
   }
-  // Con onChange manda la aplicación: el control pasa a ser controlado.
+  // With onChange the application decides: the control becomes controlled.
   if (form && node.attrs.onChange) {
     for (const [key, initial] of [['checked', 'defaultChecked'], ['value', 'defaultValue']] as const) {
       if (!(key in bound)) continue;

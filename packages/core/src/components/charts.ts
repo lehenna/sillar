@@ -1,6 +1,6 @@
 /*
- * Gráficas: solo marcado y SVG, sin JavaScript. Las barras son listas que se
- * leen tal cual; las dibujadas llevan sus datos en el nombre accesible.
+ * Charts: markup and SVG only, no JavaScript. Bars are lists read as they are;
+ * drawn ones carry their data in the accessible name.
  */
 import { define } from '../component.js';
 import { h, type Child } from '../node.js';
@@ -20,7 +20,7 @@ const series: Series[] = [{ label: 'Web', values: [30, 42, 36] }, { label: 'App'
 const top = (values: number[]) => Math.max(...values, 0) || 1;
 const sum = (list: Point[]) => list.reduce((total, p) => total + p.value, 0) || 1;
 const share = (value: number, max: number) => Math.round((Math.max(value, 0) / max) * 1000) / 10;
-/** El color por turno; el nombre y la cifra van siempre al lado. */
+/** The color by turn; the name and figure always go beside it. */
 const hue = (n: number) => ({ 'data-series': (n % 6) + 1 });
 const summary = (label: string, list: Point[]) => `${label}: ${list.map((p) => `${p.label} ${p.value}`).join(', ')}`;
 
@@ -50,7 +50,7 @@ export const StackedBar = define('StackedBar', { data: points, label: 'Distribut
   h('div', {}, h('div', { class: 'sl-stack-track', role: 'img', 'aria-label': summary(p.label, p.data) }, p.data.map((d, n) => h('i', { ...hue(n), style: { '--sl-value': share(d.value, sum(p.data)) } }))), legend(p.data)),
   { props: { data: sample } });
 
-/** Los puntos de una línea dentro de un lienzo de 100 × 40. */
+/** The points of a line inside a 100 × 40 canvas. */
 const path = (values: number[]) => {
   const max = top(values);
   const step = values.length > 1 ? 100 / (values.length - 1) : 0;

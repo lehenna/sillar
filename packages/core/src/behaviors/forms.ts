@@ -2,9 +2,9 @@ import { $, $$, closest, emit, scope, type Behavior } from './dom.js';
 
 const input = (root: HTMLElement, selector = 'input') => $<HTMLInputElement>(root, selector)!;
 
-/** Cambia un valor como si lo hubiera escrito la persona: frameworks incluidos. */
+/** Changes a value as if the person had typed it: frameworks included. */
 function commit(el: HTMLInputElement, value: string) {
-  // Con el setter nativo: React vigila la propiedad y si no, no se entera del cambio.
+  // With the native setter: React watches the property and otherwise misses the change.
   Object.getOwnPropertyDescriptor(el.ownerDocument.defaultView!.HTMLInputElement.prototype, 'value')!.set!.call(el, value);
   el.dispatchEvent(new Event('input', { bubbles: true }));
   el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -28,7 +28,7 @@ export const stepper: Behavior = (root) => {
   const limit = (name: string, fallback: number) => Number(field.getAttribute(name) ?? fallback);
   const set = (value: number) => {
     const next = Math.min(Math.max(value, limit('aria-valuemin', -Infinity)), limit('aria-valuemax', Infinity));
-    // Redondeo para que 0.1 + 0.2 no deje colas.
+    // Rounding so 0.1 + 0.2 leaves no tail.
     const text = String(Math.round(next * 1e6) / 1e6);
     field.setAttribute('aria-valuenow', text);
     commit(field, text);
@@ -47,14 +47,14 @@ export const stepper: Behavior = (root) => {
   return s.done();
 };
 
-/** Una elección en un panel: la enseña en el botón o la escribe en su campo. */
+/** A choice in a panel: shows it on the button or writes it into its field. */
 let picks = 0;
 
 export const pick: Behavior = (root) => {
   const s = scope();
   const panel = $(root, '[popover]');
   if (!panel) return;
-  // Opciones sueltas sin "name" no se excluirían entre sí.
+  // Loose options without "name" would not exclude each other.
   const loose = `sl-pick-${++picks}`;
   $$<HTMLInputElement>(panel, 'input[type=radio]:not([name])').forEach((radio) => (radio.name = loose));
   const trigger = () => $(root, `[popovertarget="${panel.id}"]`)!;
@@ -72,7 +72,7 @@ export const pick: Behavior = (root) => {
     }
     emit(root, 'sl-change', radio.value);
   });
-  // Con las flechas se recorre sin cerrar; un clic de verdad o Intro eligen.
+  // Arrows move through without closing; a real click or Enter chooses.
   s.on(panel, 'click', (e: MouseEvent) => {
     if (e.detail > 0 && closest(e, 'label')) close();
   });
@@ -137,7 +137,7 @@ export const fileName: Behavior = (root) => {
   return s.done();
 };
 
-/** Los avisos de validación, pintados por nosotros y no por el navegador. */
+/** Validation messages, painted by us rather than by the browser. */
 export const form: Behavior = (root) => {
   const s = scope();
   const el = root as HTMLFormElement;

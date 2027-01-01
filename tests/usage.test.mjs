@@ -1,4 +1,4 @@
-// El código de uso que enseña el sitio tiene que poder pegarse: se comprueba con todos.
+// The usage code the site shows must be pasteable: checked with all of them.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { registry } from '@sillarui/core';

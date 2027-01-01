@@ -1,12 +1,12 @@
-// Qué clases "sl-" puede llegar a pintar cada componente, para que una
-// aplicación se quede solo con los estilos de los que usa.
+// Which "sl-" classes each component can end up painting, so an
+// application keeps only the styles of the ones it uses.
 import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 import * as core from '../packages/core/dist/index.js';
 
 const src = new URL('../packages/core/src/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, src), 'utf8').replace(/\r\n/g, '\n');
-// Una variable (--sl-x) no es una clase.
+// A variable (--sl-x) is not a class.
 const literal = /(?<![\w-])sl-[a-z0-9]+(?:-[a-z0-9]+)*/g;
 const classesIn = (text) => text.match(literal) ?? [];
 
@@ -29,7 +29,7 @@ for (const file of readdirSync(new URL('components/', src)).filter((f) => f !== 
   for (const key of declared.keys()) declarations.set(key, name);
 }
 
-/** Sigue lo que usa una declaración y junta las clases que nombra. */
+/** Follows what a declaration uses and gathers the classes it names. */
 function walk(name, moduleName, seen, found) {
   const { declared, imported } = modules.get(moduleName);
   if (!declared.has(name)) {
@@ -50,7 +50,7 @@ function walk(name, moduleName, seen, found) {
 
 const states = [{}, { loading: true }, { error: 'x' }, { success: 'x' }, { busy: true }];
 
-/** Lo que pinta de verdad, con sus estados y opciones: caza las clases que se arman al vuelo. */
+/** What it really paints, with its states and options: catches classes built on the fly. */
 function rendered(component, found) {
   const { props = {}, slots, children } = component.example;
   const content = { ...slots, ...(children && { default: children }) };
@@ -62,7 +62,7 @@ function rendered(component, found) {
   }
 }
 
-/** Las que ponen los comportamientos y demás código fuera de los componentes. */
+/** The ones set by behaviors and other code outside the components. */
 const runtime = ['', 'behaviors/']
   .flatMap((folder) => readdirSync(new URL(folder || '.', src)).filter((f) => f.endsWith('.ts')).map((f) => folder + f))
   .flatMap((file) => classesIn(read(file)));

@@ -1,9 +1,9 @@
 /*
- * Efectos para cualquier elemento, propio o de la aplicación:
- *   data-animate="rise"   entrada        data-hover="lift glow"  al pasar
- *   data-press="squish"   al pulsar      data-loop="float"       continuo
- *   data-stagger          hijos en cascada
- * Todo se ajusta con variables: --sl-duration, --sl-delay, --sl-distance,
+ * Effects for any element, own or the application's:
+ *   data-animate="rise"   entrance       data-hover="lift glow"  on hover
+ *   data-press="squish"   on press       data-loop="float"       continuous
+ *   data-stagger          cascading children
+ * Everything is tuned with variables: --sl-duration, --sl-delay, --sl-distance,
  * --sl-scale, --sl-lift, --sl-glow, --sl-tilt, --sl-step.
  */
 @layer sillarui.motion {
@@ -51,7 +51,7 @@
   @keyframes sl-do-rubber { 30% { transform: scaleX(1.25) scaleY(0.75); } 45% { transform: scaleX(0.85) scaleY(1.15); } 65% { transform: scaleX(1.08) scaleY(0.92); } }
   [data-animating='rubber'] { animation: sl-do-rubber var(--sl-duration, 0.7s) ease-in-out; }
 
-  /* Se pueden juntar: data-loop="float pulse". Los movimientos se suman; la opacidad se reemplaza. */
+  /* They can be combined: data-loop="float pulse". Movements add up; opacity is replaced. */
   :where([data-loop]) { --sl-loop-shake: initial; --sl-loop-bounce: initial; --sl-loop-pulse: initial; --sl-loop-wiggle: initial; --sl-loop-tada: initial; --sl-loop-heartbeat: initial; --sl-loop-flash: initial; --sl-loop-jelly: initial; --sl-loop-swing: initial; --sl-loop-rubber: initial; --sl-loop-float: initial; --sl-loop-spin: initial; }
   [data-loop~='shake'] { --sl-loop-shake: sl-do-shake var(--sl-duration, 1.6s) ease-in-out infinite; }
   [data-loop~='bounce'] { --sl-loop-bounce: sl-do-bounce var(--sl-duration, 1.6s) ease-in-out infinite; }
@@ -120,14 +120,14 @@
   .sl-particle { position: fixed; z-index: 200; width: 0.45rem; height: 0.3rem; margin: -0.15rem; font-style: normal; pointer-events: none; background: var(--sl-particle-color, hsl(var(--sl-hue, 200) 85% 55%)); animation: sl-burst var(--sl-duration, 0.8s) var(--sl-ease) forwards; }
   .sl-particle:not(:empty) { width: auto; height: auto; background: none; }
 
-  /* Diálogos y paneles: entran y también salen. */
+  /* Dialogs and panels: they enter and also leave. */
   @supports (transition-behavior: allow-discrete) {
     dialog[class*='sl-'], [popover][class*='sl-'] { opacity: 0; transform: var(--sl-enter, translateY(var(--sl-distance, 10px)) scale(0.97)); transition: opacity 0.2s, transform 0.3s var(--sl-ease), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
     dialog[class*='sl-'][open], [popover][class*='sl-']:popover-open { opacity: 1; transform: none; animation: none; }
     @starting-style {
       dialog[class*='sl-'][open], [popover][class*='sl-']:popover-open { opacity: 0; transform: var(--sl-enter, translateY(var(--sl-distance, 10px)) scale(0.97)); }
     }
-    /* El fondo se funde en vez de aparecer de golpe. */
+    /* The backdrop fades in instead of appearing suddenly. */
     dialog[class*='sl-']::backdrop { opacity: 0; transition: opacity 0.25s, overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
     dialog[class*='sl-'][open]::backdrop { opacity: 1; }
     @starting-style { dialog[class*='sl-'][open]::backdrop { opacity: 0; } }
@@ -146,7 +146,7 @@
     }
   }
 
-  /* Cada diálogo puede entrar a su manera: effect="zoom|drop|flip|rise|swing". */
+  /* Each dialog can enter its own way: effect="zoom|drop|flip|rise|swing". */
   dialog[data-effect='zoom'] { --sl-enter: scale(0.6); }
   dialog[data-effect='drop'] { --sl-enter: translateY(-40vh); }
   dialog[data-effect='rise'] { --sl-enter: translateY(40vh); }
@@ -155,7 +155,7 @@
   dialog.sl-command-palette { --sl-enter: translateY(-24px) scale(0.96); }
   dialog.sl-confirm-dialog { --sl-enter: scale(0.85); }
 
-  /* Identidad: un filo de color dice qué clase de ventana es. */
+  /* Identity: a colored edge says what kind of window it is. */
   :is(.sl-dialog, .sl-confirm-dialog, .sl-command-palette) { border-top: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
   .sl-confirm-dialog { --sl-dialog-accent: var(--sl-color-danger); }
   .sl-drawer[data-side='right'] { border-left: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
@@ -163,7 +163,7 @@
   .sl-drawer[data-side='left'] { border-right: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
   .sl-sheet[data-side='top'] { border-bottom: 3px solid var(--sl-dialog-accent, var(--sl-color-accent)); }
 
-  /* El contenido entra un instante después que la ventana. */
+  /* The content enters an instant after the window. */
   dialog[class*='sl-'][open] .sl-dialog-box > * { animation: sl-in-rise 0.35s var(--sl-ease) 0.04s both; }
   dialog[class*='sl-'][open] .sl-dialog-box > :nth-child(2) { animation-delay: 0.08s; }
   dialog[class*='sl-'][open] .sl-dialog-box > :nth-child(n + 3) { animation-delay: 0.12s; }
@@ -185,7 +185,7 @@
 }
 
 @layer sillarui.motion {
-  /* Los paneles del armazón son "popover" solo en pantallas chicas. */
+  /* Shell panels are "popover" only on small screens. */
   .sl-app-shell > .sl-app-nav { --sl-enter: translateX(-100%); }
   .sl-app-shell > .sl-app-panel { --sl-enter: translateX(100%); }
   @media (min-width: 64rem) {
@@ -194,14 +194,14 @@
 }
 
 /*
- * Borde de neón que gira, en cualquier elemento: data-fx="neon" (con halo) o
- * "beam" (solo el filo). El tema lo enciende con --sl-ring; vacía es "sí" y sin
- * definir es "no", y entonces cada propiedad vuelve a lo que la pieza tenía.
+ * Spinning neon border, on any element: data-fx="neon" (with halo) or
+ * "beam" (edge only). The theme turns it on with --sl-ring; empty means "yes" and
+ * undefined means "no", and then each property returns to what the piece had.
  */
 @layer sillarui.base {
   :where([class*='sl-'], [data-fx]) { --_ring-host: var(--sl-ring) relative; }
   :where([class*='sl-'], [data-fx]) { position: var(--_ring-host, revert-layer); }
-  /* "inherit" no cabe en una variable. En la base, para que un radio propio de la pieza siga mandando. */
+  /* "inherit" does not fit in a variable. In the base, so a piece's own radius keeps winning. */
   :where(:is([class*='sl-'], [data-fx]):not(:is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter)))::after,
   :where(:is([class*='sl-'], [data-fx]):is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter))::before { border-radius: inherit; }
 }
@@ -221,7 +221,7 @@
     --_ring-shadow: var(--sl-ring) 0 0 var(--sl-ring-glow, var(--sl-neon-glow, 0.75rem)) color-mix(in srgb, var(--sl-neon-color, var(--sl-color-accent)) 55%, transparent);
     box-shadow: var(--_ring-shadow, revert-layer);
   }
-  /* Quien ya dibuja en "::after" (el globo de data-tip, un brillo, el cursor) presta "::before". */
+  /* Whoever already draws on "::after" (the data-tip bubble, a shine, the cursor) lends "::before". */
   :where(:is([class*='sl-'], [data-fx]):not(:is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter)))::after,
   :where(:is([class*='sl-'], [data-fx]):is([data-tip], .sl-shine, .sl-scanlines, .sl-typewriter))::before {
     content: var(--_ring-content, revert-layer);
@@ -242,13 +242,13 @@
 }
 
 /*
- * Los estados propios de las piezas, sobre variables: el tema (o la aplicación)
- * los cambia sin reescribir reglas. Sin variable, "revert-layer" deja lo que
- * cada pieza ya hacía. Todo va con especificidad cero: data-hover, data-press y
- * data-loop siguen mandando en su elemento.
+ * The pieces' own states, on variables: the theme (or the application)
+ * changes them without rewriting rules. Without a variable, "revert-layer" keeps what
+ * each piece already did. Everything has zero specificity: data-hover, data-press and
+ * data-loop still rule on their element.
  */
 @layer sillarui.motion {
-  /* Cada pieza parte del valor global: lo puesto en una no se hereda a las de dentro. */
+  /* Each piece starts from the global value: what is set on one is not inherited by inner ones. */
   :where([class*='sl-']) {
     --sl-hover-translate: var(--sl-all-hover-translate);
     --sl-hover-scale: var(--sl-all-hover-scale);
@@ -274,7 +274,7 @@
     --sl-ring-glow: var(--sl-all-ring-glow);
   }
 
-  /* El borde global solo va a lo que se pulsa: en cada caja de maquetación sería ruido. */
+  /* The global border only goes on what can be pressed: on every layout box it would be noise. */
   :where([class*='sl-'] :is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])),
   :where(:is(button, a[href], summary, label:has(> :is([type='radio'], [type='checkbox'])), [data-interactive])[class*='sl-']),
   :where(.sl-feature-card),

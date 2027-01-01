@@ -1,4 +1,4 @@
-/* Botones comunes y compuestos: todos salen de Button o IconButton. */
+/* Common and composite buttons: all derive from Button or IconButton. */
 import { define, enhance, extend, use, type Parent, part } from '../component.js';
 import { icon } from '../icons.js';
 import { h, slot, type Element } from '../node.js';
@@ -9,7 +9,7 @@ const pressedState = (element: Element, pressed: boolean) => {
   return enhance(element, 'toggle');
 };
 
-/** Un botón normal con un comportamiento y, si hace falta, sus datos. */
+/** A normal button with a behavior and, if needed, its data. */
 const acting = <P>(parent: Parent<P>, behavior: string, data: Record<string, unknown> = {}) => {
   const element = enhance(parent(), behavior);
   Object.assign(element.attrs, data);
@@ -58,7 +58,7 @@ export const ShareButton = extend(
   {},
 );
 
-/** Es un enlace: sin JavaScript va a "href"; con él, vuelve atrás. */
+/** It is a link: without JavaScript it goes to "href"; with it, it goes back. */
 export const BackButton = extend(
   Button,
   'BackButton',
@@ -146,7 +146,7 @@ export const FormActions = define(
   {},
 );
 
-/** La barra única de guardado: aparece solo cuando algo cambió. */
+/** The single save bar: appears only when something changed. */
 export const SaveBar = define(
   'SaveBar',
   { message: 'You have unsaved changes', saveLabel: 'Save changes', discardLabel: 'Discard', busy: false },

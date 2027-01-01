@@ -10,10 +10,10 @@
   .sl-navbar nav a:hover, .sl-nav-pills a:hover { background: var(--sl-color-surface-2); }
   :is(.sl-navbar, .sl-nav-pills) a[aria-current] { background: var(--sl-color-text) !important; color: var(--sl-color-bg) !important; }
   .sl-navbar ul, .sl-nav-pills ul { gap: 0.25rem; flex-wrap: wrap; }
-  /* Arriba a la derecha el globo de ayuda se abre hacia abajo y hacia dentro. */
+  /* At the top right the help bubble opens downward and inward. */
   .sl-navbar .sl-actions [data-tip]::after { top: calc(100% + 0.5rem); right: 0; bottom: auto; left: auto; translate: none; }
   .sl-navbar-toggle { display: none; border: 0; background: none; color: inherit; cursor: pointer; }
-  /* Una media query no admite variables: un bloque por cada ancho de "collapse". */
+  /* A media query does not accept variables: one block per "collapse" width. */
   @media (max-width: 40rem) {
     .sl-navbar[data-collapse='sm'] .sl-navbar-toggle { display: inline-flex; }
     .sl-navbar[data-collapse='sm'] nav { display: none; order: 3; width: 100%; }
@@ -65,7 +65,7 @@
 
   .sl-accordion details, .sl-collapsible { border-bottom: 1px solid var(--sl-color-border); }
   :is(.sl-accordion, .sl-collapsible) summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; font-weight: 600; list-style: none; cursor: pointer; }
-  /* Icono y contador quedan junto al texto; solo la flecha se va al final. */
+  /* Icon and counter stay next to the text; only the arrow goes to the end. */
   :is(.sl-accordion, .sl-collapsible) summary { justify-content: flex-start; gap: 0.5rem; }
   :is(.sl-accordion, .sl-collapsible) summary > svg:last-child { margin-inline-start: auto; }
   :is(.sl-accordion, .sl-collapsible) summary::-webkit-details-marker { display: none; }

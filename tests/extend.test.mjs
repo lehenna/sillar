@@ -1,10 +1,10 @@
-// Componentes definidos fuera de la librería, con lo que exporta cada paquete.
+// Components defined outside the library, with what each package exports.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+// Behaviors load on use; here they are brought in beforehand to test them at once.
 await (await import('@sillarui/core')).loadBehaviors();
 
 const { define, h, slot, mountAll, register, start } = await import('@sillarui/core');
@@ -56,7 +56,7 @@ test('unmounting undoes a behavior and lets it mount again', () => {
     seen.push('on');
     return () => seen.push('off');
   });
-  // Se crea después de registrar: así lo activa la llamada que luego lo deshace.
+  // Created after registering: this way the call that later undoes it activates it.
   document.body.innerHTML = '<p data-sl="undone"></p>';
   const element = document.body.firstElementChild;
   mountAll(element)();

@@ -1,5 +1,5 @@
 ---
-// Las props de un componente o de una pieza: para qué sirven, qué admiten y cómo vienen.
+// The props of a component or piece: what they are for, what they accept and their defaults.
 import { TableBody, TableCell, TableHead, TableHeader, TableRoot, TableRow } from '@sillarui/astro';
 import { choicesOf, type Component } from '@sillarui/core';
 import { describe } from '../lib/props.mjs';
@@ -12,7 +12,7 @@ interface Props {
 const { component } = Astro.props;
 const choices = choicesOf(component);
 
-/** Sin valor por omisión casi siempre es un texto opcional, como "href". */
+/** With no default it is almost always an optional text, like "href". */
 const typeOf = (value: unknown) => {
   if (value === undefined) return 'string';
   if (Array.isArray(value)) return 'list';

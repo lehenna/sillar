@@ -1,7 +1,7 @@
 /*
- * Los efectos que un tema puede elegir para hover, pulsación y foco. Cada uno
- * son valores de las variables que leen las piezas: no hace falta código en el
- * navegador ni tocar el marcado.
+ * The effects a theme can choose for hover, press and focus. Each one
+ * is values for the variables the pieces read: no browser code needed
+ * and no markup touched.
  */
 type Vars = Record<string, string>;
 
@@ -36,7 +36,7 @@ export const stateEffects = {
     dashed: { 'focus-width': '2px', 'focus-style': 'dashed', 'focus-offset': '3px' },
     halo: { 'focus-shadow': `0 0 0 4px ${mix(35)}` },
   },
-  // Lo que está siempre puesto. Vacío enciende el borde que gira (ver motion.css).
+  // What is always on. Empty turns on the spinning border (see motion.css).
   always: {
     none: { ring: 'initial' },
     neon: { ring: ' ' },
@@ -46,10 +46,10 @@ export const stateEffects = {
 
 export type StateName = keyof typeof stateEffects;
 
-/** Qué efecto quiere cada estado; en hover se pueden juntar: "lift glow". */
+/** Which effect each state wants; on hover they can be combined: "lift glow". */
 export type Effects = Partial<Record<StateName, string>>;
 
-// Elegir un efecto reemplaza al que trae la pieza, no se suma a él.
+// Choosing an effect replaces the one the piece ships with, it does not add to it.
 const base: Record<StateName, Vars> = {
   hover: {
     ...still(['hover-translate', 'hover-scale', 'hover-rotate', 'hover-transform', 'hover-filter', 'hover-animation']),
@@ -63,7 +63,7 @@ const base: Record<StateName, Vars> = {
 const choices = (state: StateName, value: string) => (state === 'hover' ? value.trim().split(/\s+/) : [value]);
 const table = (state: StateName) => stateEffects[state] as Record<string, Vars>;
 
-/** Lo que está mal en una elección de efectos. */
+/** What is wrong in a choice of effects. */
 export function checkEffects(where: string, effects: unknown): string[] {
   if (effects === undefined) return [];
   if (typeof effects !== 'object' || effects === null || Array.isArray(effects)) return [`${where}: must be an object`];
@@ -74,7 +74,7 @@ export function checkEffects(where: string, effects: unknown): string[] {
   });
 }
 
-/** Las variables (sin "--sl-") de una elección ya comprobada. */
+/** The variables (without "--sl-") of an already checked choice. */
 export function effectVars(effects: Effects = {}): Vars {
   return Object.assign(
     {},

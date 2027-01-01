@@ -1,9 +1,9 @@
-// Diálogos: mover, redimensionar, maximizar y su voz. Requiere "pnpm build".
+// Dialogs: move, resize, maximize and their voice. Requires "pnpm build".
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dom } from './dom.mjs';
 
-// Los comportamientos se cargan al usarse; aquí se traen antes para probarlos al momento.
+// Behaviors load on use; here they are brought in beforehand to test them at once.
 await (await import('@sillarui/core')).loadBehaviors();
 
 const core = await import('@sillarui/core');

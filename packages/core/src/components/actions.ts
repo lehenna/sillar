@@ -16,13 +16,13 @@ export interface ButtonLike {
 
 export const buttonDefaults: ButtonLike = { variant: 'solid', size: 'md', busy: false, disabled: false, href: undefined, type: 'button' };
 
-/** Base de todo lo que se pulsa. */
+/** Base of everything that can be pressed. */
 export function pressable(p: ButtonLike, attrs: Record<string, unknown>, ...children: Child[]): Element {
   const off = p.disabled || p.busy;
   const shared = { 'data-variant': p.variant, 'data-size': p.size, 'aria-busy': p.busy ? 'true' : undefined, $rest: true, ...attrs };
   const content = [p.busy && h('span', { class: 'sl-spinner', 'aria-hidden': 'true' }), ...children];
   if (p.href === undefined) return h('button', { type: p.type, disabled: off || undefined, ...shared }, ...content);
-  // Un enlace no se puede deshabilitar: se le quita el destino.
+  // A link cannot be disabled: its destination is removed.
   return h('a', { href: off ? undefined : p.href, 'aria-disabled': off ? 'true' : undefined, ...shared }, ...content);
 }
 
@@ -44,7 +44,7 @@ export const BackToTop = define('BackToTop', { label: 'Back to top' }, (p) =>
     icon('arrowUp', 16),
   ),
 );
-/** El botón principal recibe los atributos sueltos de quien usa el grupo. */
+/** The main button receives the loose attributes of whoever uses the group. */
 function main({ variant, size, busy, disabled, href, type }: ButtonLike) {
   const element = use(Button, { variant, size, busy, disabled, href, type }, slot());
   element.attrs.$rest = true;
@@ -56,5 +56,5 @@ export const SplitButton = define('SplitButton', { ...buttonDefaults, label: 'Mo
 );
 export const Chip = define('Chip', { selected: false }, (p) => h('button', { type: 'button', 'aria-pressed': p.selected ? 'true' : 'false', 'data-sl': 'toggle', $rest: true }, slot()), { children: 'Filter' });
 export const SkipLink = define('SkipLink', { href: '#main', label: 'Skip to content' }, (p) => h('a', { href: p.href }, slot('default', p.label)));
-/** Un icono del juego de la librería, para lo que armes tú. */
+/** An icon from the library set, for what you assemble yourself. */
 export const Icon = part('Button', 'Icon', { name: 'star', pixels: 16 }, (p) => icon(p.name, p.pixels), { children: '' });

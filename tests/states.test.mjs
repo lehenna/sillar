@@ -1,4 +1,4 @@
-// Carga, error, vacío y envío: mismas propiedades en todo lo que las tiene, y accesibles.
+// Loading, error, empty and submit: same properties wherever they exist, and accessible.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { define, html, registry, use, LoginForm, TableCard } from '@sillarui/core';
@@ -12,7 +12,7 @@ async function violations(markup) {
   const dom = new JSDOM(`<!doctype html><html lang="en"><title>t</title><body><main>${markup}</main></body></html>`, { runScripts: 'outside-only' });
   dom.window.eval(axe.source);
   const result = await dom.window.axe.run(dom.window.document.querySelector('main'), { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
-  // Se copian: la lista viene del entorno de jsdom y no compararía como igual.
+  // They are copied: the list comes from the jsdom environment and would not compare equal.
   return Array.from(result.violations, (v) => v.id);
 }
 
@@ -52,7 +52,7 @@ test('a form reports sending, field errors and success', async () => {
 test('nested components follow the locale of the outer one', () => {
   assert.match(render(LoginForm, { locale: 'es' }), /Mostrar contraseña/);
   assert.match(render(TableCard, { locale: 'es', loading: true }), /aria-label="Cargando"/);
-  // El idioma de uno no se queda para el siguiente.
+  // One's language does not carry over to the next.
   assert.match(render(LoginForm, {}), /Show password/);
   const Outer = define('Outer', {}, () => use(LoginForm, { id: 'o' }));
   assert.match(html(Outer, { locale: 'es' }), /Iniciar sesión/);
@@ -72,7 +72,7 @@ test('react keeps what was typed when an error appears', async () => {
   await show({ error: 'Wrong password' });
   assert.equal(document.querySelector('input[name=email]').value, 'ada@example.com');
   await show({ error: 'Wrong password', busy: true });
-  // Desmontar el comportamiento no borra el "busy" de la aplicación.
+  // Unmounting the behavior does not erase the application's "busy".
   const button = document.querySelector('.sl-submit-button');
   assert.equal(button.getAttribute('aria-busy'), 'true');
   await act(async () => root.unmount());

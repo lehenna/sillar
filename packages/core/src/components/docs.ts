@@ -1,4 +1,4 @@
-/* Piezas para documentar: comandos, rutas, parámetros y estado de un servicio. */
+/* Pieces for documenting: commands, routes, parameters and the status of a service. */
 import { define, use, part } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot } from '../node.js';

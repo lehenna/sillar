@@ -26,10 +26,13 @@ const windowing = { movable: false, resizable: false, maximizable: false, rememb
 type Side = 'left' | 'right' | 'top' | 'bottom';
 type Size = 'sm' | 'md' | 'lg';
 
-/* Las piezas de una ventana. "side" la ancla a un borde: es un cajón o una hoja. */
-const panelName = (side: string) => (side === 'left' || side === 'right' ? 'sl-drawer' : side ? 'sl-sheet' : 'sl-dialog');
+/* The pieces of a window. "side" anchors it to an edge: it is a drawer or a sheet. */
+const panelName = (side: string) => {
+  if (side === 'left' || side === 'right') return 'sl-drawer';
+  return side ? 'sl-sheet' : 'sl-dialog';
+};
 export const DialogContent = define('DialogContent', { side: '' as Side | '', size: 'md' as Size, ...windowing, open: false }, (p) => {
-  // Los paneles anclados no se mueven ni se maximizan: solo cambian de tamaño.
+  // Anchored panels neither move nor maximize: they only change size.
   const windowed = p.resizable || (!p.side && (p.movable || p.maximizable));
   return h('dialog', { class: panelName(p.side), 'data-sl': windowed ? 'dialog movable' : 'dialog', 'data-side': p.side || undefined, 'data-size': p.size === 'md' ? undefined : p.size, 'data-effect': p.effect || undefined, 'data-remember': p.remember || undefined, 'data-open-sound': p.openSound, 'data-close-sound': p.closeSound, open: p.open || undefined, $rest: true },
     h('div', { class: 'sl-dialog-box' }, slot()),
@@ -45,7 +48,7 @@ export const DialogTool = define('DialogTool', { kind: 'move' as 'move' | 'maxim
   h('button', { type: 'button', class: 'sl-tool', 'data-move': p.kind === 'move' ? '' : undefined, 'data-maximize': p.kind === 'maximize' ? '' : undefined, 'aria-pressed': p.kind === 'maximize' ? 'false' : undefined, 'aria-label': p.label || (p.kind === 'move' ? 'Move' : 'Maximize') }, icon(p.kind, 16)),
   { part: 'Dialog', choices: { kind: ['move', 'maximize'] } });
 
-/** "sides" son los bordes donde puede anclarse; el primero es el de siempre. */
+/** "sides" are the edges it can anchor to; the first is the usual one. */
 const modal = (name: string, sides?: Side[]) =>
   define(name, { title: '', description: '', icon: '', size: 'md' as Size, open: false, closeLabel: 'Close', ...windowing, ...((sides && { side: sides[0] }) as { side?: Side }) }, (p, id) => {
     const move = p.movable && !p.side;
@@ -79,7 +82,7 @@ export const Popover = define('Popover', { label: 'Open', placement: 'bottom' as
   { props: { id: 'pop' }, children: 'Panel content' });
 type MenuItem = { label: string; href?: string; icon?: string; shortcut?: string; count?: string | number; tooltip?: string; disabled?: boolean; tone?: 'danger'; separator?: boolean; heading?: boolean };
 
-/* Las piezas de un menú. "target" y el "id" del contenido las unen; si faltan, lo hace el navegador. */
+/* The pieces of a menu. "target" and the content's "id" join them; if missing, the browser does it. */
 export const DropdownMenuRoot = define('DropdownMenuRoot', { placement: 'bottom' as Side }, (p) => h('div', { class: 'sl-dropdown-menu', 'data-sl': 'popover menu', 'data-placement': p.placement }, slot()), { part: 'DropdownMenu', children: 'Menu' });
 export const DropdownMenuTrigger = define('DropdownMenuTrigger', { target: '', variant: 'outline' as Variant, size: 'md' as Size, icon: '', chevron: true }, (p) =>
   h('button', { type: 'button', class: 'sl-button', 'data-variant': p.variant, 'data-size': p.size, popovertarget: p.target || undefined, 'aria-haspopup': 'menu' }, p.icon && icon(p.icon, 16), slot(), p.chevron && icon('chevronDown', 16)),

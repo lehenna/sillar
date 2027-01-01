@@ -1,6 +1,6 @@
 /*
- * Todo va en capas "sillarui": cualquier estilo de la aplicación gana sin
- * !important. Cada pieza se ajusta con sus variables --sl-<pieza>-*.
+ * Everything goes in "sillarui" layers: any application style wins without
+ * !important. Each piece is tuned with its --sl-<piece>-* variables.
  */
 @import '@sillarui/tokens/tokens.css';
 @import './parts/base.css';

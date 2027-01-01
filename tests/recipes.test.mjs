@@ -1,4 +1,4 @@
-// Cada copia de "sillarui add" pinta lo mismo que el componente del paquete, con los mismos datos.
+// Each "sillarui add" copy paints the same as the package component, with the same data.
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,7 +17,7 @@ import recipes from '../packages/cli/recipes.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-/** Las recetas que piden otros datos que el componente, o ninguno en el ejemplo. */
+/** The recipes that ask for different data than the component, or none in the example. */
 const samples = {
   Card: { props: { title: 'Plan', description: 'Monthly' }, core: ['Plan', 'Monthly', 'Card body'] },
   Pagination: { props: { pages: [{ label: '1', href: '?page=1', current: true }, { label: '2', href: '?page=2' }] }, core: ['1', '2'] },
@@ -27,7 +27,7 @@ const samples = {
   Combobox: { props: { id: 'f', label: 'Name', options: [{ value: 'a', label: 'Alpha' }] }, core: ['Name', 'Alpha'] },
 };
 
-/** El texto que se ve y las etiquetas, sin clases ni ids. */
+/** The visible text and the tags, without classes or ids. */
 const shape = (markup) => {
   const { body } = new JSDOM(`<body>${markup.replace(/<!--.*?-->/g, '')}</body>`).window.document;
   return { tags: [...body.querySelectorAll('*')].filter((e) => !e.closest('svg') || e.tagName === 'svg').map((e) => e.tagName.toLowerCase()), text: body.textContent.replace(/\s+/g, '') };
@@ -40,7 +40,7 @@ const expected = (name, extra = {}) => {
   return { component, slots: slots ?? {}, props: { ...given, ...samples[name]?.props }, markup: html(component, given, { ...slots, ...(children && { default: children }) }, 'x') };
 };
 
-/** Los blocks se prueban además cargando, con error y sin nada que mostrar. */
+/** Blocks are also tested loading, with an error and with nothing to show. */
 const states = (name) => {
   const { defaults, example } = registry.find((c) => c.name === name);
   if (!('loading' in defaults)) return 'error' in defaults ? [{}, { error: 'Failed.' }, ...('success' in defaults ? [{ success: 'Sent.' }] : [])] : [{}];
@@ -90,14 +90,14 @@ test('every copy draws the same as its component, in React and in Vue', async (t
     check(name, await renderToString(createSSRApp({ render: () => h(vue.default, props, Object.fromEntries(Object.entries({ ...slots, ...(children && { default: children }) }).map(([slot, content]) => [slot, () => content]))) })), markup);
     assert.deepEqual(warnings.splice(0), [], name);
   };
-  // Todas, para ver de una vez cuáles fallan.
+  // All of them, to see at once which fail.
   const cases = [...Object.keys(recipes).map((name) => [name]), ...blocks.flatMap((name) => states(name).map((extra) => [name, extra]))];
   for (const [name, extra] of cases) await one(name, extra).catch((error) => failures.push(`${name} ${JSON.stringify(extra ?? {})}: ${error.message.slice(0, 300)}`));
   assert.deepEqual(failures, []);
 });
 
 test('every TypeScript copy of a block passes a strict type check', (t) => {
-  // Dentro del paquete de React, donde están sus tipos y se encuentra a sí mismo.
+  // Inside the React package, where its types are and it can find itself.
   const folder = mkdtempSync(join(here, '../packages/react/.types-'));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const paths = Object.entries(blockFiles(blocks, { framework: 'react', typescript: true })).map(([file, source]) => {

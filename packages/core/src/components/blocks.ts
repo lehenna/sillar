@@ -1,4 +1,4 @@
-/* Bloques: piezas ya armadas. Solo componen; los datos y las reglas son de la aplicación. */
+/* Blocks: ready-made pieces. They only compose; data and rules belong to the application. */
 import { define, use, type Component } from '../component.js';
 import { icon } from '../icons.js';
 import { h, region, slot, type Child } from '../node.js';
@@ -82,10 +82,10 @@ export const AuthCard = define(
   { props: { title: 'Welcome', text: 'Sign in to continue.' }, children: 'Form', slots: { footer: 'No account yet?' } },
 );
 
-/** Lo que comparten los formularios armados. */
+/** What the assembled forms share. */
 const sending = { button: '', action: '', busy: false, error: '', success: '', errors: {} as Record<string, string> };
 
-/** Con "success" el formulario ya cumplió: queda solo el aviso. */
+/** With "success" the form has done its job: only the notice remains. */
 const form = (p: typeof sending, fields: () => Child[]) =>
   h('form', { method: 'post', action: p.action || undefined, 'aria-busy': p.busy ? 'true' : undefined, $rest: true },
     p.success ? use(Alert, { tone: 'success' }, p.success) : [notice(p.error), ...fields(), use(SubmitButton, { busy: p.busy }, p.button)]);
@@ -244,7 +244,7 @@ export const InviteForm = define(
   { props: { id: 'invite', roles: ['Editor', 'Viewer'] } },
 );
 
-/** Tarjeta con título, acciones y un cuerpo con sus estados. */
+/** Card with title, actions and a body with its states. */
 const panel = (p: States & { title: string }, empty: boolean, content: () => Child) =>
   use(Card, {}, { header: [h('h2', {}, p.title), actions()], default: [stateful(p, empty, content), slot()] });
 const busy = (p: States) => ({ 'aria-busy': p.loading ? 'true' : undefined });
@@ -388,7 +388,7 @@ export const ForgotPasswordForm = define(
 export const OtpForm = define(
   'OtpForm',
   { ...sending, label: 'Code', button: 'Verify' },
-  // Un solo campo: se envía sin JavaScript y el navegador puede rellenarlo con el código del mensaje.
+  // A single field: submits without JavaScript and the browser can autofill it with the code from the message.
   (p, id) => form(p, () => [use(Input, { id: `${id}-code`, label: p.label, error: p.errors.code ?? '', name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', required: true } as Record<string, unknown>), slot()]),
   { props: { id: 'otp' } },
 );

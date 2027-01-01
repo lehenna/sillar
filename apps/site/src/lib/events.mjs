@@ -1,4 +1,4 @@
-// Lo que avisa cada comportamiento. Las pruebas lo comparan con el código de core.
+// What each behavior reports. The tests compare it with the code in core.
 import { html } from '@sillarui/core';
 
 export const behaviorEvents = {
@@ -38,7 +38,7 @@ export const behaviorEvents = {
   confetti: [['sl-celebrate', 'The confetti was thrown.']],
 };
 
-/** Los comportamientos que un componente monta, con su ejemplo y con todas sus opciones puestas. */
+/** The behaviors a component mounts, with its example and with all its options set. */
 export function behaviorsOf(component) {
   const { props = {}, slots, children } = component.example;
   const all = Object.fromEntries(Object.entries(component.defaults).filter(([, value]) => value === false).map(([prop]) => [prop, true]));

@@ -55,7 +55,7 @@ const items = screens.map((s) => ({ label: s.label, href: s.href, current: s.id 
     <Feedback />
     <script>
       import { toast } from '@sillarui/core';
-      // La demo no tiene servidor: se avisa en vez de enviar. Los diálogos se cierran solos.
+      // The demo has no server: it warns instead of submitting. Dialogs close on their own.
       addEventListener('submit', (event) => {
         if ((event.submitter?.closest('form') ?? (event.target as HTMLFormElement)).method === 'dialog') return;
         event.preventDefault();

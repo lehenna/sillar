@@ -1,4 +1,4 @@
-// El archivo de tema, las opciones declaradas y las categorías.
+// The theme file, the declared options and the categories.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';

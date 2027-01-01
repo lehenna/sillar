@@ -20,7 +20,7 @@ const labelled: Labelled = { label: '', hint: '', error: '' };
 const options = [] as Option[];
 const sample: Option[] = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
 
-/** Etiqueta, ayuda y error alrededor de cualquier control. */
+/** Label, help and error around any control. */
 function field(p: Labelled, id: string, control: (attrs: Record<string, unknown>) => Child): Element {
   const note = p.error || p.hint;
   const attrs = { id, class: 'sl-control', 'aria-describedby': note ? `${id}-note` : undefined, 'aria-invalid': p.error ? 'true' : undefined, $rest: true };
@@ -43,13 +43,13 @@ export const EmailInput = input('EmailInput', 'email', { autocomplete: 'email', 
 export const UrlInput = input('UrlInput', 'url', { placeholder: 'https://' });
 export const PhoneInput = input('PhoneInput', 'tel', { autocomplete: 'tel' });
 
-/** Botón que abre un panel flotante. */
+/** Button that opens a floating panel. */
 const opener = (panel: string, label: string, name: string) => h('button', { type: 'button', popovertarget: panel, 'aria-label': label }, icon(name, 16));
 
 type Choice = { name: string; value: string; checked: boolean; icon: string };
 const choice: Choice = { name: '', value: '', checked: false, icon: '' };
 
-/* Las piezas de un selector: el botón, el panel y cada opción, que es un radio. */
+/* The pieces of a selector: the button, the panel and each option, which is a radio. */
 export const SelectRoot = part('Select', 'SelectRoot', {}, () => h('div', { 'data-sl': 'popover pick' }, slot()));
 export const SelectTrigger = part('Select', 'SelectTrigger', { target: '', disabled: false }, (p) =>
   h('button', { type: 'button', class: 'sl-control sl-trigger', popovertarget: p.target || undefined, disabled: p.disabled || undefined, $rest: true }, slot(), icon('chevronDown', 16)));
@@ -58,7 +58,7 @@ export const SelectContent = part('Select', 'SelectContent', {}, () => h('div', 
 export const SelectItem = part('Select', 'SelectItem', { ...choice }, (p) =>
   h('label', {}, h('input', { type: 'radio', name: p.name || undefined, value: p.value, checked: p.checked || undefined, $rest: true }), p.icon && icon(p.icon, 16), h('span', {}, slot()), icon('check', 14)), { props: { name: 'demo', value: 'a' } });
 
-/** Lista de una sola elección: radios propios, así envía el formulario sin JavaScript. */
+/** Single-choice list: own radios, so the form submits without JavaScript. */
 const choiceList = (panel: string, labelledBy: string, name: string, list: Option[], value: string, extra: Record<string, unknown> = {}) =>
   use(SelectContent, { id: panel, 'aria-labelledby': labelledBy }, list.map((o) => use(SelectItem, { name, value: o.value, checked: o.value === value, icon: o.icon ?? '', ...extra }, o.label)));
 
@@ -161,7 +161,7 @@ export const Checkbox = toggle('Checkbox', 'checkbox');
 export const Radio = toggle('Radio', 'radio');
 export const Switch = toggle('Switch', 'checkbox', 'switch');
 
-/* Los grupos de opciones: una raíz por aspecto y la misma opción para todos. */
+/* Option groups: one root per look and the same option for all. */
 const group = (name: string) => part(name, `${name}Root`, { legend: '' }, (p) => h('fieldset', { class: `sl-${kebabName(name)}`, $rest: true }, p.legend && h('legend', {}, p.legend), slot()), { props: { legend: 'Pick' } });
 export const RadioGroupRoot = group('RadioGroup');
 export const CheckboxGroupRoot = group('CheckboxGroup');
@@ -205,7 +205,7 @@ export const PreferencesPanel = define('PreferencesPanel', { themeLabel: 'Theme'
     h('fieldset', { class: 'sl-segmented' }, h('legend', {}, p.volumeLabel), level('low', p.low), level('medium', p.medium), level('high', p.high)));
 }, { props: { id: 'prefs' } });
 
-/** Un campo con un texto fijo delante o detrás. */
+/** A field with fixed text before or after. */
 const affixed = (name: string, mark: { prefix?: string; suffix?: string }, extra: Record<string, unknown>) =>
   define(name, { ...labelled, ...{ prefix: '', suffix: '' }, ...mark }, (p, id) =>
     field(p, id, (attrs) => h('div', { class: 'sl-group' }, p.prefix && h('span', { 'aria-hidden': 'true' }, p.prefix), h('input', { type: 'text', ...extra, ...attrs }), p.suffix && h('span', { 'aria-hidden': 'true' }, p.suffix))), example);
@@ -231,7 +231,7 @@ export const IconPicker = define('IconPicker', { legend: 'Icon', name: 'icon', v
   h('fieldset', { $rest: true }, h('legend', {}, p.legend), p.icons.map((i) => h('label', {}, h('input', { type: 'radio', name: p.name, value: i, 'aria-label': i, checked: i === p.value || undefined }), icon(i, 18)))),
   { props: { value: 'star' } });
 
-/** Casillas o radios cortos, uno al lado de otro. */
+/** Short checkboxes or radios, side by side. */
 const picks = (name: string, type: 'checkbox' | 'radio', legend: string, list: string[], value: string[]) =>
   define(name, { legend, name: name.toLowerCase(), values: [] as string[], items: list }, (p) =>
     h('fieldset', { $rest: true }, h('legend', {}, p.legend), p.items.map((item) => h('label', {}, h('input', { type, name: p.name, value: item, checked: p.values.includes(item) || undefined }), h('span', {}, item)))),
@@ -245,7 +245,7 @@ export const MinMaxInput = define('MinMaxInput', { legend: 'Range', name: 'range
   h('fieldset', { $rest: true }, h('legend', {}, p.legend), h('input', { class: 'sl-control', inputmode: 'decimal', name: `${p.name}-min`, value: p.min, placeholder: p.minLabel, 'aria-label': p.minLabel }), h('span', { 'aria-hidden': 'true' }, '–'), h('input', { class: 'sl-control', inputmode: 'decimal', name: `${p.name}-max`, value: p.max, placeholder: p.maxLabel, 'aria-label': p.maxLabel })),
   { props: { min: '10', max: '90' } });
 
-/** Dos campos de fecha u hora que forman un intervalo. */
+/** Two date or time fields that form a range. */
 const interval = <P extends object>(name: string, piece: Component<P>, legend: string, from: string, to: string) =>
   define(name, { legend, name: name.toLowerCase(), from: '', to: '', fromLabel: 'From', toLabel: 'To' }, (p, id) =>
     h('fieldset', { $rest: true }, h('legend', {}, p.legend), use(piece, { id: `${id}-from`, label: p.fromLabel, name: `${p.name}-from`, value: p.from } as unknown as Partial<P>), use(piece, { id: `${id}-to`, label: p.toLabel, name: `${p.name}-to`, value: p.to } as unknown as Partial<P>)),

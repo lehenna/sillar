@@ -1,4 +1,4 @@
-// La referencia del sitio no puede quedarse atrás: cada prop descrita y cada evento listado.
+// The site reference cannot fall behind: every prop described and every event listed.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -12,7 +12,7 @@ test('every prop of every component and piece is described', () => {
   assert.deepEqual(missing, []);
 });
 
-/** Los eventos "sl-" que emite cada función exportada de los comportamientos. */
+/** The "sl-" events each exported behavior function emits. */
 function emitted() {
   const found = {};
   const folder = new URL('../packages/core/src/behaviors/', import.meta.url);
