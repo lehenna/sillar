@@ -45,7 +45,7 @@ jobs:
           if [ -n "$NPM_TOKEN" ]; then
             echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$HOME/.npmrc"
           fi
-      - name: Publicar
+      - name: Publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node scripts/release.mjs ${{ inputs.dry-run && '--dry-run' || '' }}
